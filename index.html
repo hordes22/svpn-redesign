@@ -162,6 +162,8 @@ input,textarea{user-select:text}
 .month{margin-top:12px;font-size:12.5px;color:var(--muted)}
 .month u{text-decoration:none;color:var(--on);font-weight:600}
 .mono{font-family:var(--mono)}
+/* нижний инфоблок фикс-высоты — чтобы тумблер не прыгал между «вкл/выкл» */
+.infoslot{min-height:122px;display:flex;flex-direction:column;align-items:center;width:100%}
 .tlabel{margin-bottom:12px;font-size:10.5px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--ok);display:flex;gap:7px;align-items:center}
 .tlabel i{width:6px;height:6px;border-radius:50%;background:currentColor}
 /* приборная панель защищённого туннеля */
@@ -1270,14 +1272,8 @@ const VIEWS={
     const stat= lk?`<span class="statcap"><i></i>Подписка ${si.st==='expired'?'истекла':'не активна'}</span>`:'';
     const locked= si.st!=='active';
     const ctrl= locked
-      ? (BRAND()==='sigma'
-          ? `<div class="pill locked" data-a="vpn"><span class="knob">${ic('lock')}</span></div>`
-          : `<div class="widebtn locked" data-a="vpn">${ic('lock')}${si.st==='expired'?'Продлить подписку':'Активировать VPN'}</div>`)
-      : (BRAND()==='sigma'
-          ? `<div class="pill ${on?'on':''} ${busy?'busy':''}" data-a="vpn"><span class="knob">${busy?'<i class="spin"></i>':ic('power')}</span></div>`
-          : (on?`<div class="widebtn on" data-a="vpn">${ic('bolt')}Отключить</div>`
-            :busy?`<div class="widebtn" data-a="vpn" style="opacity:.85"><i class="spin"></i>Подключаем…</div>`
-            :`<div class="widebtn" data-a="vpn">${ic('bolt')}Подключиться</div>`));
+      ? `<div class="pill locked" data-a="vpn"><span class="knob">${ic('lock')}</span></div>`
+      : `<div class="pill ${on?'on':''} ${busy?'busy':''}" data-a="vpn"><span class="knob">${busy?'<i class="spin"></i>':ic('power')}</span></div>`;
     let pickIco, pickT, pickS='';
     if(S.proto==='wg'){const w=WG_SRV.find(x=>x.id===S.srvWG);pickIco=flag(w.cc);pickT=w.n;pickS='WireGuard · смена страны ~2 мин'}
     else if(S.srv){const s=curSrv();pickIco=flag(s.cc);pickT=s.n}
@@ -1317,7 +1313,7 @@ const VIEWS={
         ${ctrl}
         ${locked?'' : `<div class="svpick" data-a="sheet" data-id="servers">${pickIco}
           <span class="t">${pickT}${pickS?`<small>${pickS}</small>`:''}</span>${ic('chev-d','chev')}</div>
-        ${secpanel||month}`}
+        <div class="infoslot">${secpanel||month}</div>`}
       </div>
       ${bottom}
     </div>`;
