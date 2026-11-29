@@ -343,9 +343,15 @@ input,textarea{user-select:text}
 .nodes{display:flex;flex-direction:column;gap:7px}
 .sect{font-size:11px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--muted);margin:8px 4px 1px}
 .node{display:flex;align-items:center;gap:11px;min-height:54px;padding:6px 4px 6px 13px;border-radius:14px;
-  background:var(--surface2);font-size:15px;font-weight:500;transition:background .12s,box-shadow .15s}
+  background:var(--surface2);font-size:15px;font-weight:500;transition:background .12s,box-shadow .15s;
+  position:relative;overflow:hidden}
 .node:active{background:var(--elev)}
 .node.sel{box-shadow:inset 0 0 0 1.5px var(--brand)}
+/* флаг = сплошная полоса слева, вровень со строкой (верх/лево/низ без зазора) */
+.node.hasband{padding-left:52px}
+.flagband{position:absolute;left:0;top:0;bottom:0;width:40px;object-fit:cover;z-index:0}
+.flagband::after{content:"";position:absolute;inset:0;box-shadow:inset -6px 0 8px -6px rgba(0,0,0,.5)}
+.node.hasband>.name,.node.hasband>.act,.node.hasband>.ping,.node.hasband>.spd,.node.hasband>.hi,.node.hasband>.gping,.node.hasband>.gtail,.node.hasband>.ok-ic,.node.hasband>.selhint{position:relative;z-index:1}
 .node .name{flex:1;min-width:0;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .node .name small{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:1px}
 .node .globe{width:26px;height:26px;color:var(--muted)}
@@ -454,7 +460,7 @@ input,textarea{user-select:text}
 .subcard .st.off{color:var(--danger)} .subcard .st.warn{color:var(--warn)}
 .subcard .st i{width:8px;height:8px;border-radius:50%;background:currentColor}
 .miniflags{display:inline-flex;gap:3px;vertical-align:-1px}
-.miniflags .flag{width:19px;height:13px}
+.miniflags .flag{width:18px;height:12px;border-radius:2.5px}
 .subit{display:flex;align-items:center;gap:10px;padding:9px 2px}
 .subit+.subit{border-top:1px solid var(--divider)}
 .subit>i{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}
@@ -586,10 +592,9 @@ input,textarea{user-select:text}
 @keyframes tin{from{opacity:0;transform:translateX(-50%) translateY(8px)}}
 
 /* ── Флаги (упрощённые; в приложении — картинки) ── */
-/* флаги со скосом — реальный флаг, обрезанный по диагонали («мазок») */
-.flag{display:inline-block;flex:none;width:31px;height:21px;object-fit:cover;background:#2a2f3a;vertical-align:middle;
-  clip-path:polygon(17% 0,100% 0,83% 100%,0 100%);filter:drop-shadow(1px 1px 1.2px rgba(0,0,0,.45))}
-.flag.lg{width:46px;height:30px;filter:drop-shadow(1px 1px 2px rgba(0,0,0,.45))}
+/* компактный флаг (svpick, минифлаги, WG) — обычный скруглённый */
+.flag{display:inline-block;flex:none;width:28px;height:20px;border-radius:5px;object-fit:cover;background:#2a2f3a;box-shadow:0 0 0 .5px rgba(0,0,0,.28);vertical-align:middle}
+.flag.lg{width:40px;height:28px;border-radius:7px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* ══════ Мобильный режим: приложение на весь экран ══════ */
@@ -1448,7 +1453,7 @@ const SHEETS={
     if(S.proto==='wg'){
       return `<div class="sbody"><div class="notice i">${ic('info')}<span>После смены страны WireGuard подключается не сразу — подождите около двух минут.</span></div>
         <div class="g14"></div><div class="nodes">${WG_SRV.map(s=>`
-          <div class="node ${S.srvWG===s.id?'sel':''}" data-a="pick" data-sid="${s.id}">${flag(s.cc)}<span class="name">${s.n}</span>
+          <div class="node hasband ${S.srvWG===s.id?'sel':''}" data-a="pick" data-sid="${s.id}">${bandHTML(s.cc)}<span class="name">${s.n}</span>
           ${S.srvWG===s.id?ic('check','ok-ic'):''}</div>`).join('')}</div></div>`;
     }
     return `<div id="svtop">${svTopHTML()}</div>
@@ -1836,6 +1841,7 @@ function svTopHTML(){
   return h;
 }
 function gbtnHTML(key){return `<span class="gping ${S.grpCC===key?'busy':''}" data-a="grpPing" data-cc="${key}">${S.grpCC===key?'<i class="spin"></i>':ic('wifi')}</span>`;}
+function bandHTML(cc){return cc?`<img class="flagband" src="https://flagcdn.com/${cc}.svg" alt="" loading="lazy">`:'';}
 function nodeHTML(s,child,nameOv,withPing){
   const sel=S.srv===s.id;
   const mark=s.mark?ic('cell','hi '+(s.mark==='good'?'good':'bad')):'';
@@ -1846,13 +1852,12 @@ function nodeHTML(s,child,nameOv,withPing){
     : measuring?'<span class="ping"><i class="spin"></i></span>'
     : s.ping?`<span class="ping ${pingCl(s.ping)}">${s.ping} ms</span>`
     : '<span class="ping"></span>';
-  const icon= (child&&!GRPDEF[s.g])?'':flag(s.cc);
   let base= child?(s.sn||s.n):s.n;
   if(child&&!/[a-zа-я0-9]/i.test(base||''))base=s.n;   // короткое имя пустое/только значок → полное
   const nm= nameOv||base;
   const pingBtn= (withPing&&!s.dead)?gbtnHTML(s.g):'';
-  return `<div class="node ${child?(child===2?'child child2':'child'):''} ${sel?'sel':''} ${s.dead?'dead':''} ${S.flyout===s.id?'flyout':''}" data-a="pick" data-sid="${s.id}">
-    ${icon}<span class="name">${nm}</span>${mark}${meter}${pingBtn}${ping}
+  return `<div class="node hasband ${child?(child===2?'child child2':'child'):''} ${sel?'sel':''} ${s.dead?'dead':''} ${S.flyout===s.id?'flyout':''}" data-a="pick" data-sid="${s.id}">
+    ${bandHTML(s.cc)}<span class="name">${nm}</span>${mark}${meter}${pingBtn}${ping}
     <span class="act ${s.fav?'fav':''}" data-a="fav" data-sid="${s.id}">${ic(s.fav?'star-f':'star')}</span></div>`;
 }
 function svListHTML(){
@@ -1912,10 +1917,10 @@ function svListHTML(){
     const name=def?def.n:CCN[e.cc]||e.cc;
     const n=e.list.length;
     const sub= e.cc==='world'?n+' стран':n+(n<5?' сервера':' серверов');
-    const icon=def?def.i():flag(e.cc);
+    const lead=def?def.i():bandHTML(e.cc);
     const bp=best(e), hasSel=e.list.some(s=>s.id===S.srv)||(e.cc==='lb'&&lbLte.some(s=>s.id===S.srv));
     const pingStr=bp<99999?`<span class="ping ${pingCl(bp)}">от ${bp} ms</span>`:'';
-    h+=`<div class="node grp" data-a="grp" data-cc="${e.cc}">${icon}
+    h+=`<div class="node grp ${def?'':'hasband'}" data-a="grp" data-cc="${e.cc}">${lead}
       <span class="name">${name}<small>${sub}</small></span>
       ${!open&&hasSel?ic('check','selhint'):''}${gbtnHTML(e.cc)}${pingStr||'<span class="ping"></span>'}
       <span class="gtail">${ic('chev-d','chev'+(open?' rot':''))}</span></div>`;
