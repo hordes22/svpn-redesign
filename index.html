@@ -368,18 +368,17 @@ input,textarea{user-select:text}
 .node.grp .chev.rot{transform:rotate(180deg)}
 .node.child{margin-left:26px}
 .node.child2{margin-left:48px}
-/* кнопка проверки пинга — явная кнопка (не путать с шевроном) */
-.gping{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:var(--muted);flex:none;
-  background:var(--surface);box-shadow:inset 0 0 0 1px var(--divider);transition:background .12s,color .12s}
+/* кнопка проверки пинга — просто иконка, без подложки */
+.gping{width:32px;height:34px;border-radius:9px;display:grid;place-items:center;color:var(--muted);flex:none;transition:color .12s,background .12s}
 .gping:active{background:var(--elev)}
-.gping .ic{width:17px;height:17px}
-.gping.busy{color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+.gping .ic{width:18px;height:18px}
+.gping.busy{color:var(--brand)}
 .gping .spin{width:14px;height:14px;color:var(--brand)}
-.node.flyout{animation:srv-out .5s cubic-bezier(.45,0,.55,1) forwards;overflow:hidden;pointer-events:none;position:relative;z-index:2}
+.node.flyout{animation:srv-out .82s cubic-bezier(.5,0,.5,1) forwards;overflow:hidden;pointer-events:none;position:relative;z-index:2}
 @keyframes srv-out{
   0%{transform:translateX(0);opacity:1}
-  18%{transform:translateX(-6px);box-shadow:inset 0 0 0 1.5px var(--danger)}
-  55%{transform:translateX(0);box-shadow:inset 0 0 0 1.5px var(--danger)}
+  22%{transform:translateX(-7px);box-shadow:inset 0 0 0 1.5px var(--danger)}
+  52%{transform:translateX(0);box-shadow:inset 0 0 0 1.5px var(--danger)}
   100%{transform:translateX(112%);opacity:0;max-height:0;min-height:0;margin-top:-7px;padding-top:0;padding-bottom:0;box-shadow:none}
 }
 .protoseg{align-self:center;width:min(300px,100%);background:var(--surface)}
@@ -961,7 +960,7 @@ function nextGrpPing(){
   if(Math.random()<0.13){                              // сервер не ответил → улетает в «Не отвечают»
     S.flyout=s.id; liveServers();
     simT.grp=setTimeout(()=>{s.dead=true;s.ping=null;s.mark=null;S.flyout=null;liveServers();
-      simT.grp=setTimeout(nextGrpPing,130);},500);
+      simT.grp=setTimeout(nextGrpPing,130);},840);
   }else{
     s.ping=pingFor(s); liveServers();
     simT.grp=setTimeout(nextGrpPing,230);
