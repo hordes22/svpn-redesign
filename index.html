@@ -319,9 +319,16 @@ input,textarea{user-select:text}
 .progress>*{position:relative}
 .progress .stop{margin-left:auto;color:var(--danger);font-weight:700}
 .sortrow{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
-.legendbox{background:var(--surface2);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
-.legend{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--muted)}
-.legend .ic{width:15px;height:15px}
+.legend{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--muted);line-height:1.3}
+.legend .ic{width:15px;height:15px;flex:none}
+.legend b{font-weight:600}
+.legendcatch{position:absolute;inset:0;z-index:28}
+.legendpop{position:absolute;top:58px;left:14px;right:14px;z-index:29;background:var(--elev);border-radius:14px;
+  padding:13px 14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 16px 44px rgba(0,0,0,.45);
+  outline:1px solid var(--divider);animation:popin .16s ease}
+@keyframes popin{from{opacity:0;transform:translateY(-6px)}}
+.legendpop::before{content:"";position:absolute;top:-6px;left:16px;width:12px;height:12px;background:var(--elev);
+  transform:rotate(45deg);border-left:1px solid var(--divider);border-top:1px solid var(--divider)}
 .good{color:var(--ok)} .bad{color:var(--warn)}
 .nodes{display:flex;flex-direction:column;gap:7px}
 .sect{font-size:11px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--muted);margin:8px 4px 1px}
@@ -458,6 +465,9 @@ input,textarea{user-select:text}
 .subrow .smore{width:34px;height:40px;display:grid;place-items:center;flex:none;color:var(--muted)}
 .subrow .smore:active{background:var(--surface2);border-radius:9px}
 .subrow .smore .ic{width:20px;height:20px}
+.subrow .smore.ok{color:var(--brand)} .subrow .smore.ok .ic{width:22px;height:22px}
+.subrow.editing{box-shadow:inset 0 0 0 1.5px var(--brand);border-radius:12px}
+.subrow .rin{width:100%;background:transparent;border:0;outline:0;color:var(--on);font:inherit;font-size:14.5px;font-weight:600;padding:0}
 .dialog.actionsheet{top:auto;bottom:14px;left:12px;right:12px;transform:none;padding:7px;animation:sup .26s cubic-bezier(.32,.72,.24,1)}
 .as-title{font-size:12px;color:var(--muted);text-align:center;padding:9px 8px 7px;font-weight:600}
 .as-item{display:flex;align-items:center;gap:13px;padding:14px 15px;font-size:16px;font-weight:550;border-radius:12px}
@@ -902,7 +912,7 @@ let S={}, stk=[];
 function resetState(){
   S={
     view:'main', dlg:null, afterAuth:false,
-    sub:'active', proto:'vless', trial:false, subs:DEFAULT_SUBS(), activeId:'100201', delTarget:null,
+    sub:'active', proto:'vless', trial:false, subs:DEFAULT_SUBS(), activeId:'100201', delTarget:null, editSub:null,
     vpn:'off', secs:0, dl:0, ul:0, srv:null, srvWG:101,
     balance:250, bonus:120,
     servers:SRV_MASTER.map(s=>({...s,ping:null,speed:null,mark:null,fav:s.id===1})),
@@ -1075,8 +1085,9 @@ const A={
   proto:d=>{S.proto=d.v;S.srv=null;const a=subOfProto(d.v);if(a)S.activeId=a.id;if(S.vpn!=='off'){S.vpn='off';clearTimeout(simT.conn)}draw()},
   assignSub:d=>{const sb=S.subs.find(x=>x.id===d.v);if(!sb)return;S.activeId=sb.id;S.proto=sb.proto;S.srv=null;draw();toast('Подписка используется на этом устройстве')},
   rowMenu:d=>{S.delTarget=d.v;S.dlg='rowMenu';draw()},
-  renameSub:d=>{S.delTarget=d.v;S.dlg='renameSub';draw();setTimeout(()=>{const i=$('#renameIn');if(i){i.focus();i.select&&i.select()}},60)},
-  doRename:()=>{const sb=S.subs.find(x=>x.id===S.delTarget);const v=($('#renameIn')?.value||'').trim();if(sb&&v)sb.name=v;S.dlg=null;S.delTarget=null;draw()},
+  renameSub:d=>{S.dlg=null;S.editSub=d.v;draw();setTimeout(()=>{const i=$('#editName');if(i){i.focus();i.select&&i.select()}},60)},
+  saveRename:d=>{const sb=S.subs.find(x=>x.id===(d?.v||S.editSub));const v=($('#editName')?.value||'').trim();if(sb&&v)sb.name=v;S.editSub=null;draw()},
+  cancelRename:()=>{S.editSub=null;draw()},
   delSub:d=>{S.delTarget=d.v;S.dlg='delSub';draw()},
   doDelSub:()=>{S.subs=S.subs.filter(x=>x.id!==S.delTarget);
     if(!S.subs.some(x=>x.id===S.activeId)){if(S.subs.length){S.activeId=S.subs[0].id;S.proto=S.subs[0].proto}else S.sub='none'}
@@ -1220,6 +1231,8 @@ document.addEventListener('input',e=>{
   if(el.id==='appq'){S.qGlobal=el.value;const b=$('#applist');if(b)b.innerHTML=appListInner()}
 });
 document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&e.target.id==='editName'){A.saveRename();return}
+  if(e.key==='Escape'&&S.editSub){S.editSub=null;draw();return}
   if(e.key==='Escape'){if(S.dlg){S.dlg=null;draw()}else back()}
   if(e.key==='Enter'&&e.target.id==='chatIn')A.chatSend();
   if(e.key==='Enter'&&e.target.id==='siteIn')A.siteAdd();
@@ -1249,10 +1262,7 @@ const VIEWS={
   main(){
     const si=subInfo(), on=S.vpn==='on', busy=S.vpn==='busy';
     const lk= si.st!=='active';
-    const stat= lk?`<span class="statcap"><i></i>Подписка ${si.st==='expired'?'истекла':'не активна'}</span>`
-      : on?`<span class="statcap on"><i></i>Подключено</span>`
-      : busy?`<span class="statcap busy"><i></i>Подключение…</span>`
-      : `<span class="statcap"><i></i>Отключено</span>`;
+    const stat= lk?`<span class="statcap"><i></i>Подписка ${si.st==='expired'?'истекла':'не активна'}</span>`:'';
     const locked= si.st!=='active';
     const ctrl= locked
       ? (BRAND()==='sigma'
@@ -1286,8 +1296,7 @@ const VIEWS={
       bottom=`<div class="subchip warn" data-a="sheet" data-id="sub"><i></i>Подписка истекла — оплатить ${ic('chev-r')}</div>`;
     else if(ownedProtos().length>=2)
       bottom=`<div class="seg protoseg">${ownedProtos().map(x=>`<span class="${S.proto===x?'on':''}" data-a="proto" data-v="${x}">${PROTO_T[x]}</span>`).join('')}</div>`;
-    else
-      bottom=`<div class="subchip" data-a="sheet" data-id="sub"><i></i>${si.name} · ${si.days} дн. ${ic('chev-r')}</div>`;
+    // одна подписка — внизу ничего не показываем
     return `<div class="app">
       <div class="topbar">
         <span class="ibtn" data-a="sheet" data-id="menu">${ic('menu')}</span>
@@ -1489,6 +1498,14 @@ const SHEETS={
       const act=S.activeId===sb.id;
       const fl=(sb.flags||[]).map(f=>`<i class="flag ${f}"></i>`).join('');
       const status=exp?'Истекла':`Активна · ${sb.days} дн.`;
+      if(S.editSub===sb.id){   // инлайн-редактирование названия прямо в строке
+        return `<div class="subrow editing">
+          <span class="radio ${act?'on':''}">${act?ic('check'):''}</span>
+          <span class="sinfo"><input class="rin" id="editName" value="${(sb.name||'').replace(/"/g,'&quot;')}" maxlength="40">
+            <small>${status} · <span class="mono">#${sb.id}</span></small></span>
+          <span class="smore" data-a="cancelRename">${ic('close')}</span>
+          <span class="smore ok" data-a="saveRename" data-v="${sb.id}">${ic('check')}</span></div>`;
+      }
       return `<div class="subrow" data-a="assignSub" data-v="${sb.id}">
         <span class="radio ${act?'on':''}">${act?ic('check'):''}</span>
         <span class="sinfo"><b>${sb.name} <span class="miniflags">${fl}</span></b>
@@ -1800,19 +1817,10 @@ function svTopHTML(){
       ${S.test.kind==='ping'?'Пинг':'Скорость'} ${S.test.done}/${S.test.total}<span class="stop" data-a="stop">Стоп</span></div>`;
   }
   let h=`<div class="tests"><span class="tb" data-a="ping">${ic('wifi')}Пинг</span><span class="tb" data-a="speed">${ic('gauge')}Тест скорости</span></div>`;
-  h+=`<div class="g10"></div><div class="sortrow">`;
   if(S.pingDone){
-    h+=`Сортировка: <span class="chip fit ${S.sort==='ping'?'on':''}" data-a="sort" data-v="ping">По пингу</span>`;
+    h+=`<div class="g10"></div><div class="sortrow">Сортировка: <span class="chip fit ${S.sort==='ping'?'on':''}" data-a="sort" data-v="ping">По пингу</span>`;
     if(S.speedDone)h+=`<span class="chip fit ${S.sort==='speed'?'on':''}" data-a="sort" data-v="speed">По скорости</span>`;
-  }
-  h+=`<span style="margin-left:auto;display:inline-flex;gap:5px;align-items:center" data-a="legend">${ic('info')}<span style="font-weight:600">Как читать</span></span></div>`;
-  if(S.legendOpen){
-    h+=`<div class="g10"></div><div class="legendbox">
-      <div class="legend">${ic('cell','good')}Хорошо работает у вашего оператора (МТС)</div>
-      <div class="legend">${ic('cell','bad')}У вашего оператора часто не отвечает</div>
-      <div class="legend" style="opacity:.75;padding-left:23px">По замерам пользователей за двое суток</div>
-      <div class="legend">${ic('wifi')}Кнопка у группы пингует только её — не весь список.</div>
-      <div class="legend">Без VPN пинг идёт через всю цепочку — 300–450 мс тут норма.</div></div>`;
+    h+=`</div>`;
   }
   return h;
 }
@@ -1942,13 +1950,6 @@ function dlgHTML(){
       <div class="as-item danger" data-a="delSub" data-v="${sb.id}">${ic('trash')}Удалить</div>
       <div class="as-item cancel" data-a="dlgclose">Отмена</div></div>`);
   }
-  if(S.dlg==='renameSub'){
-    const sb=S.subs.find(x=>x.id===S.delTarget)||{};
-    return wrap(`<div class="dialog"><h3>Название подписки</h3>
-      <p>Задайте понятное имя — например «Домашний» или «Для работы».</p>
-      <div class="field" style="background:var(--surface2)">${ic('pencil')}<input id="renameIn" value="${(sb.name||'').replace(/"/g,'&quot;')}" maxlength="40"></div>
-      <div class="acts"><span class="tbtn dim" data-a="dlgclose">Отмена</span><span class="tbtn" data-a="doRename">Сохранить</span></div></div>`);
-  }
   if(S.dlg==='delSub'){
     const sb=S.subs.find(x=>x.id===S.delTarget)||{};
     return wrap(`<div class="dialog"><h3>Удалить подписку?</h3>
@@ -1959,34 +1960,65 @@ function dlgHTML(){
   return '';
 }
 
-/* ─── Сборка кадра ─── */
-function sheetShell(t){
+/* ─── Сборка кадра (согласование слоёв — без повторной анимации) ─── */
+function shellClass(t){
+  const def=SHEETS[t.id]||{}; const kind=def.kind||'sheet';
+  return kind==='drawer'?'drawer':kind==='page'?'page':'sheet'+(def.tall?' tall':'');
+}
+function shellInner(t,i){
   const def=SHEETS[t.id]; if(!def)return'';
   const kind=def.kind||'sheet';
   const title=typeof def.t==='function'?def.t():def.t;
-  const showBack=stk.length>1||(t.id==='buy'&&(S.buyStep||1)>1);
-  if(kind==='drawer') return `<div class="drawer">${def.body(t)}</div>`;
-  if(kind==='page') return `<div class="page">
-    <div class="pagehead"><span class="ibtn" data-a="back">${ic('back')}</span><h3>${title}</h3></div>
-    ${def.body(t)}</div>`;
-  return `<div class="sheet ${def.tall?'tall':''}"><i class="grab"></i>
-    <div class="shead">${showBack?`<span class="circ l" data-a="back">${ic('back')}</span>`:''}
-      <h3>${title}</h3><span class="circ r" data-a="close">${ic('close')}</span></div>
-    ${def.body(t)}</div>`;
+  const showBack=i>0||(t.id==='buy'&&(S.buyStep||1)>1);
+  if(kind==='drawer')return def.body(t);
+  if(kind==='page')return `<div class="pagehead"><span class="ibtn" data-a="back">${ic('back')}</span><h3>${title}</h3></div>${def.body(t)}`;
+  const leftBtn= t.id==='servers' ? `<span class="circ l" data-a="legend">${ic('help')}</span>`
+    : (showBack?`<span class="circ l" data-a="back">${ic('back')}</span>`:'');
+  const legPop= (t.id==='servers'&&S.legendOpen)?legendPopHTML():'';
+  return `<i class="grab"></i><div class="shead">${leftBtn}<h3>${title}</h3><span class="circ r" data-a="close">${ic('close')}</span></div>${def.body(t)}${legPop}`;
+}
+function legendPopHTML(){
+  return `<div class="legendcatch" data-a="legend"></div>
+    <div class="legendpop">
+      <div class="legend">${ic('cell','good')}Зелёный значок сети — хорошо работает у вашего оператора</div>
+      <div class="legend">${ic('cell','bad')}Оранжевый — у оператора часто не отвечает</div>
+      <div class="legend">${ic('wifi')}Кнопка-пинг у группы меряет только её серверы</div>
+      <div class="legend">Пинг: <b class="good">зелёный</b> быстрый, <b class="bad">оранжевый</b> средний, красный медленный</div>
+      <div class="legend" style="opacity:.8">Без VPN пинг идёт через всю цепочку — 300–450 мс норма</div>
+    </div>`;
 }
 function draw(){
   $('#sbbar').innerHTML=S.view==='scan'?'':sbHTML();
   $('#screen').innerHTML=(VIEWS[S.view]||VIEWS.main)();
-  let L='';
-  if(stk.length){
-    const top=stk[stk.length-1], kind=(SHEETS[top.id]||{}).kind||'sheet';
-    // страница кроет экран целиком — затемнение не нужно
-    if(kind!=='page')L+=`<div class="scrim" data-a="back"></div>`;
-    L+=sheetShell(top);
-  }
-  if(S.dlg)L+=dlgHTML();
-  $('#layer').innerHTML=L;
+  renderLayer();
   after();
+}
+function renderLayer(){
+  const layer=$('#layer');
+  const keep=new Set(); let topEl=null, topZ=25;
+  stk.forEach((t,i)=>{
+    const key=i+':'+t.id; keep.add(key);
+    const cls=shellClass(t);
+    let el=layer.querySelector(':scope > [data-key="'+key+'"]');
+    if(el&&el.dataset.cls===cls){ el.innerHTML=shellInner(t,i); }   // обновляем на месте — без повторной анимации
+    else { if(el)el.remove(); el=document.createElement('div'); el.className=cls; el.dataset.key=key; el.dataset.cls=cls; el.innerHTML=shellInner(t,i); }
+    el.style.zIndex=(topZ=25+i*2);
+    layer.appendChild(el); topEl=el;
+  });
+  layer.querySelectorAll(':scope > [data-key]').forEach(el=>{ if(!keep.has(el.dataset.key))el.remove(); });
+  // затемнение под верхней шторкой (страница кроет экран целиком — не нужно)
+  let scrim=layer.querySelector(':scope > .scrim');
+  const topKind= stk.length?((SHEETS[stk[stk.length-1].id]||{}).kind||'sheet'):null;
+  if(stk.length&&topKind!=='page'){
+    if(!scrim){scrim=document.createElement('div');scrim.className='scrim';scrim.setAttribute('data-a','back');}
+    scrim.style.zIndex=topZ-1; layer.insertBefore(scrim,topEl);
+  } else if(scrim){scrim.remove();}
+  // диалоги
+  let dl=layer.querySelector(':scope > #dlgRoot');
+  if(!dl){dl=document.createElement('div');dl.id='dlgRoot';dl.style.cssText='position:absolute;inset:0;z-index:60';layer.appendChild(dl);}
+  layer.appendChild(dl);
+  const dsig=S.dlg||'';
+  if(dl.dataset.sig!==dsig){ dl.innerHTML=S.dlg?dlgHTML():''; dl.dataset.sig=dsig; dl.style.pointerEvents=S.dlg?'auto':'none'; }
 }
 function after(){
   const cv=$('#qrcv'); if(cv)qrDraw(cv);
@@ -2114,6 +2146,10 @@ function setSwitch(k,v){
   root.dataset[k]=v;
   document.querySelectorAll('#sw-'+k+' button').forEach(b=>b.classList.toggle('on',b.value===v));
   try{localStorage.setItem('rd-'+k,v)}catch(e){}
+  if(k==='theme'){   // чистый перекрас через CSS-переменные — без перерисовки/анимаций
+    document.querySelectorAll('.themesw span').forEach(s=>s.classList.toggle('on',s.dataset.v===v));
+    return;
+  }
   drawRail();draw();
 }
 ['os','brand','theme'].forEach(k=>{
