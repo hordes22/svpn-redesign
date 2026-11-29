@@ -1264,12 +1264,6 @@ const VIEWS={
     const month= S.proto==='mobile'
       ? `<div class="month" data-a="sheet" data-id="traffic">Осталось 12,4 ГБ из 30 · <u>Докупить</u></div>`
       : `<div class="month">2,4 ГБ за месяц</div>`;
-    const cipher={vless:'VLESS · Reality',mobile:'Mobile · XHTTP',wg:'WireGuard'}[S.proto];
-    const secpanel= on?`<div class="secpanel">
-      <div class="si"><span>Протокол</span><b>${cipher}</b></div>
-      <div class="si"><span>Шифр</span><b>ChaCha20-Poly1305</b></div>
-      <div class="si"><span>Утечки</span><b class="ok">${ic('check')}DNS защищён</b></div>
-    </div>`:'';
     let bottom='';
     if(si.st==='none')
       bottom=`<div class="ctablock"><p>Чтобы пользоваться сервисом,<br>активируйте подписку</p>
@@ -1298,7 +1292,7 @@ const VIEWS={
         ${ctrl}
         ${locked?'' : `<div class="svpick" data-a="sheet" data-id="servers">${pickIco}
           <span class="t">${pickT}${pickS?`<small>${pickS}</small>`:''}</span>${ic('chev-d','chev')}</div>
-        <div class="infoslot">${secpanel||month}</div>`}
+        ${month}`}
       </div>
       ${bottom}
     </div>`;
