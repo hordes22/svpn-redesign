@@ -343,9 +343,13 @@ input,textarea{user-select:text}
 .nodes{display:flex;flex-direction:column;gap:7px}
 .sect{font-size:11px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--muted);margin:8px 4px 1px}
 .node{display:flex;align-items:center;gap:11px;min-height:54px;padding:6px 4px 6px 13px;border-radius:14px;
-  background:var(--surface2);font-size:15px;font-weight:500;transition:background .12s,box-shadow .15s}
+  background:var(--surface2);font-size:15px;font-weight:500;transition:background .12s,box-shadow .15s;position:relative}
 .node:active{background:var(--elev)}
 .node.sel{box-shadow:inset 0 0 0 1.5px var(--brand)}
+/* флаг-прямоугольник на всю высоту строки: слева скруглён по форме, справа прямой срез */
+.node.hasband{padding-left:70px}
+.flagband{position:absolute;left:0;top:0;bottom:0;width:58px;object-fit:cover;border-radius:14px 0 0 14px;
+  box-shadow:inset -1px 0 0 rgba(0,0,0,.28)}
 .node .name{flex:1;min-width:0;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .node .name small{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:1px}
 .node .globe{width:26px;height:26px;color:var(--muted)}
@@ -1448,7 +1452,7 @@ const SHEETS={
     if(S.proto==='wg'){
       return `<div class="sbody"><div class="notice i">${ic('info')}<span>После смены страны WireGuard подключается не сразу — подождите около двух минут.</span></div>
         <div class="g14"></div><div class="nodes">${WG_SRV.map(s=>`
-          <div class="node ${S.srvWG===s.id?'sel':''}" data-a="pick" data-sid="${s.id}">${flag(s.cc)}<span class="name">${s.n}</span>
+          <div class="node hasband ${S.srvWG===s.id?'sel':''}" data-a="pick" data-sid="${s.id}">${bandHTML(s.cc)}<span class="name">${s.n}</span>
           ${S.srvWG===s.id?ic('check','ok-ic'):''}</div>`).join('')}</div></div>`;
     }
     return `<div id="svtop">${svTopHTML()}</div>
@@ -1851,8 +1855,8 @@ function nodeHTML(s,child,nameOv,withPing){
   if(child&&!/[a-zа-я0-9]/i.test(base||''))base=s.n;   // короткое имя пустое/только значок → полное
   const nm= nameOv||base;
   const pingBtn= (withPing&&!s.dead)?gbtnHTML(s.g):'';
-  return `<div class="node ${child?(child===2?'child child2':'child'):''} ${sel?'sel':''} ${s.dead?'dead':''} ${S.flyout===s.id?'flyout':''}" data-a="pick" data-sid="${s.id}">
-    ${flag(s.cc)}<span class="name">${nm}</span>${mark}${meter}${pingBtn}${ping}
+  return `<div class="node hasband ${child?(child===2?'child child2':'child'):''} ${sel?'sel':''} ${s.dead?'dead':''} ${S.flyout===s.id?'flyout':''}" data-a="pick" data-sid="${s.id}">
+    ${bandHTML(s.cc)}<span class="name">${nm}</span>${mark}${meter}${pingBtn}${ping}
     <span class="act ${s.fav?'fav':''}" data-a="fav" data-sid="${s.id}">${ic(s.fav?'star-f':'star')}</span></div>`;
 }
 function svListHTML(){
@@ -1912,10 +1916,10 @@ function svListHTML(){
     const name=def?def.n:CCN[e.cc]||e.cc;
     const n=e.list.length;
     const sub= e.cc==='world'?n+' стран':n+(n<5?' сервера':' серверов');
-    const lead=def?def.i():flag(e.cc);
+    const lead=def?def.i():bandHTML(e.cc);
     const bp=best(e), hasSel=e.list.some(s=>s.id===S.srv)||(e.cc==='lb'&&lbLte.some(s=>s.id===S.srv));
     const pingStr=bp<99999?`<span class="ping ${pingCl(bp)}">от ${bp} ms</span>`:'';
-    h+=`<div class="node grp" data-a="grp" data-cc="${e.cc}">${lead}
+    h+=`<div class="node grp ${def?'':'hasband'}" data-a="grp" data-cc="${e.cc}">${lead}
       <span class="name">${name}<small>${sub}</small></span>
       ${!open&&hasSel?ic('check','selhint'):''}${gbtnHTML(e.cc)}${pingStr||'<span class="ping"></span>'}
       <span class="gtail">${ic('chev-d','chev'+(open?' rot':''))}</span></div>`;
