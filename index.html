@@ -137,6 +137,11 @@ input,textarea{user-select:text}
 .pill.on{background:var(--brand);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--brand) 60%,#000)}
 .pill.on .knob{left:163px}.pill.on .knob .ic{color:var(--brand)}
 .pill.busy .knob{left:85px}
+.pill.locked{background:var(--surface2);opacity:.9}
+.pill.locked .knob{left:85px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--divider)}
+.pill.locked .knob .ic{color:var(--muted)}
+.widebtn.locked{background:var(--surface2);color:var(--muted);box-shadow:inset 0 0 0 1px var(--divider)}
+.widebtn.locked .ic{width:18px;height:18px}
 /* Alpha: широкая кнопка — плоская, без свечения */
 .widebtn{margin-top:32px;width:296px;height:60px;border-radius:14px;background:var(--brand);color:var(--brand-on);
   display:flex;gap:11px;align-items:center;justify-content:center;font-size:17px;font-weight:700;letter-spacing:.2px;
@@ -265,6 +270,43 @@ input,textarea{user-select:text}
 .sbody::-webkit-scrollbar{display:none}
 .sbody>*{flex:none}
 
+/* ── Страница (push справа) — для разделов настроек ── */
+.page{position:absolute;inset:0;z-index:25;background:var(--bg);display:flex;flex-direction:column;
+  animation:pagein .26s cubic-bezier(.32,.72,.24,1)}
+@keyframes pagein{from{transform:translateX(100%)}}
+.pagehead{display:flex;align-items:center;gap:10px;padding:calc(var(--sbh) + 8px) 14px 10px;flex:none;
+  border-bottom:1px solid var(--divider)}
+.pagehead .ibtn{width:38px;height:38px;border-radius:11px;background:var(--surface)}
+.pagehead h3{margin:0;font-size:18px;font-weight:700;letter-spacing:-.2px}
+.page .sbody{flex:1;padding:16px 18px 24px}
+.page .label:first-child{margin-top:2px}
+
+/* ── Шторка меню (слева, строгая) ── */
+.drawer{position:absolute;top:0;left:0;bottom:0;z-index:25;width:82%;max-width:312px;background:var(--surface);
+  display:flex;flex-direction:column;padding:calc(var(--sbh) + 12px) 0 14px;
+  box-shadow:6px 0 40px rgba(0,0,0,.4);animation:drawin .26s cubic-bezier(.32,.72,.24,1)}
+@keyframes drawin{from{transform:translateX(-100%)}}
+.dwr-head{display:flex;align-items:center;gap:12px;padding:4px 18px 16px;margin-bottom:6px;border-bottom:1px solid var(--divider)}
+.dwr-head .av{width:42px;height:42px;border-radius:50%;background:var(--surface2);display:grid;place-items:center;color:var(--muted);flex:none}
+.dwr-head .av .ic{width:22px;height:22px}
+.dwr-head b{font-size:15px;font-weight:650;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dwr-head small{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.dwr-head .chev{width:15px;height:15px;color:var(--muted);flex:none}
+.dwr-list{flex:1;overflow-y:auto;padding:8px 10px;scrollbar-width:none}
+.dwr-list::-webkit-scrollbar{display:none}
+.dwr-row{display:flex;align-items:center;gap:13px;padding:11px 12px;border-radius:10px;font-size:14.5px;font-weight:550;min-height:44px}
+.dwr-row:active{background:var(--surface2)}
+.dwr-row>.ic{width:20px;height:20px;color:var(--muted)}
+.dwr-row .grow{flex:1;min-width:0}
+.dwr-row small{display:block;font-size:11.5px;font-weight:400;color:var(--muted);margin-top:1px}
+.dwr-row .chev{width:15px;height:15px;color:var(--muted);opacity:.7}
+.dwr-foot{padding:12px 16px 0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--divider);
+  display:flex;align-items:center;justify-content:space-between}
+.themesw{display:inline-flex;background:var(--surface2);border-radius:9px;padding:3px;gap:2px;box-shadow:inset 0 0 0 1px var(--divider)}
+.themesw span{width:32px;height:28px;display:grid;place-items:center;border-radius:7px;color:var(--muted);transition:background .15s,color .15s}
+.themesw span.on{background:var(--cta);color:var(--cta-on)}
+.themesw .ic{width:16px;height:16px}
+
 /* ── Список серверов ── */
 .tests{display:flex;gap:8px}
 .tb{flex:1;height:46px;border-radius:14px;background:var(--surface2);display:flex;gap:8px;align-items:center;
@@ -320,14 +362,12 @@ input,textarea{user-select:text}
   100%{transform:translateX(112%);opacity:0;max-height:0;min-height:0;margin-top:-7px;padding-top:0;padding-bottom:0;box-shadow:none}
 }
 .protoseg{align-self:center;width:min(300px,100%);background:var(--surface)}
-.meter{display:flex;align-items:flex-end;gap:5px;font-family:var(--mono);font-size:11.5px;font-weight:600;color:var(--ok);font-variant-numeric:tabular-nums}
-.meter .bars{display:flex;align-items:flex-end;gap:2px;height:14px}
-.meter .bars i{width:3px;border-radius:1px;background:var(--muted);opacity:.3}
-.meter .bars i:nth-child(1){height:5px}.meter .bars i:nth-child(2){height:8px}
-.meter .bars i:nth-child(3){height:11px}.meter .bars i:nth-child(4){height:14px}
-.meter.l1 .bars i:nth-child(-n+1),.meter.l2 .bars i:nth-child(-n+2),
-.meter.l3 .bars i:nth-child(-n+3),.meter.l4 .bars i{background:currentColor;opacity:1}
-.meter.l1,.meter.l2{color:var(--warn)}
+/* скорость: горизонтальная полоска + число (не путать с «лесенкой» сети) */
+.spd{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;font-weight:600;color:var(--ok);font-variant-numeric:tabular-nums}
+.spd .track{width:28px;height:4px;border-radius:2px;background:var(--surface2);box-shadow:inset 0 0 0 1px var(--divider);overflow:hidden;flex:none}
+.spd .track i{display:block;height:100%;background:currentColor;border-radius:2px}
+.spd.l1,.spd.l2{color:var(--warn)}
+.spd .u{opacity:.65;font-size:9.5px}
 .deadrow{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;font-size:13.5px;color:var(--muted)}
 .deadrow span{display:flex;gap:6px;align-items:center}
 .deadrow .ic{width:16px;height:16px}
@@ -658,6 +698,7 @@ input,textarea{user-select:text}
 <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
 <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
 <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.8 6.8 0 0 0 9.7 9.7z"/></symbol>
 </defs></svg>
 
 <div class="pagebar">
@@ -900,7 +941,6 @@ function trafStr(){return '↓ '+S.dl.toFixed(1)+' МБ · ↑ '+S.ul.toFixed(1)
 function pingCl(p){return p<450?'g':p<900?'o':'r'}
 function meterL(v){return v>=80?'l4':v>=50?'l3':v>=25?'l2':'l1'}
 function curSrv(){return S.servers.find(s=>s.id===S.srv)||null}
-function genIP(){return [185,188,193,45,51][rnd(0,4)]+'.'+rnd(10,250)+'.'+rnd(10,250)+'.'+rnd(2,250)}
 
 /* ─── Тосты, таймеры, симуляции ─── */
 let toastT=null;
@@ -1005,11 +1045,10 @@ const A={
   dlgclose:()=>{S.dlg=null;draw()},
 
   vpn:()=>{
+    if(S.sub!=='active'||!S.subs.length){openSheet('sub');return}   // замок → раздел подписки
     if(S.vpn==='off'){
-      if(S.sub==='none'){toast('Сначала активируйте подписку');return}
-      if(S.sub==='expired'){S.dlg='expired';draw();return}
       S.vpn='busy';draw();
-      simT.conn=setTimeout(()=>{S.vpn='on';S.secs=0;S.dl=0;S.ul=0;S.ip=genIP();draw()},1500);
+      simT.conn=setTimeout(()=>{S.vpn='on';S.secs=0;S.dl=0;S.ul=0;draw()},1500);
     } else { clearTimeout(simT.conn); S.vpn='off'; draw(); }
   },
   pick:d=>{
@@ -1196,6 +1235,7 @@ Object.assign(A,{
   focusCode:()=>{const i=$('#codeIn');if(i)i.focus()},
   logsRep:()=>{S.logsRep=!(S.logsRep!==false);draw()},
   sheet:d=>{if(d.id==='promo')S.promoDone=false;openSheet(d.id,d)},
+  nav:d=>{stk=stk.filter(x=>x.id!=='menu');if(d.id==='promo')S.promoDone=false;openSheet(d.id,d)},
 });
 
 function sbHTML(){
@@ -1208,14 +1248,21 @@ function sbHTML(){
 const VIEWS={
   main(){
     const si=subInfo(), on=S.vpn==='on', busy=S.vpn==='busy';
-    const stat= on?`<span class="statcap on"><i></i>Подключено</span>`
+    const lk= si.st!=='active';
+    const stat= lk?`<span class="statcap"><i></i>Подписка ${si.st==='expired'?'истекла':'не активна'}</span>`
+      : on?`<span class="statcap on"><i></i>Подключено</span>`
       : busy?`<span class="statcap busy"><i></i>Подключение…</span>`
       : `<span class="statcap"><i></i>Отключено</span>`;
-    const ctrl= BRAND()==='sigma'
-      ? `<div class="pill ${on?'on':''} ${busy?'busy':''}" data-a="vpn"><span class="knob">${busy?'<i class="spin"></i>':ic('power')}</span></div>`
-      : (on?`<div class="widebtn on" data-a="vpn">${ic('bolt')}Отключить</div>`
-        :busy?`<div class="widebtn" data-a="vpn" style="opacity:.85"><i class="spin"></i>Подключаем…</div>`
-        :`<div class="widebtn" data-a="vpn">${ic('bolt')}Подключиться</div>`);
+    const locked= si.st!=='active';
+    const ctrl= locked
+      ? (BRAND()==='sigma'
+          ? `<div class="pill locked" data-a="vpn"><span class="knob">${ic('lock')}</span></div>`
+          : `<div class="widebtn locked" data-a="vpn">${ic('lock')}${si.st==='expired'?'Продлить подписку':'Активировать VPN'}</div>`)
+      : (BRAND()==='sigma'
+          ? `<div class="pill ${on?'on':''} ${busy?'busy':''}" data-a="vpn"><span class="knob">${busy?'<i class="spin"></i>':ic('power')}</span></div>`
+          : (on?`<div class="widebtn on" data-a="vpn">${ic('bolt')}Отключить</div>`
+            :busy?`<div class="widebtn" data-a="vpn" style="opacity:.85"><i class="spin"></i>Подключаем…</div>`
+            :`<div class="widebtn" data-a="vpn">${ic('bolt')}Подключиться</div>`));
     let pickIco, pickT, pickS='';
     if(S.proto==='wg'){const w=WG_SRV.find(x=>x.id===S.srvWG);pickIco=flag(w.cc);pickT=w.n;pickS='WireGuard · смена страны ~2 мин'}
     else if(S.srv){const s=curSrv();pickIco=flag(s.cc);pickT=s.n}
@@ -1227,8 +1274,8 @@ const VIEWS={
     const cipher={vless:'VLESS · Reality',mobile:'Mobile · XHTTP',wg:'WireGuard'}[S.proto];
     const secpanel= on?`<div class="secpanel">
       <div class="si"><span>Протокол</span><b>${cipher}</b></div>
-      <div class="si"><span>Ваш IP</span><b>${S.ip||'—'}</b></div>
-      <div class="si"><span>Защита</span><b class="ok">${ic('check')}Без утечек DNS</b></div>
+      <div class="si"><span>Шифр</span><b>ChaCha20-Poly1305</b></div>
+      <div class="si"><span>Утечки</span><b class="ok">${ic('check')}DNS защищён</b></div>
     </div>`:'';
     let bottom='';
     if(si.st==='none')
@@ -1254,9 +1301,9 @@ const VIEWS={
         <div class="timer ${on?'':'off'}" id="tmr">${fmtT(on?S.secs:0)}</div>
         <div class="traffic" id="trf">${on?trafStr():''}</div>
         ${ctrl}
-        <div class="svpick" data-a="sheet" data-id="servers">${pickIco}
+        ${locked?'' : `<div class="svpick" data-a="sheet" data-id="servers">${pickIco}
           <span class="t">${pickT}${pickS?`<small>${pickS}</small>`:''}</span>${ic('chev-d','chev')}</div>
-        ${secpanel||month}
+        ${secpanel||month}`}
       </div>
       ${bottom}
     </div>`;
@@ -1292,7 +1339,11 @@ const VIEWS={
 
   code(){
     return `<div class="app">
-      <div class="navhead"><span class="ibtn" data-a="view" data-id="auth">${ic('back')}</span><span><b>Проверьте почту</b><small>Код отправлен на demo@example.com</small></span></div>
+      <div class="navhead"><span class="ibtn" data-a="view" data-id="auth">${ic('back')}</span></div>
+      <div style="margin-top:auto"></div>
+      <div style="text-align:center;font-size:22px;font-weight:700">Проверьте почту</div>
+      <div class="g10"></div>
+      <div class="hint" style="text-align:center">Код отправлен на demo@example.com</div>
       <div class="g24"></div>
       <div class="codebox" id="codeB" data-a="focusCode">${codeCells()}</div>
       <input id="codeIn" value="${S.code}" inputmode="numeric" style="position:absolute;opacity:0;pointer-events:none">
@@ -1401,30 +1452,32 @@ const SHEETS={
       <div class="g10" style="flex:none"></div>
       <div class="sbody"><div class="nodes" id="svlist">${svListHTML()}</div></div>`;
   }},
-  menu:{t:'Меню',body(){
+  menu:{kind:'drawer',t:'Меню',body(){
     const si=subInfo();
-    const subRow= si.st==='active'?{sub:si.name+' · '+si.days+' дн.',txt:'Подписка'}
-      : si.st==='expired'?{sub:'Истекла — продлите',txt:'Подписка'}:{sub:'Не активна',txt:'Подписка'};
-    return `<div class="sbody">
-      <div class="group">${rowHTML('person','demo@example.com',{sub:'ID 100200',a:'sheet',id:'account',chev:1})}</div>
-      <div class="g14"></div>
-      <div class="group">
-        ${rowHTML('shield',subRow.txt,{sub:subRow.sub,a:'sheet',id:'sub',chev:1,cl:si.st!=='active'?'danger':''})}
-        ${rowHTML('wallet','Баланс',{val:S.balance+' ₽ · '+S.bonus+' Б',a:'sheet',id:'pay',chev:1})}
+    const subSub= si.st==='active'?si.name+' · '+si.days+' дн.' : si.st==='expired'?'Истекла — продлите':'Не активна';
+    const dwr=(icn,label,sub,id)=>`<div class="dwr-row" data-a="nav" data-id="${id}">${ic(icn)}<span class="grow">${label}${sub?`<small>${sub}</small>`:''}</span>${ic('chev-r','chev')}</div>`;
+    return `
+      <div class="dwr-head" data-a="nav" data-id="account">
+        <span class="av">${ic('person')}</span>
+        <span style="flex:1;min-width:0"><b>demo@example.com</b><small>ID 100200</small></span>
+        ${ic('chev-r','chev')}
       </div>
-      <div class="g14"></div>
-      <div class="group">
-        ${rowHTML('devices','Устройства',{sub:'QR-вход, ТВ',a:'sheet',id:'devices',chev:1})}
-        ${rowHTML('gear','Настройки VPN',{a:'sheet',id:'vpnset',chev:1})}
-        ${rowHTML('sun','Внешний вид',{val:root.dataset.theme==='dark'?'Тёмная':'Светлая',a:'sheet',id:'look',chev:1})}
+      <div class="dwr-list">
+        ${dwr('shield','Подписка',subSub,'sub')}
+        ${dwr('wallet','Баланс',S.balance+' ₽ · '+S.bonus+' Б','pay')}
+        ${dwr('devices','Устройства','QR-вход, ТВ','devices')}
+        ${dwr('gear','Настройки VPN','','vpnset')}
+        ${dwr('help','Помощь','','help')}
       </div>
-      <div class="g14"></div>
-      <div class="group">${rowHTML('help','Помощь',{a:'sheet',id:'help',chev:1})}</div>
-      <div class="g14"></div>
-      <div class="group">${rowHTML(null,'Версия приложения',{val:OS()==='ios'?'1.1.0 (70)':'0.4.0'})}</div>
-    </div>`;
+      <div class="dwr-foot">
+        <span class="themesw">
+          <span class="${root.dataset.theme==='light'?'on':''}" data-a="themeSet" data-v="light">${ic('sun')}</span>
+          <span class="${root.dataset.theme==='dark'?'on':''}" data-a="themeSet" data-v="dark">${ic('moon')}</span>
+        </span>
+        <span>Версия ${OS()==='ios'?'1.1.0 (70)':'0.4.0'}</span>
+      </div>`;
   }},
-  sub:{t:'Подписка',body(){
+  sub:{kind:'page',t:'Подписка',body(){
     if(S.sub==='none'||!S.subs.length){
       return `<div class="sbody"><div class="subcard"><div class="st off"><i></i>Подписок нет</div>
         <div class="g6"></div><div class="hint">Купите тариф или возьмите пробный период на 3 дня.</div></div>
@@ -1459,7 +1512,7 @@ const SHEETS={
       <div class="btn ${exp?'brand':'ghost'}" data-a="buyOpen">${ic('card')}${exp?'Продлить подписку':'Купить ещё подписку'}</div>
     </div>`;
   }},
-  pay:{t:'Баланс',body(){
+  pay:{kind:'page',t:'Баланс',body(){
     return `<div class="sbody">
       <div class="balcard"><div class="hint">Баланс</div><div class="v">${S.balance} ₽</div>
         <div class="hint">Бонусы: ${S.bonus} Б · 1 бонус = 1 ₽</div></div>
@@ -1488,7 +1541,7 @@ const SHEETS={
       <div class="legal">Нажимая «Пополнить», вы соглашаетесь с офертой и обработкой персональных данных.</div>
     </div>`;
   }},
-  buy:{tall:1,t:()=>['Тип подписки','Период','Оплата'][(S.buyStep||1)-1],body(){
+  buy:{kind:'page',tall:1,t:()=>['Тип подписки','Период','Оплата'][(S.buyStep||1)-1],body(){
     const p=S.pay, step=S.buyStep||1;
     const M={t:0,m1:1,m3:3,m6:6,m12:12};
     const plabel=k=>({t:'Пробный · 3 дня',m1:'1 месяц',m3:'3 месяца',m6:'6 месяцев',m12:'12 месяцев'})[k];
@@ -1561,7 +1614,7 @@ const SHEETS={
       <div class="g10"></div><div class="hint">Чек отправили на demo@example.com</div></div>
       <div class="g14"></div><div class="btn" data-a="close">Готово</div></div>`;
   }},
-  account:{t:'Аккаунт',body(){
+  account:{kind:'page',t:'Аккаунт',body(){
     return `<div class="sbody">
       <div class="card2" style="display:flex;align-items:center;gap:12px">
         <span class="ibtn" style="background:var(--surface);border-radius:50%">${ic('person')}</span>
@@ -1577,7 +1630,7 @@ const SHEETS={
       <div class="group">${rowHTML('logout','Выход',{cl:'danger',a:'logout'})}</div>
     </div>`;
   }},
-  devices:{t:'Устройства',body(){
+  devices:{kind:'page',t:'Устройства',body(){
     return `<div class="sbody">
       <div class="hint">Подписка работает на нескольких устройствах. Добавьте телефон, планшет или ТВ.</div>
       <div class="g14"></div>
@@ -1587,18 +1640,18 @@ const SHEETS={
         ${rowHTML('tv','Связать с ТВ',{sub:'Код из приложения на телевизоре',a:'sheet',id:'tv',chev:1})}
       </div></div>`;
   }},
-  qr:{t:'Вход на другом устройстве',body(){
+  qr:{kind:'page',t:'Вход на другом устройстве',body(){
     return `<div class="sbody"><div class="hint" style="text-align:center">Наведите камеру другого телефона на код и откройте ссылку — приложение войдёт в ваш аккаунт само.</div>
       <div class="g14"></div><div class="qrbox"><canvas id="qrcv" width="250" height="250"></canvas></div>
       <div class="g14"></div><div style="text-align:center;font-weight:650">Код действует ещё 2:56</div>
       <div class="g6"></div><div class="hint" style="text-align:center">Не показывайте код посторонним: по нему можно войти в ваш аккаунт.</div></div>`;
   }},
-  tv:{t:'Связать с ТВ',body(){
+  tv:{kind:'page',t:'Связать с ТВ',body(){
     return `<div class="sbody"><div class="hint">Введите 8-значный код, который показывает приложение на телевизоре.</div>
       <div class="g14"></div><div class="field" style="letter-spacing:5px;font-variant-numeric:tabular-nums">${ic('tv')}<input maxlength="8" placeholder="— — — — — — — —"></div>
       <div class="g14"></div><div class="btn" data-a="tv">Связать</div></div>`;
   }},
-  vpnset:{t:'Настройки VPN',body(){
+  vpnset:{kind:'page',t:'Настройки VPN',body(){
     const and=OS()==='android';
     return `<div class="sbody"><div class="group">
       ${rowHTML('bolt','Автоподключение',{sub:'Включать VPN при запуске приложения',a:'tgl',k:'autoCon',tgl:S.autoCon})}
@@ -1611,22 +1664,23 @@ const SHEETS={
       <div class="group">${rowHTML(and?'grid':'scissors','Исключения для VPN',{sub:and?'Приложения мимо VPN':'Сайты мимо VPN',a:'sheet',id:'except',chev:1})}</div>
     </div>`;
   }},
-  except:{tall:1,t:()=>OS()==='android'?'Приложения и VPN':'Исключения — сайты',body(){
+  except:{kind:'page',tall:1,t:()=>OS()==='android'?'Приложения и VPN':'Исключения — сайты',body(){
     if(OS()==='android'){
-      return `<div class="seg" style="flex:none"><span class="${S.exMode==='exclude'?'on':''}" data-a="exMode" data-v="exclude">Все, кроме выбранных</span><span class="${S.exMode==='include'?'on':''}" data-a="exMode" data-v="include">Только выбранные</span></div>
-      <div class="g10" style="flex:none"></div>
-      <div class="card2 hint" style="flex:none;font-size:12.5px">${S.exMode==='exclude'
+      return `<div class="sbody">
+      <div class="seg"><span class="${S.exMode==='exclude'?'on':''}" data-a="exMode" data-v="exclude">Все, кроме выбранных</span><span class="${S.exMode==='include'?'on':''}" data-a="exMode" data-v="include">Только выбранные</span></div>
+      <div class="g10"></div>
+      <div class="card2 hint" style="font-size:12.5px">${S.exMode==='exclude'
         ?'Отмеченные приложения пойдут <b>мимо VPN</b> — напрямую. Банки, СБП, такси и госуслуги часто блокируют зарубежные IP: отметьте их, чтобы работали как обычно.'
         :'Через VPN пойдут <b>только отмеченные</b> приложения. Остальные — напрямую.'}</div>
-      <div class="g10" style="flex:none"></div>
-      <div class="field" style="flex:none">${ic('search')}<input id="appq" placeholder="Поиск приложения" value="${S.qGlobal}"></div>
-      <div class="g10" style="flex:none"></div>
-      <div style="display:flex;gap:10px;align-items:center;flex:none">
+      <div class="g10"></div>
+      <div class="field">${ic('search')}<input id="appq" placeholder="Поиск приложения" value="${S.qGlobal}"></div>
+      <div class="g10"></div>
+      <div style="display:flex;gap:10px;align-items:center">
         <span style="flex:1"><b style="font-size:14px;font-weight:550">Системные и без значка</b>
         <div class="hint">Сервисы Google, Android Auto и прочие</div></span>
         <i class="tgl ${S.sysApps?'on':''}" data-a="tgl" data-k="sysApps"></i></div>
-      <div class="g6" style="flex:none"></div>
-      <div class="sbody"><div class="applist" id="applist">${appListInner()}</div></div>`;
+      <div class="g6"></div>
+      <div class="applist" id="applist">${appListInner()}</div></div>`;
     }
     return `<div class="sbody"><div class="hint">Сайты из списка открываются напрямую, минуя VPN — например банки или госуслуги. Применится при следующем подключении.</div>
       <div class="g14"></div>
@@ -1640,14 +1694,14 @@ const SHEETS={
         :'<div class="empty">Список пуст</div>'}
     </div>`;
   }},
-  look:{t:'Внешний вид',body(){
+  look:{kind:'page',t:'Внешний вид',body(){
     const th=root.dataset.theme;
     return `<div class="sbody"><div class="seg">
       <span class="${th==='dark'?'on':''}" data-a="themeSet" data-v="dark">Тёмная</span>
       <span class="${th==='light'?'on':''}" data-a="themeSet" data-v="light">Светлая</span></div>
       <div class="g10"></div><div class="hint">Тема применяется сразу ко всему приложению.</div></div>`;
   }},
-  help:{t:'Помощь',body(){
+  help:{kind:'page',t:'Помощь',body(){
     return `<div class="sbody"><div class="group">
       ${rowHTML('chat','Чат поддержки',{sub:'Обычно отвечаем в течение часа',a:'view',id:'chat',chev:1})}
       ${rowHTML('bug','Сообщить о проблеме',{sub:'Текст + логи приложения',a:'sheet',id:'report',chev:1})}
@@ -1655,7 +1709,7 @@ const SHEETS={
       ${rowHTML('megaphone','Новости в Telegram',{sub:'41,6 тыс. подписчиков',a:'tg',chev:1})}
       </div></div>`;
   }},
-  report:{t:'Сообщить о проблеме',body(){
+  report:{kind:'page',t:'Сообщить о проблеме',body(){
     const logs=S.logsRep!==false;
     return `<div class="sbody"><div class="hint">Опишите, что не работает. Мы получим текст, версию приложения и модель устройства.</div>
       <div class="g14"></div><div class="field">
@@ -1665,7 +1719,7 @@ const SHEETS={
       <i class="tgl ${logs?'on':''}" data-a="logsRep"></i></div>
       <div class="g14"></div><div class="btn" data-a="reportSend">Отправить</div></div>`;
   }},
-  diag:{t:'Диагностика',body(){
+  diag:{kind:'page',t:'Диагностика',body(){
     return `<div class="sbody"><div id="diagbox">${diagInner()}</div></div>`;
   }},
   promo:{t:'Промокод',body(){
@@ -1677,7 +1731,7 @@ const SHEETS={
       <div class="g14"></div><div class="field">${ic('gift')}<input id="promoIn" placeholder="ПРОМОКОД" style="text-transform:uppercase;letter-spacing:2px"></div>
       <div class="g14"></div><div class="btn" data-a="promoGo">Активировать</div></div>`;
   }},
-  payments:{tall:1,t:'Платежи',body(){
+  payments:{kind:'page',tall:1,t:'Платежи',body(){
     if(!S.payments)return `<div class="sbody"><div class="empty">Платежей пока нет</div></div>`;
     const it=(n,d,v)=>rowHTML(null,n,{sub:d,val:`<b style="color:var(--on)">${v}</b>`});
     return `<div class="sbody"><div class="group">
@@ -1687,7 +1741,7 @@ const SHEETS={
       </div><div class="g14"></div>
       <div style="text-align:center"><span class="alink" data-a="tgl" data-k="payments">Показать пустое состояние (демо)</span></div></div>`;
   }},
-  cards:{t:'Привязанные карты',body(){
+  cards:{kind:'page',t:'Привязанные карты',body(){
     if(!S.cardLinked)return `<div class="sbody"><div class="empty">Привязанных карт нет</div>
       <div class="hint" style="text-align:center">Карта привяжется автоматически при оплате с сохранением способа.</div></div>`;
     return `<div class="sbody"><div class="group">
@@ -1704,7 +1758,7 @@ const SHEETS={
       <div class="g10"></div><div class="hint" style="text-align:center">Спишется с баланса, сначала бонусы.</div>
       <div class="g14"></div><div class="btn" data-a="trafBuy">${ic('card')}Докупить за ${pr} ₽</div></div>`;
   }},
-  forgot:{t:'Восстановление пароля',body(){
+  forgot:{kind:'page',t:'Восстановление пароля',body(){
     return `<div class="sbody"><div class="hint">Введите email от аккаунта — отправим код подтверждения. Дальше: код и новый пароль.</div>
       <div class="g14"></div><div class="field">${ic('mail')}<input placeholder="Email"></div>
       <div class="g14"></div><div class="btn" data-a="forgotSend">Отправить код</div></div>`;
@@ -1765,14 +1819,17 @@ function svTopHTML(){
 function nodeHTML(s,child,nameOv){
   const sel=S.srv===s.id;
   const mark=s.mark?ic('cell','hi '+(s.mark==='good'?'good':'bad')):'';
-  const meter=s.speed!=null?`<span class="meter ${meterL(s.speed)}"><span class="bars"><i></i><i></i><i></i><i></i></span>${s.speed}</span>`:'';
+  const lv=s.speed!=null?meterL(s.speed):'';
+  const meter=s.speed!=null?`<span class="spd ${lv}"><span class="track"><i style="width:${({l1:25,l2:50,l3:75,l4:100})[lv]}%"></i></span>${s.speed}<span class="u">Мбит</span></span>`:'';
   const measuring=(S.pinging&&S.pinging.has(s.id))||(S.test&&((S.test.kind==='ping'&&!s.dead&&s.ping==null)||(S.test.kind==='speed'&&s.speed===null&&s.ping!=null)));
   const ping= s.dead?`<span class="ping x">Недоступен</span>`
     : measuring?'<span class="ping"><i class="spin"></i></span>'
     : s.ping?`<span class="ping ${pingCl(s.ping)}">${s.ping} ms</span>`
     : '<span class="ping"></span>';
   const icon= (child&&!GRPDEF[s.g])?'':flag(s.cc);
-  const nm= nameOv||(child?(s.sn||s.n):s.n);
+  let base= child?(s.sn||s.n):s.n;
+  if(child&&!/[a-zа-я0-9]/i.test(base||''))base=s.n;   // короткое имя пустое/только значок → полное
+  const nm= nameOv||base;
   return `<div class="node ${child?(child===2?'child child2':'child'):''} ${sel?'sel':''} ${s.dead?'dead':''} ${S.flyout===s.id?'flyout':''}" data-a="pick" data-sid="${s.id}">
     ${icon}<span class="name">${nm}</span>${mark}${meter}${ping}
     <span class="act ${s.fav?'fav':''}" data-a="fav" data-sid="${s.id}">${ic(s.fav?'star-f':'star')}</span></div>`;
@@ -1905,8 +1962,13 @@ function dlgHTML(){
 /* ─── Сборка кадра ─── */
 function sheetShell(t){
   const def=SHEETS[t.id]; if(!def)return'';
+  const kind=def.kind||'sheet';
   const title=typeof def.t==='function'?def.t():def.t;
   const showBack=stk.length>1||(t.id==='buy'&&(S.buyStep||1)>1);
+  if(kind==='drawer') return `<div class="drawer">${def.body(t)}</div>`;
+  if(kind==='page') return `<div class="page">
+    <div class="pagehead"><span class="ibtn" data-a="back">${ic('back')}</span><h3>${title}</h3></div>
+    ${def.body(t)}</div>`;
   return `<div class="sheet ${def.tall?'tall':''}"><i class="grab"></i>
     <div class="shead">${showBack?`<span class="circ l" data-a="back">${ic('back')}</span>`:''}
       <h3>${title}</h3><span class="circ r" data-a="close">${ic('close')}</span></div>
@@ -1916,7 +1978,12 @@ function draw(){
   $('#sbbar').innerHTML=S.view==='scan'?'':sbHTML();
   $('#screen').innerHTML=(VIEWS[S.view]||VIEWS.main)();
   let L='';
-  if(stk.length)L+=`<div class="scrim" data-a="back"></div>`+sheetShell(stk[stk.length-1]);
+  if(stk.length){
+    const top=stk[stk.length-1], kind=(SHEETS[top.id]||{}).kind||'sheet';
+    // страница кроет экран целиком — затемнение не нужно
+    if(kind!=='page')L+=`<div class="scrim" data-a="back"></div>`;
+    L+=sheetShell(top);
+  }
   if(S.dlg)L+=dlgHTML();
   $('#layer').innerHTML=L;
   after();
@@ -1978,11 +2045,11 @@ function mapJump(k){
     case 'a-notif':S.view='main';S.dlg='notif';draw();break;
     case 'm-off':S.sub='active';S.trial=false;S.vpn='off';S.view='main';draw();break;
     case 'm-busy':S.sub='active';S.view='main';S.vpn='busy';draw();
-      clearTimeout(simT.conn);simT.conn=setTimeout(()=>{S.vpn='on';S.secs=0;S.dl=0;S.ul=0;S.ip=genIP();draw()},1800);break;
-    case 'm-auto':S.sub='active';S.trial=false;S.srv=null;S.vpn='on';S.secs=767;S.dl=124.5;S.ul=18.2;S.ip=genIP();S.view='main';draw();break;
-    case 'm-srv':S.sub='active';S.trial=false;S.srv=1;S.vpn='on';S.secs=3849;S.dl=410.2;S.ul=44.1;S.ip=genIP();S.view='main';draw();break;
+      clearTimeout(simT.conn);simT.conn=setTimeout(()=>{S.vpn='on';S.secs=0;S.dl=0;S.ul=0;draw()},1800);break;
+    case 'm-auto':S.sub='active';S.trial=false;S.srv=null;S.vpn='on';S.secs=767;S.dl=124.5;S.ul=18.2;S.view='main';draw();break;
+    case 'm-srv':S.sub='active';S.trial=false;S.srv=1;S.vpn='on';S.secs=3849;S.dl=410.2;S.ul=44.1;S.view='main';draw();break;
     case 'm-nosub':S.sub='none';S.vpn='off';S.view='main';draw();break;
-    case 'm-exp':S.sub='expired';S.vpn='off';S.view='main';S.dlg='expired';draw();break;
+    case 'm-exp':S.sub='expired';S.vpn='off';S.view='main';S.dlg=null;draw();break;
     case 'm-ban':A.banAll();break;
     case 'm-upd':S.view='main';S.dlg='update';draw();break;
     case 's-list':S.proto='vless';open('servers');break;
