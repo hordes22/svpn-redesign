@@ -9,11 +9,12 @@
    ║ ТОКЕНЫ: 2 марки × 2 темы. Правка здесь меняет всё сразу.     ║
    ╚══════════════════════════════════════════════════════════════╝ */
 :root{
-  --r-card:16px; --r-chip:12px; --r-btn:16px;
-  --pw:392px; --ph:850px; --pr:54px; --sbh:54px; --rs:30px;
+  --r-card:12px; --r-chip:9px; --r-btn:12px;
+  --pw:392px; --ph:850px; --pr:54px; --sbh:54px; --rs:26px;
   --font:-apple-system,"SF Pro Text","Helvetica Neue","Segoe UI",system-ui,sans-serif;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono","Roboto Mono",Menlo,Consolas,monospace;
 }
-html[data-os=android]{ --pw:366px; --ph:812px; --pr:26px; --sbh:34px; --rs:24px;
+html[data-os=android]{ --pw:366px; --ph:812px; --pr:26px; --sbh:34px; --rs:22px;
   --font:Roboto,"Segoe UI",system-ui,sans-serif; }
 
 /* Sigma — тёмная */
@@ -111,8 +112,8 @@ input,textarea{user-select:text}
 .ibtn:active{background:var(--surface2)}
 .ibtn .ic{width:22px;height:22px}
 .balcap{display:flex;align-items:center;gap:10px;background:var(--surface);border-radius:14px;padding:7px 13px;line-height:1.15}
-.balcap .m{font-size:15.5px;font-weight:700;font-variant-numeric:tabular-nums;display:flex;gap:6px;align-items:center}
-.balcap .b{font-size:12px;font-weight:600;color:var(--muted);display:flex;gap:5px;align-items:center;font-variant-numeric:tabular-nums}
+.balcap .m{font-family:var(--mono);font-size:14.5px;font-weight:650;font-variant-numeric:tabular-nums;display:flex;gap:6px;align-items:center}
+.balcap .b{font-family:var(--mono);font-size:11.5px;font-weight:500;color:var(--muted);display:flex;gap:5px;align-items:center;font-variant-numeric:tabular-nums}
 .balcap .ic{width:15px;height:15px;color:var(--muted)}
 .balcap .chev{width:14px;height:14px;color:var(--muted)}
 
@@ -124,26 +125,24 @@ input,textarea{user-select:text}
 .statcap.on{color:var(--ok)} .statcap.on i{animation:pulse 2s infinite}
 .statcap.busy{color:var(--warn)}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 45%,transparent)}50%{box-shadow:0 0 0 7px transparent}}
-.timer{font-size:58px;font-weight:200;letter-spacing:-2px;line-height:1;font-variant-numeric:tabular-nums}
+.timer{font-family:var(--mono);font-size:50px;font-weight:500;letter-spacing:-1.5px;line-height:1;font-variant-numeric:tabular-nums}
 .timer.off{color:var(--muted);opacity:.4}
-.traffic{margin-top:10px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;min-height:17px}
-/* Sigma: пилюля-тумблер */
-.pill{margin-top:34px;width:236px;height:80px;border-radius:40px;background:linear-gradient(180deg,var(--surface2),var(--surface));
-  position:relative;box-shadow:inset 0 1px 0 rgba(255,255,255,.05);transition:background .3s,box-shadow .3s}
-.pill .knob{position:absolute;top:8px;left:8px;width:64px;height:64px;border-radius:50%;background:var(--knob);
-  box-shadow:0 4px 14px rgba(0,0,0,.3);display:grid;place-items:center;transition:left .28s cubic-bezier(.4,0,.2,1)}
+.traffic{margin-top:9px;font-family:var(--mono);font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;min-height:16px}
+/* Sigma: пилюля-тумблер — плоская, без свечения и градиента */
+.pill{margin-top:32px;width:232px;height:76px;border-radius:38px;background:var(--surface2);
+  position:relative;box-shadow:inset 0 0 0 1px var(--divider);transition:background .25s,box-shadow .25s}
+.pill .knob{position:absolute;top:7px;left:7px;width:62px;height:62px;border-radius:50%;background:var(--knob);
+  box-shadow:0 2px 6px rgba(0,0,0,.25);display:grid;place-items:center;transition:left .26s cubic-bezier(.4,0,.2,1)}
 .pill .knob .ic{width:22px;height:22px;color:var(--muted)}
-.pill.on{background:linear-gradient(180deg,var(--brand),color-mix(in srgb,var(--brand) 80%,#fff));
-  box-shadow:0 10px 44px color-mix(in srgb,var(--brand) 38%,transparent)}
-.pill.on .knob{left:164px}.pill.on .knob .ic{color:var(--brand)}
-.pill.busy .knob{left:86px}
-/* Alpha: широкая кнопка */
-.widebtn{margin-top:34px;width:296px;height:62px;border-radius:31px;background:var(--brand);color:var(--brand-on);
-  display:flex;gap:11px;align-items:center;justify-content:center;font-size:17.5px;font-weight:700;letter-spacing:.2px;
-  transition:background .25s,box-shadow .25s,color .25s}
+.pill.on{background:var(--brand);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--brand) 60%,#000)}
+.pill.on .knob{left:163px}.pill.on .knob .ic{color:var(--brand)}
+.pill.busy .knob{left:85px}
+/* Alpha: широкая кнопка — плоская, без свечения */
+.widebtn{margin-top:32px;width:296px;height:60px;border-radius:14px;background:var(--brand);color:var(--brand-on);
+  display:flex;gap:11px;align-items:center;justify-content:center;font-size:17px;font-weight:700;letter-spacing:.2px;
+  transition:background .2s,box-shadow .2s,color .2s}
 .widebtn .ic{width:20px;height:20px}
-.widebtn.on{background:transparent;color:var(--brand);
-  box-shadow:inset 0 0 0 1.6px var(--brand),0 0 46px color-mix(in srgb,var(--brand) 30%,transparent)}
+.widebtn.on{background:transparent;color:var(--brand);box-shadow:inset 0 0 0 1.6px var(--brand)}
 .spin{width:16px;height:16px;border-radius:50%;border:2.2px solid currentColor;border-top-color:transparent;flex:none;
   display:inline-block;animation:rot .8s linear infinite}
 @keyframes rot{to{transform:rotate(360deg)}}
@@ -157,6 +156,16 @@ input,textarea{user-select:text}
 .svpick .chev{width:17px;height:17px;color:var(--muted)}
 .month{margin-top:12px;font-size:12.5px;color:var(--muted)}
 .month u{text-decoration:none;color:var(--on);font-weight:600}
+.mono{font-family:var(--mono)}
+.tlabel{margin-bottom:12px;font-size:10.5px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--ok);display:flex;gap:7px;align-items:center}
+.tlabel i{width:6px;height:6px;border-radius:50%;background:currentColor}
+/* приборная панель защищённого туннеля */
+.secpanel{margin-top:18px;width:296px;max-width:100%;border-radius:12px;box-shadow:inset 0 0 0 1px var(--divider);overflow:hidden}
+.secpanel .si{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 13px;font-size:12px}
+.secpanel .si+.si{border-top:1px solid var(--divider)}
+.secpanel .si>span{color:var(--muted);font-size:10.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase}
+.secpanel .si>b{font-family:var(--mono);font-weight:600;font-size:12.5px;letter-spacing:-.2px;display:flex;align-items:center;gap:6px}
+.secpanel .si>b.ok{color:var(--ok)} .secpanel .si>b .ic{width:14px;height:14px}
 /* Низ главного */
 .subchip{align-self:center;display:inline-flex;gap:8px;align-items:center;background:var(--surface);border-radius:99px;
   padding:9px 15px;font-size:13.5px;font-weight:600}
@@ -282,7 +291,7 @@ input,textarea{user-select:text}
 .node .name small{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:1px}
 .node .globe{width:26px;height:26px;color:var(--muted)}
 /* пинг — фикс-ширина, цифры мельче, ровный столбец у всех строк */
-.node .ping{width:56px;flex:none;text-align:right;font-size:11.5px;font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums}
+.node .ping{width:56px;flex:none;text-align:right;font-family:var(--mono);font-size:11px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
 .node .ping .spin{width:13px;height:13px}
 .node .ping.g{color:var(--ok)} .node .ping.o{color:var(--warn)} .node .ping.r{color:var(--danger)}
 .node .ping.x{color:var(--muted);font-weight:500;font-size:10.5px;letter-spacing:-.2px}
@@ -311,7 +320,7 @@ input,textarea{user-select:text}
   100%{transform:translateX(112%);opacity:0;max-height:0;min-height:0;margin-top:-7px;padding-top:0;padding-bottom:0;box-shadow:none}
 }
 .protoseg{align-self:center;width:min(300px,100%);background:var(--surface)}
-.meter{display:flex;align-items:flex-end;gap:5px;font-size:13px;font-weight:650;color:var(--ok);font-variant-numeric:tabular-nums}
+.meter{display:flex;align-items:flex-end;gap:5px;font-family:var(--mono);font-size:11.5px;font-weight:600;color:var(--ok);font-variant-numeric:tabular-nums}
 .meter .bars{display:flex;align-items:flex-end;gap:2px;height:14px}
 .meter .bars i{width:3px;border-radius:1px;background:var(--muted);opacity:.3}
 .meter .bars i:nth-child(1){height:5px}.meter .bars i:nth-child(2){height:8px}
@@ -352,11 +361,12 @@ input,textarea{user-select:text}
 
 /* ── Оплата ── */
 .balcard{text-align:center;background:var(--surface2);border-radius:var(--r-card);padding:12px 16px}
-.balcard .v{font-size:26px;font-weight:750;margin:2px 0;font-variant-numeric:tabular-nums}
+.balcard .v{font-family:var(--mono);font-size:25px;font-weight:650;margin:2px 0;font-variant-numeric:tabular-nums}
 .pricecard{background:var(--cta);color:var(--cta-on);border-radius:var(--r-card);text-align:center;padding:13px 12px}
 .pricecard small{font-size:12.5px;opacity:.65}
-.pricecard .v{font-size:27px;font-weight:750;margin-top:2px;font-variant-numeric:tabular-nums}
-.kv{display:flex;justify-content:space-between;font-size:14.5px;padding:3px 0;color:var(--muted);font-variant-numeric:tabular-nums}
+.pricecard .v{font-family:var(--mono);font-size:26px;font-weight:650;margin-top:2px;font-variant-numeric:tabular-nums}
+.kv{display:flex;justify-content:space-between;font-size:14px;padding:3px 0;color:var(--muted);font-variant-numeric:tabular-nums}
+.kv span:last-child{font-family:var(--mono)}
 .kv.strong{color:var(--on);font-weight:650}
 .legal{font-size:11px;line-height:1.45;color:var(--muted);text-align:center;margin-top:12px;opacity:.8}
 .stepdots{display:flex;gap:6px;justify-content:center;margin:-2px 0 14px;flex:none}
@@ -890,6 +900,7 @@ function trafStr(){return '↓ '+S.dl.toFixed(1)+' МБ · ↑ '+S.ul.toFixed(1)
 function pingCl(p){return p<450?'g':p<900?'o':'r'}
 function meterL(v){return v>=80?'l4':v>=50?'l3':v>=25?'l2':'l1'}
 function curSrv(){return S.servers.find(s=>s.id===S.srv)||null}
+function genIP(){return [185,188,193,45,51][rnd(0,4)]+'.'+rnd(10,250)+'.'+rnd(10,250)+'.'+rnd(2,250)}
 
 /* ─── Тосты, таймеры, симуляции ─── */
 let toastT=null;
@@ -998,7 +1009,7 @@ const A={
       if(S.sub==='none'){toast('Сначала активируйте подписку');return}
       if(S.sub==='expired'){S.dlg='expired';draw();return}
       S.vpn='busy';draw();
-      simT.conn=setTimeout(()=>{S.vpn='on';S.secs=0;S.dl=0;S.ul=0;draw()},1500);
+      simT.conn=setTimeout(()=>{S.vpn='on';S.secs=0;S.dl=0;S.ul=0;S.ip=genIP();draw()},1500);
     } else { clearTimeout(simT.conn); S.vpn='off'; draw(); }
   },
   pick:d=>{
@@ -1097,7 +1108,7 @@ const A={
   reason:d=>sendChat(d.v),
   logs:()=>{S.logs=!S.logs;draw()},
   star:d=>{S.stars=+d.v;draw();setTimeout(()=>toast('Спасибо за оценку!'),150)},
-  chatEnd:()=>{S.chatClosed=true;S.chat.push({me:0,t:'🏁 Диалог закрыт. Если вопрос решён, пожалуйста, оцените поддержку.',h:'14:20'});draw()},
+  chatEnd:()=>{S.chatClosed=true;S.chat.push({me:0,t:'Диалог закрыт. Если вопрос решён, пожалуйста, оцените поддержку.',h:'14:20'});draw()},
   reportSend:()=>{closeAll();toast('Отправлено. Спасибо!')},
   updState:()=>{toast('Обновление скачивается…');S.dlg=null;draw()},
 
@@ -1213,6 +1224,12 @@ const VIEWS={
     const month= S.proto==='mobile'
       ? `<div class="month" data-a="sheet" data-id="traffic">Осталось 12,4 ГБ из 30 · <u>Докупить</u></div>`
       : `<div class="month">2,4 ГБ за месяц</div>`;
+    const cipher={vless:'VLESS · Reality',mobile:'Mobile · XHTTP',wg:'WireGuard'}[S.proto];
+    const secpanel= on?`<div class="secpanel">
+      <div class="si"><span>Протокол</span><b>${cipher}</b></div>
+      <div class="si"><span>Ваш IP</span><b>${S.ip||'—'}</b></div>
+      <div class="si"><span>Защита</span><b class="ok">${ic('check')}Без утечек DNS</b></div>
+    </div>`:'';
     let bottom='';
     if(si.st==='none')
       bottom=`<div class="ctablock"><p>Чтобы пользоваться сервисом,<br>активируйте подписку</p>
@@ -1239,7 +1256,7 @@ const VIEWS={
         ${ctrl}
         <div class="svpick" data-a="sheet" data-id="servers">${pickIco}
           <span class="t">${pickT}${pickS?`<small>${pickS}</small>`:''}</span>${ic('chev-d','chev')}</div>
-        ${month}
+        ${secpanel||month}
       </div>
       ${bottom}
     </div>`;
@@ -1422,7 +1439,7 @@ const SHEETS={
       return `<div class="subrow" data-a="assignSub" data-v="${sb.id}">
         <span class="radio ${act?'on':''}">${act?ic('check'):''}</span>
         <span class="sinfo"><b>${sb.name} <span class="miniflags">${fl}</span></b>
-          <small>${status} · #${sb.id}${act?' · на этом устройстве':''}</small></span>
+          <small>${status} · <span class="mono">#${sb.id}</span>${act?' · на этом устройстве':''}</small></span>
         <span class="smore" data-a="rowMenu" data-v="${sb.id}">${ic('more')}</span></div>`;
     }).join('');
     const a=activeSub();
@@ -1961,9 +1978,9 @@ function mapJump(k){
     case 'a-notif':S.view='main';S.dlg='notif';draw();break;
     case 'm-off':S.sub='active';S.trial=false;S.vpn='off';S.view='main';draw();break;
     case 'm-busy':S.sub='active';S.view='main';S.vpn='busy';draw();
-      clearTimeout(simT.conn);simT.conn=setTimeout(()=>{S.vpn='on';S.secs=0;S.dl=0;S.ul=0;draw()},1800);break;
-    case 'm-auto':S.sub='active';S.trial=false;S.srv=null;S.vpn='on';S.secs=767;S.dl=124.5;S.ul=18.2;S.view='main';draw();break;
-    case 'm-srv':S.sub='active';S.trial=false;S.srv=1;S.vpn='on';S.secs=3849;S.dl=410.2;S.ul=44.1;S.view='main';draw();break;
+      clearTimeout(simT.conn);simT.conn=setTimeout(()=>{S.vpn='on';S.secs=0;S.dl=0;S.ul=0;S.ip=genIP();draw()},1800);break;
+    case 'm-auto':S.sub='active';S.trial=false;S.srv=null;S.vpn='on';S.secs=767;S.dl=124.5;S.ul=18.2;S.ip=genIP();S.view='main';draw();break;
+    case 'm-srv':S.sub='active';S.trial=false;S.srv=1;S.vpn='on';S.secs=3849;S.dl=410.2;S.ul=44.1;S.ip=genIP();S.view='main';draw();break;
     case 'm-nosub':S.sub='none';S.vpn='off';S.view='main';draw();break;
     case 'm-exp':S.sub='expired';S.vpn='off';S.view='main';S.dlg='expired';draw();break;
     case 'm-ban':A.banAll();break;
