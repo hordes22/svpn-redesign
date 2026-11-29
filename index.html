@@ -1,0 +1,1899 @@
+<!doctype html>
+<html lang="ru" data-os="ios" data-brand="sigma" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sigma / Alpha VPN — интерактивный редизайн</title>
+<style>
+/* ╔══════════════════════════════════════════════════════════════╗
+   ║ ТОКЕНЫ: 2 марки × 2 темы. Правка здесь меняет всё сразу.     ║
+   ╚══════════════════════════════════════════════════════════════╝ */
+:root{
+  --r-card:16px; --r-chip:12px; --r-btn:16px;
+  --pw:392px; --ph:850px; --pr:54px; --sbh:54px; --rs:30px;
+  --font:-apple-system,"SF Pro Text","Helvetica Neue","Segoe UI",system-ui,sans-serif;
+}
+html[data-os=android]{ --pw:366px; --ph:812px; --pr:26px; --sbh:34px; --rs:24px;
+  --font:Roboto,"Segoe UI",system-ui,sans-serif; }
+
+/* Sigma — тёмная */
+html[data-brand=sigma][data-theme=dark]{
+  --bg:#0A0D13; --surface:#12161F; --surface2:#1A202C; --elev:#222938;
+  --on:#F2F4F8; --muted:#8A93A6; --divider:rgba(148,163,197,.13);
+  --cta:#F2F4F8; --cta-on:#11141B; --knob:#E8ECF4;
+  --brand:#3D8BFD; --brand-on:#FFFFFF; --brand-dim:rgba(61,139,253,.14);
+  --ok:#34D399; --warn:#F2A33C; --danger:#F4525C;
+}
+/* Sigma — светлая */
+html[data-brand=sigma][data-theme=light]{
+  --bg:#EFF1F5; --surface:#FFFFFF; --surface2:#E7EAF1; --elev:#FFFFFF;
+  --on:#151925; --muted:#6F788C; --divider:rgba(21,30,56,.10);
+  --cta:#151925; --cta-on:#FFFFFF; --knob:#FFFFFF;
+  --brand:#2F6FE4; --brand-on:#FFFFFF; --brand-dim:rgba(47,111,228,.12);
+  --ok:#0C9D6C; --warn:#C07A0A; --danger:#D9404A;
+}
+/* Alpha — тёмная (глубокий чёрно-бирюзовый + мята) */
+html[data-brand=alpha][data-theme=dark]{
+  --bg:#070B0A; --surface:#0F1614; --surface2:#182220; --elev:#1F2C29;
+  --on:#EDF5F1; --muted:#7E948B; --divider:rgba(140,185,165,.14);
+  --cta:#EDF5F1; --cta-on:#0A1512; --knob:#EAF3EE;
+  --brand:#2BE8B8; --brand-on:#06251C; --brand-dim:rgba(43,232,184,.13);
+  --ok:#35D9A0; --warn:#F2B23C; --danger:#F4525C;
+}
+/* Alpha — светлая */
+html[data-brand=alpha][data-theme=light]{
+  --bg:#EDF3F0; --surface:#FFFFFF; --surface2:#E1EBE6; --elev:#FFFFFF;
+  --on:#0E201A; --muted:#647A72; --divider:rgba(8,60,40,.10);
+  --cta:#0E201A; --cta-on:#F2FFFA; --knob:#FFFFFF;
+  --brand:#00A87E; --brand-on:#FFFFFF; --brand-dim:rgba(0,168,126,.12);
+  --ok:#089467; --warn:#BE7D08; --danger:#D9404A;
+}
+
+/* ══════ Страница-витрина ══════ */
+*{box-sizing:border-box} html{color-scheme:dark}
+body{margin:0;font-family:var(--font);background:#0B0C0F;color:#E8EAEF;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.pagebar{position:sticky;top:0;z-index:90;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;
+  padding:10px 20px;background:rgba(13,14,18,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.07)}
+.pagebar h1{font-size:15px;margin:0 10px 0 0;font-weight:700;letter-spacing:.2px}
+.sw{display:inline-flex;background:rgba(255,255,255,.07);border-radius:10px;padding:3px}
+.sw button{font:inherit;font-size:12.5px;border:0;background:transparent;color:#aab0bd;padding:5px 11px;border-radius:8px;cursor:pointer}
+.sw button.on{background:#F2F4F8;color:#14161B;font-weight:600}
+.pagebar .sp{flex:1}
+.pagebar .note{font-size:12px;color:#8a90a0}
+.wrap{display:flex;align-items:flex-start;gap:26px;padding:22px 24px 60px;max-width:1300px;margin:0 auto}
+@media(max-width:900px){.wrap{flex-direction:column;align-items:center}}
+
+/* Боковая панель: карта экранов + что изменилось */
+.rail{width:302px;flex:none;position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;
+  background:#111317;border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:14px 14px 18px;scrollbar-width:thin}
+.rail h2{font-size:13px;margin:4px 2px 10px;font-weight:700;letter-spacing:.3px;color:#cfd3dd}
+.rg{margin-bottom:12px}
+.rg>b{display:block;font-size:11px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:#71778a;margin:0 2px 6px}
+.ri{display:block;width:100%;text-align:left;font:inherit;font-size:13px;color:#c6cad6;background:transparent;border:0;
+  border-radius:9px;padding:6px 9px;cursor:pointer;line-height:1.3}
+.ri:hover{background:rgba(255,255,255,.06);color:#fff}
+.ri small{color:#767d8f;font-size:11.5px}
+.rchips{display:flex;gap:6px;flex-wrap:wrap;margin:2px 2px 6px}
+.rchip{font:inherit;font-size:12px;border:1px solid rgba(255,255,255,.12);background:transparent;color:#aab0bd;
+  padding:4px 10px;border-radius:99px;cursor:pointer}
+.rchip.on{background:#F2F4F8;color:#14161B;border-color:transparent;font-weight:600}
+.rail details{margin-top:10px;border-top:1px solid rgba(255,255,255,.08);padding-top:10px}
+.rail summary{cursor:pointer;font-size:13px;font-weight:700;color:#cfd3dd;margin-bottom:6px}
+.rail details li{font-size:12.5px;color:#9aa0b0;line-height:1.45;margin:0 0 7px}
+.rail details ul{margin:8px 0 0;padding-left:16px}
+.rail details b{color:#d6dae4;font-weight:600}
+
+/* ══════ Телефон ══════ */
+.stage{flex:1;display:flex;justify-content:center}
+.phone{position:relative;width:var(--pw);height:var(--ph);border-radius:var(--pr);overflow:hidden;background:var(--bg);
+  color:var(--on);font-size:15px;line-height:1.3;box-shadow:0 0 0 2px rgba(127,132,145,.4),0 0 0 7px #16181d,0 24px 60px rgba(0,0,0,.5);flex:none}
+.phone *{font-family:var(--font)}
+.ic{width:24px;height:24px;flex:none;display:inline-block;vertical-align:middle}
+.sb{position:absolute;top:0;left:0;right:0;height:var(--sbh);z-index:40;display:flex;align-items:center;
+  justify-content:space-between;padding:0 18px;font-size:13px;font-weight:600;color:var(--on);pointer-events:none}
+html[data-os=ios] .sb{padding:16px 30px 0 40px;font-size:16px}
+.sb .island{position:absolute;left:50%;top:12px;transform:translateX(-50%);width:120px;height:34px;border-radius:20px;background:#000}
+.sb .r{display:flex;gap:5px;align-items:center}
+.sb .ic{width:15px;height:15px}
+.sb .batt{width:22px;height:11px;border:1.4px solid currentColor;border-radius:3.5px;position:relative;opacity:.9}
+.sb .batt::after{content:"";position:absolute;inset:1.4px;right:5px;background:currentColor;border-radius:1.5px}
+.homebar{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:132px;height:5px;border-radius:3px;background:var(--on);opacity:.7;z-index:60;pointer-events:none}
+html[data-os=android] .homebar{width:104px;height:4px;opacity:.45}
+#screen{position:absolute;inset:0}
+.app{position:absolute;inset:0;padding:calc(var(--sbh) + 12px) 18px 24px;display:flex;flex-direction:column}
+[data-a]{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+input,textarea{user-select:text}
+
+/* ── Верх главного ── */
+.topbar{display:flex;justify-content:space-between;align-items:center}
+.ibtn{width:44px;height:44px;border-radius:14px;background:var(--surface);display:grid;place-items:center;color:var(--on);
+  transition:background .15s}
+.ibtn:active{background:var(--surface2)}
+.ibtn .ic{width:22px;height:22px}
+.balcap{display:flex;align-items:center;gap:10px;background:var(--surface);border-radius:14px;padding:7px 13px;line-height:1.15}
+.balcap .m{font-size:15.5px;font-weight:700;font-variant-numeric:tabular-nums;display:flex;gap:6px;align-items:center}
+.balcap .b{font-size:12px;font-weight:600;color:var(--muted);display:flex;gap:5px;align-items:center;font-variant-numeric:tabular-nums}
+.balcap .ic{width:15px;height:15px;color:var(--muted)}
+.balcap .chev{width:14px;height:14px;color:var(--muted)}
+
+/* ── Центр: соединение ── */
+.conn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;transform:translateY(-8px)}
+.statcap{display:inline-flex;gap:8px;align-items:center;font-size:11.5px;font-weight:800;letter-spacing:1.4px;
+  text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+.statcap i{width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.statcap.on{color:var(--ok)} .statcap.on i{animation:pulse 2s infinite}
+.statcap.busy{color:var(--warn)}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 45%,transparent)}50%{box-shadow:0 0 0 7px transparent}}
+.timer{font-size:58px;font-weight:200;letter-spacing:-2px;line-height:1;font-variant-numeric:tabular-nums}
+.timer.off{color:var(--muted);opacity:.4}
+.traffic{margin-top:10px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;min-height:17px}
+/* Sigma: пилюля-тумблер */
+.pill{margin-top:34px;width:236px;height:80px;border-radius:40px;background:linear-gradient(180deg,var(--surface2),var(--surface));
+  position:relative;box-shadow:inset 0 1px 0 rgba(255,255,255,.05);transition:background .3s,box-shadow .3s}
+.pill .knob{position:absolute;top:8px;left:8px;width:64px;height:64px;border-radius:50%;background:var(--knob);
+  box-shadow:0 4px 14px rgba(0,0,0,.3);display:grid;place-items:center;transition:left .28s cubic-bezier(.4,0,.2,1)}
+.pill .knob .ic{width:22px;height:22px;color:var(--muted)}
+.pill.on{background:linear-gradient(180deg,var(--brand),color-mix(in srgb,var(--brand) 80%,#fff));
+  box-shadow:0 10px 44px color-mix(in srgb,var(--brand) 38%,transparent)}
+.pill.on .knob{left:164px}.pill.on .knob .ic{color:var(--brand)}
+.pill.busy .knob{left:86px}
+/* Alpha: широкая кнопка */
+.widebtn{margin-top:34px;width:296px;height:62px;border-radius:31px;background:var(--brand);color:var(--brand-on);
+  display:flex;gap:11px;align-items:center;justify-content:center;font-size:17.5px;font-weight:700;letter-spacing:.2px;
+  transition:background .25s,box-shadow .25s,color .25s}
+.widebtn .ic{width:20px;height:20px}
+.widebtn.on{background:transparent;color:var(--brand);
+  box-shadow:inset 0 0 0 1.6px var(--brand),0 0 46px color-mix(in srgb,var(--brand) 30%,transparent)}
+.spin{width:16px;height:16px;border-radius:50%;border:2.2px solid currentColor;border-top-color:transparent;flex:none;
+  display:inline-block;animation:rot .8s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+/* Строка выбора сервера */
+.svpick{margin-top:22px;display:flex;gap:11px;align-items:center;background:var(--surface);border-radius:16px;
+  padding:11px 14px 11px 12px;min-width:216px;max-width:300px;transition:background .15s}
+.svpick:active{background:var(--surface2)}
+.svpick .globe{width:28px;height:28px;color:var(--muted)}
+.svpick .t{flex:1;min-width:0;font-size:16px;font-weight:600;line-height:1.2}
+.svpick .t small{display:block;font-size:12.5px;font-weight:400;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.svpick .chev{width:17px;height:17px;color:var(--muted)}
+.month{margin-top:12px;font-size:12.5px;color:var(--muted)}
+.month u{text-decoration:none;color:var(--on);font-weight:600}
+/* Низ главного */
+.subchip{align-self:center;display:inline-flex;gap:8px;align-items:center;background:var(--surface);border-radius:99px;
+  padding:9px 15px;font-size:13.5px;font-weight:600}
+.subchip i{width:7px;height:7px;border-radius:50%;background:var(--ok);flex:none}
+.subchip.warn i{background:var(--warn)} .subchip.warn{color:var(--warn)}
+.subchip .ic{width:14px;height:14px;color:var(--muted)}
+.ctablock{text-align:center}
+.ctablock p{margin:0 0 13px;color:var(--muted);font-size:14.5px;line-height:1.4}
+
+/* ── Баннеры ── */
+#banners{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.banner{background:var(--surface);border-radius:var(--r-card);padding:12px 12px 12px 14px;display:flex;gap:11px;
+  align-items:flex-start;box-shadow:0 0 0 1px var(--divider);animation:bin .25s ease}
+@keyframes bin{from{opacity:0;transform:translateY(-6px)}}
+.banner>.ic{width:21px;height:21px;margin-top:1px;color:var(--warn)}
+.banner.info>.ic{color:var(--brand)} .banner.err>.ic{color:var(--danger)} .banner.ok>.ic{color:var(--ok)}
+.banner .t{flex:1;font-size:13.5px;line-height:1.35}
+.banner .t b{display:block;font-size:14px;margin-bottom:1px}
+.banner .t span{color:var(--muted)}
+.banner .t .a{display:inline-block;margin-top:7px;margin-right:14px;font-weight:600;color:var(--on);font-size:13.5px}
+.banner .x{width:17px;height:17px;color:var(--muted);margin-top:2px}
+
+/* ── Кнопки, поля ── */
+.btn{display:flex;gap:9px;align-items:center;justify-content:center;height:52px;border-radius:var(--r-btn);
+  background:var(--cta);color:var(--cta-on);font-size:16.5px;font-weight:600;width:100%;transition:opacity .15s,transform .1s}
+.btn:active{transform:scale(.985)}
+.btn .ic{width:21px;height:21px}
+.btn.ghost{background:var(--surface);color:var(--on);box-shadow:inset 0 0 0 1px var(--divider)}
+.btn.brand{background:var(--brand);color:var(--brand-on)}
+.btn.dim{opacity:.45;pointer-events:none}
+.btn.sm{height:44px;font-size:15px;border-radius:14px}
+.link{display:flex;gap:8px;align-items:center;justify-content:center;color:var(--muted);font-size:14.5px;font-weight:500}
+.link .ic{width:18px;height:18px}
+.alink{color:var(--brand);font-size:14px;font-weight:600}
+.field{display:flex;align-items:center;gap:10px;background:var(--surface2);border-radius:14px;padding:0 15px;min-height:52px;
+  font-size:15.5px}
+.field input,.field textarea{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--on);font:inherit;padding:14px 0}
+.field textarea{resize:none;height:90px;padding:13px 0;line-height:1.4}
+.field input::placeholder,.field textarea::placeholder{color:var(--muted)}
+.field .ic{width:19px;height:19px;color:var(--muted)}
+.hint{font-size:12.5px;color:var(--muted);line-height:1.45}
+.label{font-size:12px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--muted);margin:0 2px 8px}
+.g6{height:6px}.g10{height:10px}.g14{height:14px}.g18{height:18px}.g24{height:24px}
+
+/* ── Группы-списки ── */
+.group{background:var(--surface);border-radius:var(--r-card);overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;padding:13px 14px;font-size:15.5px;font-weight:500;min-height:52px;
+  transition:background .12s}
+.row:active{background:var(--surface2)}
+.row+.row{border-top:1px solid var(--divider)}
+.row>.ic{width:21px;height:21px;color:var(--muted)}
+.row .grow{flex:1;min-width:0}
+.row small{display:block;font-size:12.5px;font-weight:400;color:var(--muted);margin-top:2px}
+.row .val{color:var(--muted);font-weight:400;font-size:14.5px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.row .chev{width:16px;height:16px;color:var(--muted);opacity:.8}
+.row.danger{color:var(--danger)} .row.danger>.ic{color:var(--danger)}
+.row.accent{color:var(--brand)} .row.accent>.ic{color:var(--brand)}
+.card{background:var(--surface);border-radius:var(--r-card);padding:14px 16px}
+.card2{background:var(--surface2);border-radius:14px;padding:12px 14px}
+
+/* ── Сегменты, чипы, тумблеры ── */
+.seg{display:flex;gap:4px;background:var(--surface2);border-radius:14px;padding:4px}
+.seg span{flex:1;text-align:center;padding:9px 6px;border-radius:11px;font-size:14px;font-weight:600;color:var(--muted);
+  transition:background .15s,color .15s}
+.seg span.on{background:var(--cta);color:var(--cta-on)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{text-align:center;padding:10px 14px;border-radius:var(--r-chip);background:var(--surface2);font-size:14px;
+  font-weight:600;color:var(--on);flex:1;white-space:nowrap;transition:background .15s,color .15s}
+.chip.on{background:var(--cta);color:var(--cta-on)}
+.chip.fit{flex:none;padding:8px 13px;font-size:13.5px}
+.tgl{width:48px;height:29px;border-radius:15px;background:var(--surface2);position:relative;flex:none;
+  box-shadow:inset 0 0 0 1px var(--divider);transition:background .2s}
+.tgl::after{content:"";position:absolute;top:3px;left:3px;width:23px;height:23px;border-radius:50%;background:var(--knob);
+  box-shadow:0 1px 4px rgba(0,0,0,.3);transition:left .2s}
+.tgl.on{background:var(--brand);box-shadow:none} .tgl.on::after{left:22px}
+.checkrow{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.4;color:var(--muted)}
+.checkrow u{color:var(--on);text-decoration:none;font-weight:600}
+.cbox{width:21px;height:21px;border-radius:7px;flex:none;box-shadow:inset 0 0 0 1.6px var(--muted);display:grid;place-items:center;margin-top:1px}
+.cbox.on{background:var(--brand);color:var(--brand-on);box-shadow:none}
+.cbox .ic{width:14px;height:14px}
+
+/* ── Нижняя панель (sheet) ── */
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.55);z-index:20;animation:fad .22s ease}
+@keyframes fad{from{opacity:0}}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:25;background:var(--surface);
+  border-radius:var(--rs) var(--rs) 0 0;padding:9px 18px 26px;display:flex;flex-direction:column;
+  box-shadow:0 -12px 50px rgba(0,0,0,.35);animation:sup .3s cubic-bezier(.32,.72,.24,1);max-height:calc(100% - var(--sbh) - 6px)}
+@keyframes sup{from{transform:translateY(42px);opacity:.4}}
+.sheet.tall{top:calc(var(--sbh) + 6px)}
+.grab{width:38px;height:4px;border-radius:2px;background:var(--muted);opacity:.45;margin:2px auto 10px;flex:none}
+.shead{display:flex;align-items:center;justify-content:center;position:relative;min-height:40px;margin-bottom:12px;flex:none}
+.shead h3{margin:0;font-size:18px;font-weight:700;letter-spacing:-.2px;max-width:70%;text-align:center}
+.shead .circ{position:absolute;top:2px;width:35px;height:35px;border-radius:50%;background:var(--surface2);display:grid;place-items:center}
+.shead .circ .ic{width:17px;height:17px}
+.shead .circ.l{left:0}.shead .circ.r{right:0}
+.sbody{overflow-y:auto;overscroll-behavior:contain;min-height:0;display:flex;flex-direction:column;scrollbar-width:none}
+.sbody::-webkit-scrollbar{display:none}
+.sbody>*{flex:none}
+
+/* ── Список серверов ── */
+.tests{display:flex;gap:8px}
+.tb{flex:1;height:46px;border-radius:14px;background:var(--surface2);display:flex;gap:8px;align-items:center;
+  justify-content:center;font-size:14.5px;font-weight:600;transition:background .15s}
+.tb:active{background:var(--elev)}
+.tb .ic{width:19px;height:19px;color:var(--muted)}
+.progress{height:46px;border-radius:14px;background:var(--surface2);display:flex;align-items:center;gap:10px;
+  padding:0 16px;font-size:14.5px;font-weight:600;position:relative;overflow:hidden}
+.progress .bar{position:absolute;left:0;top:0;bottom:0;background:var(--brand-dim);transition:width .2s}
+.progress>*{position:relative}
+.progress .stop{margin-left:auto;color:var(--danger);font-weight:700}
+.sortrow{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.legendbox{background:var(--surface2);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.legend{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--muted)}
+.legend .ic{width:15px;height:15px}
+.good{color:var(--ok)} .bad{color:var(--warn)}
+.nodes{display:flex;flex-direction:column;gap:7px}
+.sect{font-size:11px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--muted);margin:8px 4px 1px}
+.node{display:flex;align-items:center;gap:11px;min-height:54px;padding:6px 4px 6px 13px;border-radius:14px;
+  background:var(--surface2);font-size:15px;font-weight:500;transition:background .12s,box-shadow .15s}
+.node:active{background:var(--elev)}
+.node.sel{box-shadow:inset 0 0 0 1.5px var(--brand)}
+.node .name{flex:1;min-width:0;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.node .name small{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:1px}
+.node .globe{width:26px;height:26px;color:var(--muted)}
+.node .ping{font-size:13px;font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums}
+.node .ping.g{color:var(--ok)} .node .ping.o{color:var(--warn)} .node .ping.r{color:var(--danger)}
+.node .ping.x{color:var(--muted);font-weight:500}
+.node .hi{width:14px;height:14px}
+.node .act{width:38px;height:40px;display:grid;place-items:center;color:var(--muted)}
+.node .act .ic{width:19px;height:19px;opacity:.5}
+.node .act.fav{color:var(--warn)} .node .act.fav .ic{opacity:1}
+.node .ok-ic{width:22px;height:22px;color:var(--brand);margin-right:9px}
+.node.dead{opacity:.5}
+.node.grp>.ic.chev{width:17px;height:17px;color:var(--muted);margin:0 4px;transition:transform .2s}
+.node.grp .ic.rot{transform:rotate(180deg)}
+.node.child{margin-left:26px}
+.node.child2{margin-left:48px}
+.protoseg{align-self:center;width:min(300px,100%);background:var(--surface)}
+.meter{display:flex;align-items:flex-end;gap:5px;font-size:13px;font-weight:650;color:var(--ok);font-variant-numeric:tabular-nums}
+.meter .bars{display:flex;align-items:flex-end;gap:2px;height:14px}
+.meter .bars i{width:3px;border-radius:1px;background:var(--muted);opacity:.3}
+.meter .bars i:nth-child(1){height:5px}.meter .bars i:nth-child(2){height:8px}
+.meter .bars i:nth-child(3){height:11px}.meter .bars i:nth-child(4){height:14px}
+.meter.l1 .bars i:nth-child(-n+1),.meter.l2 .bars i:nth-child(-n+2),
+.meter.l3 .bars i:nth-child(-n+3),.meter.l4 .bars i{background:currentColor;opacity:1}
+.meter.l1,.meter.l2{color:var(--warn)}
+.deadrow{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;font-size:13.5px;color:var(--muted)}
+.deadrow span{display:flex;gap:6px;align-items:center}
+.deadrow .ic{width:16px;height:16px}
+.notice{background:color-mix(in srgb,var(--warn) 13%,var(--surface2));border-radius:13px;padding:11px 13px;
+  font-size:13px;line-height:1.4;display:flex;gap:10px}
+.notice .ic{width:19px;height:19px;color:var(--warn);flex:none}
+.notice.i .ic{color:var(--brand)}
+.notice.i{background:color-mix(in srgb,var(--brand) 11%,var(--surface2))}
+
+/* ── Диалоги ── */
+.dlgwrap{position:absolute;inset:0;z-index:35}
+.dialog{position:absolute;left:26px;right:26px;top:50%;transform:translateY(-50%);z-index:36;background:var(--elev);
+  border-radius:24px;padding:22px 20px 12px;box-shadow:0 24px 70px rgba(0,0,0,.45);animation:din .22s ease}
+@keyframes din{from{opacity:0;transform:translateY(-50%) scale(.96)}}
+.dialog h3{margin:0 0 10px;font-size:20px;font-weight:700;letter-spacing:-.2px}
+.dialog p{margin:0 0 12px;color:var(--muted);font-size:14px;line-height:1.45}
+.dialog p.strong{color:var(--on)}
+.dialog .acts{display:flex;justify-content:flex-end;gap:4px;margin-top:6px}
+.tbtn{font-size:14.5px;font-weight:650;padding:10px 13px;color:var(--brand);white-space:nowrap;border-radius:10px}
+.tbtn:active{background:var(--surface2)}
+.tbtn.dim{color:var(--muted)} .tbtn.danger{color:var(--danger)}
+.ios-alert{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:274px;border-radius:16px;
+  background:color-mix(in srgb,var(--elev) 94%,#999);text-align:center;overflow:hidden;
+  box-shadow:0 24px 70px rgba(0,0,0,.45);animation:din .22s ease;z-index:36}
+.ios-alert .body{padding:19px 16px 16px}
+.ios-alert h3{margin:0 0 6px;font-size:16.5px;font-weight:650}
+.ios-alert p{margin:0;font-size:13px;line-height:1.4;color:var(--muted)}
+.ios-alert .acts{display:flex;border-top:.5px solid var(--divider)}
+.ios-alert .acts span{flex:1;padding:12px 6px;font-size:16.5px;color:#0A84FF}
+.ios-alert .acts span+span{border-left:.5px solid var(--divider);font-weight:650}
+
+/* ── Оплата ── */
+.balcard{text-align:center;background:var(--surface2);border-radius:var(--r-card);padding:12px 16px}
+.balcard .v{font-size:26px;font-weight:750;margin:2px 0;font-variant-numeric:tabular-nums}
+.pricecard{background:var(--cta);color:var(--cta-on);border-radius:var(--r-card);text-align:center;padding:13px 12px}
+.pricecard small{font-size:12.5px;opacity:.65}
+.pricecard .v{font-size:27px;font-weight:750;margin-top:2px;font-variant-numeric:tabular-nums}
+.kv{display:flex;justify-content:space-between;font-size:14.5px;padding:3px 0;color:var(--muted);font-variant-numeric:tabular-nums}
+.kv.strong{color:var(--on);font-weight:650}
+.legal{font-size:11px;line-height:1.45;color:var(--muted);text-align:center;margin-top:12px;opacity:.8}
+.stepdots{display:flex;gap:6px;justify-content:center;margin:-2px 0 14px;flex:none}
+.stepdots i{width:7px;height:7px;border-radius:50%;background:var(--surface2);transition:width .2s,background .2s}
+.stepdots i.on{background:var(--brand);width:20px;border-radius:4px}
+.buycard{background:var(--surface2);border-radius:14px;padding:13px 15px;display:flex;flex-direction:column;gap:3px;
+  box-shadow:inset 0 0 0 1.5px transparent;transition:box-shadow .15s,background .15s}
+.buycard:active{background:var(--elev)}
+.buycard.sel{box-shadow:inset 0 0 0 1.5px var(--brand)}
+.buycard .bc-h{display:flex;align-items:center;gap:8px}
+.buycard .bc-h b{flex:1}
+.buycard .bc-h .chev{width:16px;height:16px;color:var(--muted);opacity:.7}
+.buycard .price,.bcrow .price{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.bc-tag{font-size:10.5px;font-weight:700;color:var(--brand);background:var(--brand-dim);padding:2px 8px;border-radius:99px;white-space:nowrap}
+.bc-tag.save{color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent)}
+.bcrow{display:flex;align-items:center;gap:11px}
+.okwrap{text-align:center;padding:14px 0 6px}
+.okring{width:84px;height:84px;border-radius:50%;background:var(--brand-dim);display:grid;place-items:center;margin:0 auto 16px;
+  animation:pop .35s cubic-bezier(.3,1.4,.6,1)}
+@keyframes pop{from{transform:scale(.5);opacity:0}}
+.okring .ic{width:40px;height:40px;color:var(--brand)}
+.trafbar{height:8px;border-radius:4px;background:var(--surface2);overflow:hidden;margin:8px 0 6px}
+.trafbar i{display:block;height:100%;border-radius:4px;background:var(--brand);width:41%}
+
+/* ── Подписка ── */
+.subcard{background:var(--surface2);border-radius:var(--r-card);padding:14px 16px}
+.subcard .st{font-size:15.5px;font-weight:700;color:var(--ok);display:flex;gap:8px;align-items:center}
+.subcard .st.off{color:var(--danger)} .subcard .st.warn{color:var(--warn)}
+.subcard .st i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.miniflags{display:inline-flex;gap:3px;vertical-align:-1px}
+.miniflags .flag{width:17px;height:12px;border-radius:2.5px}
+.subit{display:flex;align-items:center;gap:10px;padding:9px 2px}
+.subit+.subit{border-top:1px solid var(--divider)}
+.subit>i{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}
+.subit b{font-size:14.5px;font-weight:600;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.subit small{display:block;font-size:12px;color:var(--muted);margin-top:1px}
+.subit .id{margin-left:auto;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.subit .ok-ic{width:19px;height:19px;color:var(--brand);margin-left:auto}
+.subit .ok-ic+.id{margin-left:8px}
+.warntext{color:var(--warn);font-size:12.5px;line-height:1.45}
+
+/* ── Чат ── */
+.navhead{display:flex;gap:13px;align-items:center;margin:0 -2px 12px;flex:none}
+.navhead .ibtn{width:40px;height:40px;border-radius:12px}
+.navhead b{font-size:18px;font-weight:700;display:block}
+.navhead small{color:var(--muted);font-size:12.5px}
+.navhead .sp{flex:1}
+.msgs{flex:1;display:flex;flex-direction:column;gap:9px;justify-content:flex-end;overflow-y:auto;min-height:0;scrollbar-width:none}
+.bubble{max-width:82%;padding:10px 14px;border-radius:18px 18px 18px 6px;background:var(--surface);font-size:14px;line-height:1.4}
+.bubble.me{align-self:flex-end;background:var(--brand);color:var(--brand-on);border-radius:18px 18px 6px 18px}
+.bubble small{display:block;font-size:10.5px;opacity:.6;margin-top:3px;text-align:right}
+.composer{display:flex;gap:9px;align-items:center;margin-top:10px;flex:none}
+.composer .cfield{flex:1;background:var(--surface);border-radius:22px;padding:0 16px;display:flex;align-items:center;min-height:44px}
+.composer .cfield input{flex:1;background:transparent;border:0;outline:0;color:var(--on);font:inherit;font-size:14.5px}
+.composer .cfield input::placeholder{color:var(--muted)}
+.composer .rnd{width:44px;height:44px;border-radius:50%;background:var(--surface);display:grid;place-items:center;flex:none;color:var(--muted)}
+.composer .rnd.go{background:var(--brand);color:var(--brand-on)}
+.composer .rnd .ic{width:19px;height:19px}
+.logchip{display:inline-flex;gap:6px;align-items:center;padding:7px 12px;border-radius:14px;background:var(--surface);
+  font-size:12.5px;color:var(--muted);align-self:flex-start;flex:none;font-weight:600}
+.logchip.on{background:var(--brand-dim);color:var(--brand)}
+.logchip .ic{width:14px;height:14px}
+.reasons{display:flex;gap:7px;overflow-x:auto;margin-top:7px;flex:none;scrollbar-width:none;padding-bottom:2px}
+.reasons span{white-space:nowrap;padding:8px 13px;border-radius:14px;background:var(--surface);font-size:13px;font-weight:550;flex:none}
+.stars{display:flex;gap:14px;justify-content:center;color:var(--muted)}
+.stars .ic{width:30px;height:30px}
+.stars .ic.on{color:var(--warn)}
+
+/* ── Вход, сканер, QR, прочее ── */
+.logo{font-size:36px;font-weight:850;letter-spacing:9px;text-align:center;padding-left:9px}
+.logosub{text-align:center;color:var(--muted);font-size:14.5px;line-height:1.45;margin-top:10px}
+.qrbox{width:218px;height:218px;border-radius:18px;background:#fff;display:grid;place-items:center;margin:0 auto;padding:10px}
+.qrbox canvas{width:100%;height:100%;image-rendering:pixelated;border-radius:6px}
+.steps{display:flex;flex-direction:column;gap:11px;font-size:14px;line-height:1.45;color:var(--muted)}
+.steps b{flex:none;color:var(--on)} .steps div{display:flex;gap:10px}
+.steps u{color:var(--on);text-decoration:none;font-weight:600}
+.cam{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,#39404b,#0a0b0e 75%);z-index:30}
+.cam .frame{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:218px;height:218px;border-radius:26px;
+  box-shadow:0 0 0 3px rgba(255,255,255,.92),0 0 0 2000px rgba(0,0,0,.4)}
+.cam .scanline{position:absolute;left:50%;top:42%;width:190px;height:2px;background:var(--brand);transform:translate(-50%,-50%);
+  box-shadow:0 0 14px var(--brand);animation:scan 1.6s ease-in-out infinite alternate;border-radius:2px}
+@keyframes scan{from{margin-top:-86px}to{margin-top:86px}}
+.cam .tip{position:absolute;left:24px;right:24px;bottom:66px;padding:12px 16px;border-radius:14px;background:rgba(0,0,0,.6);
+  color:#fff;font-size:14px;font-weight:550;text-align:center}
+.cam .ctop{position:absolute;top:calc(var(--sbh) + 10px);left:0;right:0;display:flex;align-items:center;padding:0 20px;color:#fff}
+.cam .ctop b{position:absolute;left:0;right:0;text-align:center;font-size:16.5px;pointer-events:none}
+.cam .ctop span{font-size:16px;position:relative;z-index:1}
+.applist .it{display:flex;gap:13px;align-items:center;padding:9px 2px}
+.applist .ico{width:36px;height:36px;border-radius:10px;background:var(--surface2);flex:none;display:grid;place-items:center;
+  font-size:16px;font-weight:700;color:var(--muted)}
+.applist b{font-size:15px;font-weight:550;display:block}
+.applist small{font-size:11.5px;color:var(--muted)}
+.applist .tgl{margin-left:auto}
+.codebox{display:flex;gap:8px;justify-content:center}
+.codebox i{width:46px;height:56px;border-radius:13px;background:var(--surface2);display:grid;place-items:center;
+  font-style:normal;font-size:23px;font-weight:700;font-variant-numeric:tabular-nums}
+.codebox i.cur{box-shadow:inset 0 0 0 1.6px var(--brand)}
+.wall{position:absolute;inset:0;background:linear-gradient(160deg,#5b6ee1 0%,#23274d 46%,#0b0c14 100%)}
+.widget{width:180px;height:76px;border-radius:24px;background:rgba(18,19,25,.94);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);
+  display:flex;gap:10px;align-items:center;padding:0 12px;color:#fff}
+.widget .wb{width:44px;height:44px;border-radius:50%;background:#2B2D35;display:grid;place-items:center;flex:none;color:#fff}
+.widget .wb.on{background:var(--brand);color:var(--brand-on)}
+.widget small{display:block;font-size:11.5px;color:rgba(255,255,255,.6)}
+.widget b{font-size:14.5px}
+.appicon{width:58px;height:58px;border-radius:15px;background:var(--brand);display:grid;place-items:center;
+  font-size:30px;font-weight:900;color:var(--brand-on)}
+.popmenu{background:rgba(30,31,36,.97);color:#fff;border-radius:16px;padding:5px;width:226px;box-shadow:0 14px 36px rgba(0,0,0,.45)}
+.popmenu div{display:flex;gap:12px;align-items:center;padding:11px 13px;font-size:14.5px;justify-content:space-between}
+.popmenu div+div{border-top:.5px solid rgba(255,255,255,.12)}
+.popmenu .ic{width:17px;height:17px;opacity:.8}
+.shade{position:absolute;inset:0;background:rgba(9,10,13,.97);color:#fff;padding:calc(var(--sbh) + 8px) 14px 0;z-index:5}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{height:62px;border-radius:24px;background:#282a31;display:flex;gap:10px;align-items:center;padding:0 16px;font-size:13.5px;font-weight:550}
+.tile .ic{width:19px;height:19px}
+.tile.on{background:var(--brand);color:var(--brand-on)}
+.notif{margin-top:14px;border-radius:20px;background:#1f2127;padding:13px 16px}
+.notif .h{font-size:11.5px;opacity:.7;display:flex;gap:6px;align-items:center}
+.notif .h .ic{width:13px;height:13px}
+.notif b{display:block;margin-top:6px;font-size:14.5px}
+.notif p{margin:2px 0 10px;font-size:13px;opacity:.75}
+.notif .a{display:flex;gap:22px;font-size:13.5px;font-weight:650;color:#9fc0ff}
+.empty{padding:26px 10px;text-align:center;color:var(--muted);font-size:14px}
+
+/* ── Тост ── */
+.toast{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);z-index:70;background:var(--elev);color:var(--on);
+  font-size:13.5px;font-weight:600;padding:11px 18px;border-radius:99px;box-shadow:0 10px 30px rgba(0,0,0,.4);
+  white-space:nowrap;animation:tin .25s ease;pointer-events:none}
+@keyframes tin{from{opacity:0;transform:translateX(-50%) translateY(8px)}}
+
+/* ── Флаги (упрощённые; в приложении — картинки) ── */
+.flag{display:inline-block;flex:none;width:28px;height:20px;border-radius:5px;background:#888;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.2)}
+.flag.lg{width:40px;height:28px;border-radius:7px}
+.flag.nl{background:linear-gradient(#AE1C28 33.3%,#fff 33.3% 66.6%,#21468B 66.6%)}
+.flag.de{background:linear-gradient(#111 33.3%,#DD0000 33.3% 66.6%,#FFCE00 66.6%)}
+.flag.fr{background:linear-gradient(90deg,#0055A4 33.3%,#fff 33.3% 66.6%,#EF4135 66.6%)}
+.flag.at{background:linear-gradient(#ED2939 33.3%,#fff 33.3% 66.6%,#ED2939 66.6%)}
+.flag.pl{background:linear-gradient(#fff 50%,#DC143C 50%)}
+.flag.fi{background:linear-gradient(90deg,transparent 28%,#003580 28% 44%,transparent 44%),linear-gradient(transparent 36%,#003580 36% 64%,transparent 64%),#fff}
+.flag.se{background:linear-gradient(90deg,transparent 28%,#FECC00 28% 42%,transparent 42%),linear-gradient(transparent 38%,#FECC00 38% 62%,transparent 62%),#006AA7}
+.flag.us{background:linear-gradient(#3C3B6E,#3C3B6E) 0 0/42% 54% no-repeat,repeating-linear-gradient(#B22234 0 7.7%,#fff 7.7% 15.4%)}
+.flag.tr{background:radial-gradient(circle at 38% 50%,#fff 0 16%,transparent 17%),#E30A17}
+.flag.jp{background:radial-gradient(circle,#BC002D 0 27%,#fff 28%)}
+.flag.be{background:linear-gradient(90deg,#111 33.3%,#FDDA24 33.3% 66.6%,#EF3340 66.6%)}
+.flag.ie{background:linear-gradient(90deg,#169B62 33.3%,#fff 33.3% 66.6%,#FF883E 66.6%)}
+.flag.rs{background:linear-gradient(#C6363C 33.3%,#0C4076 33.3% 66.6%,#fff 66.6%)}
+.flag.sk{background:linear-gradient(#fff 33.3%,#0B4EA2 33.3% 66.6%,#EE1C25 66.6%)}
+.flag.sg{background:linear-gradient(#EF3340 50%,#fff 50%)}
+.flag.hr{background:linear-gradient(#FF0000 33.3%,#fff 33.3% 66.6%,#171796 66.6%)}
+.flag.ru{background:linear-gradient(#fff 33.3%,#0039A6 33.3% 66.6%,#D52B1E 66.6%)}
+.flag.al{background:radial-gradient(ellipse at 50% 50%,#1a0a0a 0 18%,transparent 19%),#DA291C}
+.flag.eu{background:radial-gradient(circle,transparent 0 30%,#FFCC00 31% 38%,transparent 39%),#003399}
+.flag.it{background:linear-gradient(90deg,#009246 33.3%,#fff 33.3% 66.6%,#CE2B37 66.6%)}
+.flag.ro{background:linear-gradient(90deg,#002B7F 33.3%,#FCD116 33.3% 66.6%,#CE1126 66.6%)}
+.flag.bg{background:linear-gradient(#fff 33.3%,#00966E 33.3% 66.6%,#D62612 66.6%)}
+.flag.cy{background:radial-gradient(ellipse at 50% 45%,#D57800 0 20%,transparent 21%),#fff}
+.flag.dk{background:linear-gradient(90deg,transparent 28%,#fff 28% 42%,transparent 42%),linear-gradient(transparent 38%,#fff 38% 62%,transparent 62%),#C8102E}
+.flag.gr{background:repeating-linear-gradient(#0D5EAF 0 11.1%,#fff 11.1% 22.2%)}
+.flag.hu{background:linear-gradient(#CE2939 33.3%,#fff 33.3% 66.6%,#477050 66.6%)}
+.flag.pt{background:linear-gradient(90deg,#046A38 40%,#DA291C 40%)}
+.flag.ua{background:linear-gradient(#005BBB 50%,#FFD500 50%)}
+.flag.ch{background:linear-gradient(90deg,transparent 40%,#fff 40% 60%,transparent 60%),linear-gradient(transparent 36%,#fff 36% 64%,transparent 64%),#DA291C}
+.flag.mx{background:linear-gradient(90deg,#006341 33.3%,#fff 33.3% 66.6%,#CE1126 66.6%)}
+.flag.ar{background:linear-gradient(#74ACDF 33.3%,#fff 33.3% 66.6%,#74ACDF 66.6%)}
+.flag.au,.flag.nz{background:radial-gradient(circle at 25% 30%,#fff 0 10%,transparent 11%),#00247D}
+.flag.cl{background:linear-gradient(90deg,#0039A6 0 33%,#fff 33%) top/100% 50% no-repeat,#D52B1E}
+.flag.co{background:linear-gradient(#FCD116 50%,#003893 50% 75%,#CE1126 75%)}
+.flag.cz{background:linear-gradient(105deg,#11457E 32%,transparent 32.5%),linear-gradient(#fff 50%,#D7141A 50%)}
+.flag.ee{background:linear-gradient(#0072CE 33.3%,#0d0d0d 33.3% 66.6%,#fff 66.6%)}
+.flag.id{background:linear-gradient(#CE1126 50%,#fff 50%)}
+.flag.il{background:linear-gradient(#fff 14%,#0038B8 14% 28%,#fff 28% 72%,#0038B8 72% 86%,#fff 86%)}
+.flag.my{background:repeating-linear-gradient(#CC0001 0 7.7%,#fff 7.7% 15.4%)}
+.flag.no{background:linear-gradient(90deg,transparent 26%,#002868 30% 40%,transparent 44%),linear-gradient(transparent 34%,#002868 40% 60%,transparent 66%),linear-gradient(90deg,transparent 22%,#fff 22% 48%,transparent 48%),linear-gradient(transparent 30%,#fff 30% 70%,transparent 70%),#BA0C2F}
+.flag.ph{background:linear-gradient(100deg,#fff 28%,transparent 28.5%),linear-gradient(#0038A8 50%,#CE1126 50%)}
+.flag.th{background:linear-gradient(#A51931 16.6%,#fff 16.6% 33.3%,#2D2A4A 33.3% 66.6%,#fff 66.6% 83.3%,#A51931 83.3%)}
+.flag.br{background:radial-gradient(circle,#002776 0 16%,#FEDF00 17% 32%,transparent 33%),#009C3B}
+.flag.gb{background:linear-gradient(90deg,transparent 43%,#C8102E 43% 57%,transparent 57%),linear-gradient(transparent 36%,#C8102E 36% 64%,transparent 64%),linear-gradient(90deg,transparent 37%,#fff 37% 63%,transparent 63%),linear-gradient(transparent 30%,#fff 30% 70%,transparent 70%),#012169}
+.flag.hk{background:radial-gradient(circle,#fff 0 16%,transparent 17%),#DE2910}
+.flag.es{background:linear-gradient(#AA151B 25%,#F1BF00 25% 75%,#AA151B 75%)}
+.flag.ca{background:linear-gradient(90deg,#D80621 26%,transparent 26% 74%,#D80621 74%),radial-gradient(circle,#D80621 0 15%,transparent 16%),#fff}
+.flag.za{background:linear-gradient(#DE3831 33%,#007A4D 33% 67%,#002395 67%)}
+.flag.pe{background:linear-gradient(90deg,#D91023 33.3%,#fff 33.3% 66.6%,#D91023 66.6%)}
+.flag.ng{background:linear-gradient(90deg,#008751 33.3%,#fff 33.3% 66.6%,#008751 66.6%)}
+.flag.si{background:linear-gradient(#fff 33.3%,#005DA4 33.3% 66.6%,#ED1C24 66.6%)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 8V7a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7"/><path d="M17 14h.01"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v8H4v-8M2.5 8h19v4h-19zM12 8v12"/><path d="M12 8S10.5 3 8 3a2.5 2.5 0 0 0 0 5zM12 8s1.5-5 4-5a2.5 2.5 0 0 1 0 5z"/></symbol>
+<symbol id="i-bug" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 6.5a3.5 3.5 0 0 1 7 0M6.5 10h11v4.5a5.5 5.5 0 0 1-11 0zM12 10v10M3.5 8.5l3 2M20.5 8.5l-3 2M3 14.5h3.5M17.5 14.5H21M4.5 20.5l3-2.7M19.5 20.5l-3-2.7"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.6l2.6 5.2 5.8.9-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.2-4.1 5.8-.9z"/></symbol>
+<symbol id="i-star-f" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 3.6l2.6 5.2 5.8.9-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.2-4.1 5.8-.9z"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+<symbol id="i-chev-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></symbol>
+<symbol id="i-chev-d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.6-3.5M4.5 4.5v3.4h3.4M4 13a8 8 0 0 0 14.6 3.5M19.5 19.5v-3.4h-3.4"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+<symbol id="i-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5a14 14 0 0 1 19 0M6 13a9 9 0 0 1 12 0M9.3 16.3a4.2 4.2 0 0 1 5.4 0"/><path d="M12 19.6h.01"/></symbol>
+<symbol id="i-cell" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="4" y="15" width="3.4" height="5" rx="1"/><rect x="10.3" y="10.5" width="3.4" height="9.5" rx="1"/><rect x="16.6" y="5" width="3.4" height="15" rx="1"/></symbol>
+<symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 17a8.5 8.5 0 1 1 14.8 0"/><path d="M12 13.5l4-5.5"/><circle cx="12" cy="13.5" r="1.2"/></symbol>
+<symbol id="i-power" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9M6.3 6.8a8 8 0 1 0 11.4 0"/></symbol>
+<symbol id="i-person" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></symbol>
+<symbol id="i-qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2.5v2.5H14zM19 14h1M14 19.5h1M18 18h2v2h-2z"/></symbol>
+<symbol id="i-scan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M4 12h16"/></symbol>
+<symbol id="i-devices" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="9" rx="1.5"/><path d="M2 18h10"/><rect x="15" y="9" width="6" height="11" rx="1.5"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.8l1.2 2.4 2.6-.6.9 2.5 2.5.9-.6 2.6 2.4 1.4-2.4 1.4.6 2.6-2.5.9-.9 2.5-2.6-.6-1.2 2.4-1.2-2.4-2.6.6-.9-2.5-2.5-.9.6-2.6L2.8 12l2.4-1.4-.6-2.6 2.5-.9.9-2.5 2.6.6z"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.4c-.8.5-1.2 1-1.2 1.9M12 17h.01"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></symbol>
+<symbol id="i-login" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M4 12h11M11 8l4 4-4 4"/></symbol>
+<symbol id="i-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M9 12h11M16 8l4 4-4 4"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.2"/><circle cx="17.5" cy="6" r="2.2"/><circle cx="17.5" cy="18" r="2.2"/><path d="M8 11l7.5-4M8 13l7.5 4"/></symbol>
+<symbol id="i-battery" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="5" width="8" height="16" rx="1.5"/><path d="M10.5 3h3"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M13 3L5 13.5h6l-1 7.5 8-10.5h-6z"/></symbol>
+<symbol id="i-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M10.6 6.2A9.6 9.6 0 0 1 12 6c5 0 8.5 4 9.5 6a12 12 0 0 1-2.4 3.2M6.5 7.6A12 12 0 0 0 2.5 12c1 2 4.5 6 9.5 6 1.3 0 2.5-.3 3.6-.7M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M5 5h3v3H5zM10.5 5h3v3h-3zM16 5h3v3h-3zM5 10.5h3v3H5zM10.5 10.5h3v3h-3zM16 10.5h3v3h-3zM5 16h3v3H5zM10.5 16h3v3h-3zM16 16h3v3h-3z"/></symbol>
+<symbol id="i-tv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 20.5h8"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9.5L4 20z"/></symbol>
+<symbol id="i-megaphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l8 4V6l-8 4zM18 9.5a3.5 3.5 0 0 1 0 5"/></symbol>
+<symbol id="i-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5l-8 8a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7L9.8 17a1.7 1.7 0 0 1-2.4-2.4L15 7"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M4 12l16-8-6 16-2.5-6.5z"/></symbol>
+<symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7.5l8.5 6 8.5-6"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9.5 16h-19zM12 10v4.5M12 17.5h.01"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0"/></symbol>
+<symbol id="i-badge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M10 4h4v3h-4z"/><circle cx="12" cy="12.5" r="2"/><path d="M8.5 17.5a3.5 3.5 0 0 1 7 0"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
+<symbol id="i-scissors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="7" r="2.5"/><circle cx="6.5" cy="17" r="2.5"/><path d="M8.6 8.4L20 18M8.6 15.6L20 6"/></symbol>
+<symbol id="i-stethoscope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v5a4 4 0 0 0 8 0V4M10 13v2a5 5 0 0 0 10 0v-1"/><circle cx="20" cy="12" r="2"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v6c0 4.5-3.2 7.7-7.5 9-4.3-1.3-7.5-4.5-7.5-9V6z"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+</defs></svg>
+
+<div class="pagebar">
+  <h1>Sigma / Alpha VPN — редизайн</h1>
+  <span class="sw" id="sw-os"><button value="ios">iOS</button><button value="android">Android</button></span>
+  <span class="sw" id="sw-brand"><button value="sigma">Sigma</button><button value="alpha">Alpha</button></span>
+  <span class="sw" id="sw-theme"><button value="dark">Тёмная</button><button value="light">Светлая</button></span>
+  <span class="sp"></span>
+  <span class="note">Интерактивный макет: всё кликабельно, бэкенда нет</span>
+</div>
+
+<div class="wrap">
+  <aside class="rail" id="rail"></aside>
+  <div class="stage">
+    <div class="phone" id="phone">
+      <div id="sbbar"></div>
+      <div id="screen"></div>
+      <div id="layer"></div>
+      <div id="toastbox"></div>
+      <i class="homebar"></i>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ═══════════════ ДАННЫЕ И СОСТОЯНИЕ ═══════════════ */
+const $=s=>document.querySelector(s);
+const root=document.documentElement;
+const OS=()=>root.dataset.os, BRAND=()=>root.dataset.brand;
+const bName=()=>BRAND()==='sigma'?'Sigma':'Alpha';
+const bLogo=()=>BRAND()==='sigma'?'SIGMA':'ALPHA';
+const ic=(n,c)=>`<svg class="ic ${c||''}"><use href="#i-${n}"/></svg>`;
+const flag=(cc,lg)=>cc?`<i class="flag ${cc} ${lg||''}"></i>`:ic('globe','globe');
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+
+const CCN={nl:'Нидерланды',de:'Германия',fr:'Франция',at:'Австрия',pl:'Польша',fi:'Финляндия',ru:'Россия',al:'Албания',eu:'Европа'};
+const GRPDEF={
+  lb:{n:'LB · умный вход',i:()=>ic('share','globe')},
+  lte:{n:'Мобильная сеть [LTE]',i:()=>ic('cell','globe')},
+  world:{n:'Весь мир',i:()=>ic('globe','globe')},
+};
+const SRV_MASTER=[
+ {id:1,cc:'nl',n:'Нидерланды 1 · ультра ⚡',sn:'1 · ультра ⚡',g:'nl',fav:1},
+ {id:2,cc:'nl',n:'Нидерланды 2 · ультра ⚡',sn:'2 · ультра ⚡',g:'nl'},
+ {id:3,cc:'nl',n:'Нидерланды 3 · ультра ⚡',sn:'3 · ультра ⚡',g:'nl'},
+ {id:4,cc:'at',n:'Австрия · мост РФ ⚡',sn:'Мост РФ ⚡',g:'at'},
+ {id:5,cc:'de',n:'Германия · мост РФ ⚡',sn:'Мост РФ ⚡',g:'de'},
+ {id:6,cc:'fr',n:'Франция · мост РФ ⚡',sn:'Мост РФ ⚡',g:'fr'},
+ {id:7,cc:'pl',n:'Польша · мост РФ ⚡',sn:'Мост РФ ⚡',g:'pl'},
+ {id:8,cc:'nl',n:'Нидерланды · мост РФ ⚡',sn:'Мост РФ ⚡',g:'nl'},
+ {id:9,cc:'de',n:'Германия ⚡',sn:'⚡',g:'de'},
+ {id:10,cc:'fr',n:'Франция 2 · ультра ⚡',sn:'2 · ультра ⚡',g:'fr'},
+ {id:11,cc:'de',n:'Германия · премиум ⚡',sn:'Премиум ⚡',g:'de'},
+ {id:12,cc:'pl',n:'Польша · gRPC ⚡',sn:'GRPC ⚡',g:'pl'},
+ {id:13,cc:'pl',n:'Польша · CDN ⚡',sn:'CDN ⚡',g:'pl'},
+ {id:14,cc:'pl',n:'Польша · прямой 2 ⚡',sn:'Прямой 2 ⚡',g:'pl'},
+ {id:15,cc:'nl',n:'Нидерланды · прямой ⚡',sn:'Прямой ⚡',g:'nl'},
+ {id:16,cc:'nl',n:'Нидерланды · прямой 2 ⚡',sn:'Прямой 2 ⚡',g:'nl'},
+ {id:17,cc:'nl',n:'Нидерланды · ультра ⚡',sn:'Ультра ⚡',g:'nl'},
+ {id:18,cc:'fr',n:'Франция · ультра',sn:'Ультра',g:'fr'},
+ {id:19,cc:'eu',n:'LB · Авто',sn:'Авто',g:'lb'},
+ {id:20,cc:'at',n:'LB · Австрия',sn:'Австрия',g:'lb'},
+ {id:21,cc:'fi',n:'LB · Финляндия',sn:'Финляндия',g:'lb'},
+ {id:22,cc:'pl',n:'LB · Польша',sn:'Польша',g:'lb'},
+ {id:23,cc:'nl',n:'LB · Нидерланды',sn:'Нидерланды',g:'lb'},
+ {id:24,cc:'de',n:'LB · Германия',sn:'Германия',g:'lb'},
+ {id:25,cc:'de',n:'Германия · Берлин · gRPC',sn:'Берлин · gRPC',g:'de'},
+ {id:26,cc:'al',n:'Албания · gRPC',sn:'GRPC',g:'al'},
+ {id:27,cc:'nl',n:'Нидерланды · резерв',sn:'Резерв',g:'nl'},
+ {id:28,cc:'fr',n:'Франция 1 · резерв',sn:'1 · резерв',g:'fr'},
+ {id:29,cc:'de',n:'Германия · Берлин',sn:'Берлин',g:'de'},
+ {id:30,cc:'ru',n:'Россия',sn:'Прямой',g:'ru'},
+ {id:31,cc:'eu',n:'Обход 1',sn:'Обход 1',g:'eu'},
+ {id:32,cc:'ru',n:'Россия · YT без рекламы',sn:'YT без рекламы',g:'ru'},
+ {id:33,cc:'fi',n:'Финляндия ⚡',sn:'⚡',g:'fi'},
+ {id:34,cc:'nl',n:'Нидерланды ⚡',sn:'⚡',g:'nl'},
+ {id:35,cc:'fr',n:'Франция 2 · резерв',sn:'2 · резерв',g:'fr'},
+ {id:36,cc:'fr',n:'Франция 3 · резерв',sn:'3 · резерв',g:'fr'},
+ {id:37,cc:'nl',n:'Нидерланды 14 · g',sn:'14 · g',g:'nl'},
+ {id:38,cc:'nl',n:'Нидерланды 15 · g',sn:'15 · g',g:'nl'},
+ {id:39,cc:'at',n:'Австрия · flow',sn:'Flow',g:'at'},
+ {id:40,cc:'nl',n:'Нидерланды • LTE',sn:'Нидерланды',g:'lte'},
+ {id:41,cc:'nl',n:'Нидерланды 2 · low [LTE]',sn:'Нидерланды 2 · low',g:'lte'},
+ {id:42,cc:'fr',n:'Франция · g2 · 8443 [LTE]',sn:'Франция · g2 · 8443',g:'lte'},
+ {id:43,cc:'eu',n:'LB · Авто [LTE]',sn:'LB · Авто',g:'lte'},
+ {id:44,cc:'at',n:'LB · Австрия [LTE]',sn:'LB · Австрия',g:'lte'},
+ {id:45,cc:'fi',n:'LB · Финляндия [LTE]',sn:'LB · Финляндия',g:'lte'},
+ {id:46,cc:'pl',n:'LB · Польша [LTE]',sn:'LB · Польша',g:'lte'},
+ {id:47,cc:'nl',n:'LB · Нидерланды [LTE]',sn:'LB · Нидерланды',g:'lte'},
+ {id:48,cc:'de',n:'LB · Германия [LTE]',sn:'LB · Германия',g:'lte'},
+ {id:49,cc:'nl',n:'Нидерланды 2 [LTE]',sn:'Нидерланды 2',g:'lte'},
+ {id:50,cc:'nl',n:'Нидерланды 1 ⚡ [LTE]',sn:'Нидерланды 1 ⚡',g:'lte'},
+ {id:51,cc:'nl',n:'Нидерланды 2 ⚡ [LTE]',sn:'Нидерланды 2 ⚡',g:'lte'},
+ {id:52,cc:'nl',n:'Нидерланды 5 [LTE]',sn:'Нидерланды 5',g:'lte'},
+ {id:53,cc:'nl',n:'Нидерланды 3 ⚡ [LTE]',sn:'Нидерланды 3 ⚡',g:'lte'},
+ {id:54,cc:'nl',n:'Нидерланды 4 ⚡ [LTE]',sn:'Нидерланды 4 ⚡',g:'lte'},
+ {id:55,cc:'nl',n:'Нидерланды 5 ⚡ [LTE]',sn:'Нидерланды 5 ⚡',g:'lte'},
+ {id:56,cc:'nl',n:'Нидерланды 7 ⚡ [LTE]',sn:'Нидерланды 7 ⚡',g:'lte'},
+ {id:57,cc:'nl',n:'Нидерланды 8 ⚡ [LTE]',sn:'Нидерланды 8 ⚡',g:'lte'},
+ {id:58,cc:'nl',n:'Нидерланды 9 ⚡ [LTE]',sn:'Нидерланды 9 ⚡',g:'lte'},
+ {id:59,cc:'nl',n:'Нидерланды 10 ⚡ [LTE]',sn:'Нидерланды 10 ⚡',g:'lte'},
+ {id:60,cc:'nl',n:'Нидерланды 11 ⚡ [LTE]',sn:'Нидерланды 11 ⚡',g:'lte'},
+ {id:61,cc:'nl',n:'Нидерланды 12 ⚡ [LTE]',sn:'Нидерланды 12 ⚡',g:'lte'},
+ {id:62,cc:'pl',n:'Польша 8 · g [LTE]',sn:'Польша 8 · g',g:'lte'},
+ {id:63,cc:'pl',n:'Польша 6 [LTE]',sn:'Польша 6',g:'lte'},
+ {id:64,cc:'pl',n:'Польша 6 · g [LTE]',sn:'Польша 6 · g',g:'lte'},
+ {id:65,cc:'pl',n:'Польша 12 · g [LTE]',sn:'Польша 12 · g',g:'lte'},
+ {id:66,cc:'pl',n:'Польша 13 · g [LTE]',sn:'Польша 13 · g',g:'lte'},
+ {id:67,cc:'pl',n:'Польша 14 · g [LTE]',sn:'Польша 14 · g',g:'lte'},
+ {id:68,cc:'pl',n:'Польша 15 [LTE]',sn:'Польша 15',g:'lte'},
+ {id:69,cc:'pl',n:'Польша 16 [LTE]',sn:'Польша 16',g:'lte'},
+ {id:70,cc:'pl',n:'Польша 17 · g [LTE]',sn:'Польша 17 · g',g:'lte'},
+ {id:71,cc:'pl',n:'Польша 12 [LTE]',sn:'Польша 12',g:'lte'},
+ {id:72,cc:'pl',n:'Польша 13 [LTE]',sn:'Польша 13',g:'lte'},
+ {id:73,cc:'pl',n:'Польша 14 [LTE]',sn:'Польша 14',g:'lte'},
+ {id:74,cc:'pl',n:'Польша 17 [LTE]',sn:'Польша 17',g:'lte'},
+ {id:75,cc:'nl',n:'Нидерланды · прямой 3 ⚡ [LTE]',sn:'Нидерланды · прямой 3 ⚡',g:'lte'},
+ {id:76,cc:'nl',n:'Нидерланды · мир',sn:'Нидерланды',g:'world'},
+ {id:77,cc:'us',n:'США · мир',sn:'США',g:'world'},
+ {id:78,cc:'at',n:'Австрия · мир',sn:'Австрия',g:'world'},
+ {id:79,cc:'bg',n:'Болгария · мир',sn:'Болгария',g:'world'},
+ {id:80,cc:'cy',n:'Кипр · мир',sn:'Кипр',g:'world'},
+ {id:81,cc:'dk',n:'Дания · мир',sn:'Дания',g:'world'},
+ {id:82,cc:'gr',n:'Греция · мир',sn:'Греция',g:'world'},
+ {id:83,cc:'hu',n:'Венгрия · мир',sn:'Венгрия',g:'world'},
+ {id:84,cc:'pt',n:'Португалия · мир',sn:'Португалия',g:'world'},
+ {id:85,cc:'ua',n:'Украина · мир',sn:'Украина',g:'world'},
+ {id:86,cc:'ch',n:'Швейцария · мир',sn:'Швейцария',g:'world'},
+ {id:87,cc:'mx',n:'Мексика · мир',sn:'Мексика',g:'world'},
+ {id:88,cc:'se',n:'Швеция · мир',sn:'Швеция',g:'world'},
+ {id:89,cc:'al',n:'Албания · мир',sn:'Албания',g:'world'},
+ {id:90,cc:'ar',n:'Аргентина · мир',sn:'Аргентина',g:'world'},
+ {id:91,cc:'au',n:'Австралия · мир',sn:'Австралия',g:'world'},
+ {id:92,cc:'cl',n:'Чили · мир',sn:'Чили',g:'world'},
+ {id:93,cc:'co',n:'Колумбия · мир',sn:'Колумбия',g:'world'},
+ {id:94,cc:'cz',n:'Чехия · мир',sn:'Чехия',g:'world'},
+ {id:95,cc:'ee',n:'Эстония · мир',sn:'Эстония',g:'world'},
+ {id:96,cc:'fi',n:'Финляндия · мир',sn:'Финляндия',g:'world'},
+ {id:97,cc:'id',n:'Индонезия · мир',sn:'Индонезия',g:'world'},
+ {id:98,cc:'il',n:'Израиль · мир',sn:'Израиль',g:'world'},
+ {id:99,cc:'my',n:'Малайзия · мир',sn:'Малайзия',g:'world'},
+ {id:100,cc:'no',n:'Норвегия · мир',sn:'Норвегия',g:'world'},
+ {id:101,cc:'ph',n:'Филиппины · мир',sn:'Филиппины',g:'world',dead:1},
+ {id:102,cc:'ro',n:'Румыния · мир',sn:'Румыния',g:'world'},
+ {id:103,cc:'th',n:'Таиланд · мир',sn:'Таиланд',g:'world'},
+ {id:104,cc:'br',n:'Бразилия · мир',sn:'Бразилия',g:'world'},
+ {id:105,cc:'fr',n:'Франция · мир',sn:'Франция',g:'world'},
+ {id:106,cc:'gb',n:'Великобритания · мир',sn:'Великобритания',g:'world'},
+ {id:107,cc:'hk',n:'Гонконг · мир',sn:'Гонконг',g:'world'},
+ {id:108,cc:'it',n:'Италия · мир',sn:'Италия',g:'world'},
+ {id:109,cc:'jp',n:'Япония · мир',sn:'Япония',g:'world',dead:1},
+ {id:110,cc:'sg',n:'Сингапур · мир',sn:'Сингапур',g:'world',dead:1},
+ {id:111,cc:'tr',n:'Турция · мир',sn:'Турция',g:'world'},
+ {id:112,cc:'be',n:'Бельгия · мир',sn:'Бельгия',g:'world'},
+ {id:113,cc:'hr',n:'Хорватия · мир',sn:'Хорватия',g:'world'},
+ {id:114,cc:'ie',n:'Ирландия · мир',sn:'Ирландия',g:'world'},
+ {id:115,cc:'ng',n:'Нигерия · мир',sn:'Нигерия',g:'world'},
+ {id:116,cc:'nz',n:'Новая Зеландия · мир',sn:'Новая Зеландия',g:'world'},
+ {id:117,cc:'pe',n:'Перу · мир',sn:'Перу',g:'world',dead:1},
+ {id:118,cc:'rs',n:'Сербия · мир',sn:'Сербия',g:'world'},
+ {id:119,cc:'si',n:'Словения · мир',sn:'Словения',g:'world'},
+ {id:120,cc:'sk',n:'Словакия · мир',sn:'Словакия',g:'world'},
+ {id:121,cc:'za',n:'ЮАР · мир',sn:'ЮАР',g:'world'},
+ {id:122,cc:'ca',n:'Канада · мир',sn:'Канада',g:'world'},
+ {id:123,cc:'es',n:'Испания · мир',sn:'Испания',g:'world'},
+ {id:124,cc:'de',n:'Германия · мир',sn:'Германия',g:'world'},
+];
+const WG_SRV=[
+ {id:101,cc:'nl',n:'NETHERLANDS-1'},{id:102,cc:'de',n:'GERMANY'},{id:103,cc:'se',n:'SWEDEN-2'},
+ {id:104,cc:'pl',n:'POLAND-1'},{id:105,cc:'fi',n:'FINLAND'},{id:106,cc:'us',n:'USA'},
+];
+const PRICE={
+ vless:{desc:'Универсальный для всего. Маскируется под HTTPS — открывает заблокированные сайты, держит высокую скорость.',
+   p:{t:['Тест · 3 дня',0],m1:['1 месяц',200],m3:['3 месяца',540],m6:['6 месяцев',960],m12:['12 месяцев',1700]}},
+ mobile:{desc:'Работает, когда всё остальное молчит. Для мобильных сетей, лимит трафика 30 ГБ/мес.',
+   p:{t:['Тест · 3 дня',0],m1:['1 месяц',350],m3:['3 месяца',945],m6:['6 месяцев',1680],m12:['12 месяцев',2940]}},
+ wg:{desc:'Максимальная скорость. Классический WireGuard, один ключ — одно устройство.',
+   p:{t:['Тест · 3 дня',0],m1:['1 месяц',150],m3:['3 месяца',405],m6:['6 месяцев',720],m12:['12 месяцев',1260]}},
+};
+const PROTO_T={vless:'VLESS',mobile:'Mobile',wg:'WireGuard'};
+const BANNERS={
+ works:{cl:'info',i:'info',b:'Технические работы',s:'28 ноября с 03:00 до 04:00 возможны перебои.',a:['Подробнее']},
+ support:{cl:'ok',i:'chat',b:'Ответ поддержки',s:'Нажмите, чтобы открыть чат.',a:['Открыть'],act:'chat'},
+ gone:{cl:'',i:'warn',b:'Сервер больше недоступен',s:'Его нет в списке. Пока работает автовыбор.',a:['Выбрать другой'],act:'servers'},
+ noinet:{cl:'err',i:'warn',b:'Подключение есть, но интернета нет',s:'Смените сервер.',a:['Сменить'],act:'servers'},
+ killed:{cl:'',i:'warn',b:'Очистка памяти выключила VPN',s:'Телефон закрыл приложение вместе с VPN — закрепите его, это минута.',a:['Как закрепить','Больше не показывать']},
+ othervpn:{cl:'err',i:'shield',b:'Другой VPN не даёт подключиться',s:'Выключите у него «Постоянный VPN» в настройках телефона.'},
+ upd:{cl:'',i:'download',b:'Обновление не установилось',s:'Скачайте с сайта — установится обычным способом.',a:['Скачать']},
+ notif:{cl:'',i:'bell',b:'Уведомления выключены',s:'Не получите предупреждение об окончании подписки.',a:['Включить']},
+ otherdev:{cl:'',i:'info',b:'Подключено на другом устройстве',s:'Один WireGuard-ключ работает только на одном устройстве за раз.'},
+};
+
+let S={}, stk=[];
+function resetState(){
+  S={
+    view:'main', dlg:null, afterAuth:false,
+    sub:'active', proto:'vless', trial:false, owned:['vless','mobile','wg'],
+    vpn:'off', secs:0, dl:0, ul:0, srv:null, srvWG:101,
+    balance:250, bonus:120,
+    servers:SRV_MASTER.map(s=>({...s,ping:null,speed:null,mark:null,fav:s.id===1})),
+    recents:[], q:'', sort:'ping', deadOpen:false, pingDone:false, speedDone:false, test:null, legendOpen:false, openCC:{},
+    pay:{tab:'topup',amt:500,custom:'',proto:'vless',period:'m1'}, buyStep:1, paySum:0, payMode:'', payOkMsg:'', trafSel:25, payments:true,
+    auth:{tab:'in'}, code:'',
+    chat:[{me:1,t:'Не подключается на мобильном интернете',h:'14:02'},
+          {me:0,t:'Здравствуйте! Посмотрели логи: попробуйте серверы с пометкой [LTE] — они рассчитаны на мобильную сеть.',h:'14:09'},
+          {me:1,t:'Спасибо, заработало',h:'14:15'}],
+    logs:false, chatClosed:false, stars:0,
+    banners:[], cardLinked:true, promoDone:false,
+    exMode:'exclude', sysApps:false,
+    apps:[{n:'Сбербанк',p:'ru.sberbankmobile',on:1},{n:'Госуслуги',p:'ru.rostel',on:1},
+          {n:'Яндекс Go',p:'ru.yandex.taxi',on:0},{n:'Камера',p:'com.android.camera2',on:0},
+          {n:'Часы',p:'com.android.deskclock',on:0},{n:'Файлы',p:'com.android.documentsui',on:0}],
+    sites:['sberbank.ru','gosuslugi.ru','nalog.gov.ru'],
+    autoCon:false, autoStart:false, hideRec:false, refresh:'1 час',
+    diag:-1, assigned:1, qGlobal:'',
+  };
+  stk=[]; stopTests();
+}
+function subInfo(){
+  if(S.sub==='none')   return {st:'none'};
+  if(S.sub==='expired')return {st:'expired',name:PROTO_T[S.proto]+' 1 месяц'};
+  if(S.trial) return {st:'active',name:'Тест · 3 дня',days:3,flags:['de','us','fi']};
+  const n={vless:'VLESS 12 месяцев',mobile:'Mobile 1 месяц',wg:'WireGuard 1 месяц'}[S.proto];
+  const d={vless:287,mobile:25,wg:18}[S.proto];
+  return {st:'active',name:n,days:d,flags:['de','us','fi']};
+}
+function fmtB(){return S.balance+' ₽'}
+function fmtT(s){const p=n=>String(n).padStart(2,'0');return p(Math.floor(s/3600))+':'+p(Math.floor(s/60)%60)+':'+p(s%60)}
+function trafStr(){return '↓ '+S.dl.toFixed(1)+' МБ · ↑ '+S.ul.toFixed(1)+' МБ'}
+function pingCl(p){return p<450?'g':p<900?'o':'r'}
+function meterL(v){return v>=80?'l4':v>=50?'l3':v>=25?'l2':'l1'}
+function curSrv(){return S.servers.find(s=>s.id===S.srv)||null}
+
+/* ─── Тосты, таймеры, симуляции ─── */
+let toastT=null;
+function toast(t){const b=$('#toastbox');b.innerHTML=`<div class="toast">${t}</div>`;clearTimeout(toastT);toastT=setTimeout(()=>b.innerHTML='',2200)}
+setInterval(()=>{ if(S.vpn==='on'){ S.secs++; S.dl+=Math.random()*.6; S.ul+=Math.random()*.12;
+  const t=$('#tmr'),f=$('#trf'); if(t)t.textContent=fmtT(S.secs); if(f)f.textContent=trafStr(); } },1000);
+
+let simT={};
+function stopTests(){Object.values(simT).forEach(clearInterval);simT={};if(S.test)S.test=null}
+function startPing(){
+  stopTests();
+  S.servers.forEach(s=>{if(!s.dead){s.ping=null}s.speed=null;s.mark=null});
+  S.pingDone=false;S.speedDone=false;S.sort='ping';
+  const total=S.servers.filter(s=>!s.dead).length;
+  S.test={kind:'ping',done:0,total};
+  simT.ping=setInterval(()=>{
+    const un=S.servers.filter(s=>!s.dead&&s.ping==null);
+    if(!un.length){finishPing();return}
+    for(let k=0;k<3&&un.length;k++){
+      const s=un.splice(rnd(0,un.length-1),1)[0];
+      s.ping=pingFor(s);
+      if(S.test)S.test.done++;
+    }
+    liveServers();
+  },180);
+}
+function pingFor(s){
+  if(s.g==='world')return rnd(500,1400);
+  if(s.g==='lte')return rnd(240,800);
+  const r=Math.random();
+  return r<.65?rnd(190,450):r<.9?rnd(451,900):rnd(901,1300);
+}
+function finishPing(){
+  stopTests();
+  const meas=S.servers.filter(s=>!s.dead&&s.ping).sort((a,b)=>a.ping-b.ping);
+  meas.slice(0,6).forEach((s,i)=>{if(i%2===0)s.mark='good'});
+  meas.slice(6,20).forEach((s,i)=>{if(i%5===0)s.mark='bad'});
+  S.pingDone=true; liveServers();
+}
+function startSpeed(){
+  if(!S.pingDone){toast('Сначала измерьте пинг');return}
+  stopTests();
+  const cand=S.servers.filter(s=>!s.dead&&s.ping).sort((a,b)=>a.ping-b.ping).slice(0,6);
+  cand.forEach(s=>s.speed=null);
+  S.test={kind:'speed',done:0,total:cand.length}; let i=0;
+  simT.speed=setInterval(()=>{
+    if(i<cand.length){ cand[i].speed=rnd(7,190); i++; S.test&&(S.test.done=i); liveServers(); }
+    else { stopTests(); S.speedDone=true; S.sort='speed'; liveServers(); }
+  },650);
+}
+function liveServers(){
+  if(stk.length&&stk[stk.length-1].id==='servers'){
+    const a=$('#svtop'),b=$('#svlist');
+    if(a)a.innerHTML=svTopHTML(); if(b)b.innerHTML=svListHTML();
+  }
+}
+
+/* ═══════════════ ДЕЙСТВИЯ ═══════════════ */
+function openSheet(id,p){ stk.push({id,...(p||{})}); draw(); }
+function back(){
+  const t=stk[stk.length-1];
+  if(t&&t.id==='buy'&&(S.buyStep||1)>1){S.buyStep--;draw();return}
+  if(stk.length){ if(t.id==='servers')stopTests(); stk.pop(); draw(); }
+}
+function closeAll(){ if(stk.length&&stk[stk.length-1].id==='servers')stopTests(); stk=[]; draw(); }
+function go(view){ S.view=view; stk=[]; S.dlg=null; draw(); }
+
+const A={
+  back:()=>back(), close:()=>closeAll(),
+  sheet:d=>openSheet(d.id,d),
+  view:d=>go(d.id),
+  dlg:d=>{S.dlg=d.id;draw()},
+  dlgclose:()=>{S.dlg=null;draw()},
+
+  vpn:()=>{
+    if(S.vpn==='off'){
+      if(S.sub==='none'){toast('Сначала активируйте подписку');return}
+      if(S.sub==='expired'){S.dlg='expired';draw();return}
+      S.vpn='busy';draw();
+      simT.conn=setTimeout(()=>{S.vpn='on';S.secs=0;S.dl=0;S.ul=0;draw()},1500);
+    } else { clearTimeout(simT.conn); S.vpn='off'; draw(); }
+  },
+  pick:d=>{
+    const id=+d.sid;
+    if(S.proto==='wg'){S.srvWG=id;toast('Страна выбрана · подключение ~2 мин');draw();return}
+    S.srv=id||null;
+    if(id&&!S.recents.includes(id)){S.recents.unshift(id);S.recents=S.recents.slice(0,2)}
+    if(S.vpn==='on'){S.vpn='busy';draw();simT.conn=setTimeout(()=>{S.vpn='on';draw()},900)}
+    else draw();
+    toast(id?'Сервер выбран':'Автовыбор включён');
+  },
+  fav:d=>{const s=S.servers.find(x=>x.id===+d.sid);if(s){s.fav=!s.fav;draw()}},
+  ping:()=>{startPing();draw()},
+  speed:()=>{startSpeed();draw()},
+  stop:()=>{if(S.test&&S.test.kind==='ping')finishPing();else{stopTests();S.speedDone=true}draw()},
+  sort:d=>{S.sort=d.v;draw()},
+  dead:()=>{S.deadOpen=!S.deadOpen;draw()},
+  legend:()=>{S.legendOpen=!S.legendOpen;draw()},
+  grp:d=>{const cc=d.cc;S.openCC[cc]=!S.openCC[cc];
+    if(cc==='lb')S.openCC['lb-lte']=false; if(cc==='lte')S.openCC['lte-lb']=false;
+    const b=$('#svlist');if(b)b.innerHTML=svListHTML()},
+
+  proto:d=>{S.proto=d.v;S.srv=null;if(S.vpn!=='off'){S.vpn='off';clearTimeout(simT.conn)}draw()},
+  assign:d=>{S.assigned=+d.v;toast('Подписка назначена этому устройству');draw()},
+  trial:()=>{S.sub='active';S.trial=true;S.vpn='off';closeAll();toast('Пробный период активирован: 3 дня')},
+  buyOpen:()=>{S.pay.proto=S.proto;S.buyStep=1;openSheet('buy')},
+  buyType:d=>{S.pay.proto=d.v;S.buyStep=2;draw()},
+  buyPeriod:d=>{S.pay.period=d.v;S.buyStep=3;draw()},
+  buyGoto:d=>{S.buyStep=+d.v;draw()},
+
+  amt:d=>{S.pay.amt=d.v==='c'?'c':+d.v;draw()},
+  pproto:d=>{S.pay.proto=d.v;draw()},
+  period:d=>{S.pay.period=d.v;draw()},
+  trafSel:d=>{S.trafSel=+d.v;draw()},
+  topupCta:()=>{
+    const sum=S.pay.amt==='c'?(+S.pay.custom||0):S.pay.amt;
+    if(!sum){toast('Укажите сумму');return}
+    S.paySum=sum;S.payMode='topup';openSheet('paymethod');
+  },
+  buyCta:()=>{
+    const price=PRICE[S.pay.proto].p[S.pay.period][1];
+    const bonus=Math.min(S.bonus,price), bal=Math.min(S.balance,price-bonus), card=price-bonus-bal;
+    S.payMode='buy';
+    if(card>0){S.paySum=card;openSheet('paymethod')}
+    else A.payDone();
+  },
+  payPick:()=>openSheet('paywait'),
+  payDone:()=>{
+    if(S.payMode==='topup'){S.balance+=S.paySum;S.payOkMsg='Баланс пополнен на '+S.paySum+' ₽'}
+    else{
+      const price=PRICE[S.pay.proto].p[S.pay.period][1];
+      const bonus=Math.min(S.bonus,price), bal=Math.min(S.balance,price-bonus);
+      S.bonus-=bonus;S.balance-=bal;S.sub='active';S.trial=S.pay.period==='t';S.proto=S.pay.proto;
+      S.payOkMsg='Подписка активна: '+PROTO_T[S.pay.proto]+' · '+PRICE[S.pay.proto].p[S.pay.period][0];
+    }
+    stk=stk.filter(x=>!['paymethod','paywait'].includes(x.id));openSheet('payok');
+  },
+  trafBuy:()=>{
+    const pr={10:70,25:150,50:280}[S.trafSel];
+    const bonus=Math.min(S.bonus,pr), bal=Math.min(S.balance,pr-bonus);
+    if(bonus+bal<pr){toast('Не хватает средств — пополните баланс');return}
+    S.bonus-=bonus;S.balance-=bal;back();toast('+'+S.trafSel+' ГБ добавлены к пакету');
+  },
+  promoGo:()=>{
+    const v=($('#promoIn')?.value||'').trim();
+    if(!v){toast('Введите промокод');return}
+    S.bonus+=100;S.promoDone=true;draw();
+  },
+  unlink:()=>{S.cardLinked=false;draw();toast('Карта отвязана')},
+  copy:d=>{try{navigator.clipboard.writeText(d.v)}catch(e){}toast('Скопировано: '+d.v)},
+
+  tgl:d=>{S[d.k]=!S[d.k];draw()},
+  refresh:()=>{const o=['30 мин','1 час','3 часа','выкл'];S.refresh=o[(o.indexOf(S.refresh)+1)%o.length];draw()},
+  exMode:d=>{S.exMode=d.v;draw()},
+  appTgl:d=>{const a=S.apps[+d.i];a.on=a.on?0:1;draw()},
+  siteDel:d=>{S.sites.splice(+d.i,1);draw()},
+  siteAdd:()=>{
+    const el=$('#siteIn');const v=(el?.value||'').trim();
+    if(!v){toast('Введите адрес сайта');return}
+    S.sites.unshift(v.toLowerCase());draw();
+  },
+  themeSet:d=>{setSwitch('theme',d.v)},
+
+  chatSend:()=>{
+    const el=$('#chatIn');const v=(el?.value||'').trim(); if(!v)return;
+    sendChat(v);
+  },
+  reason:d=>sendChat(d.v),
+  logs:()=>{S.logs=!S.logs;draw()},
+  star:d=>{S.stars=+d.v;draw();setTimeout(()=>toast('Спасибо за оценку!'),150)},
+  chatEnd:()=>{S.chatClosed=true;S.chat.push({me:0,t:'🏁 Диалог закрыт. Если вопрос решён, пожалуйста, оцените поддержку.',h:'14:20'});draw()},
+  reportSend:()=>{closeAll();toast('Отправлено. Спасибо!')},
+  updState:()=>{toast('Обновление скачивается…');S.dlg=null;draw()},
+
+  login:()=>{S.afterAuth=true;S.dlg='notif';draw()},
+  reg:()=>{go('code')},
+  codeDemo:()=>{S.code='481516';draw()},
+  codeOk:()=>{S.afterAuth=true;S.dlg='notif';draw()},
+  authTab:d=>{S.auth.tab=d.v;draw()},
+  notifYes:()=>{S.dlg=null;if(S.afterAuth){S.afterAuth=false;go('main');toast('Вы вошли в аккаунт')}else draw()},
+  notifNo:()=>{S.dlg=null;if(S.afterAuth){S.afterAuth=false;go('main')}else draw()},
+  scan:d=>{S.scanBack=S.view;go('scan')},
+  scanX:()=>{go(S.scanBack||'auth')},
+  logout:()=>{S.dlg='logout';draw()},
+  logoutYes:()=>{resetState();S.view='auth';draw()},
+  expiredPay:()=>{S.dlg=null;S.pay.proto=S.proto;S.buyStep=1;openSheet('buy')},
+  banClose:d=>{S.banners=S.banners.filter(x=>x!==d.v);draw()},
+  banAct:d=>{
+    const act=BANNERS[d.v]?.act;
+    S.banners=S.banners.filter(x=>x!==d.v);
+    if(act==='chat')go('chat'); else if(act==='servers'){draw();openSheet('servers')} else draw();
+  },
+  tv:()=>{toast('Телевизор привязан к аккаунту');back()},
+  diag:()=>{runDiag()},
+  tg:()=>toast('Откроется Telegram-канал'),
+  bgSet:()=>toast('Откроются настройки системы'),
+  refreshSub:()=>{toast('Данные подписки обновлены')},
+  map:d=>mapJump(d.v),
+  stateSub:d=>{S.sub=d.v;S.trial=false;if(d.v!=='active'&&S.vpn!=='off'){S.vpn='off';clearTimeout(simT.conn)}drawRail();draw()},
+  banAll:()=>{S.banners=Object.keys(BANNERS).filter(k=>OS()==='android'||!['killed','othervpn','upd'].includes(k));go('main')},
+  ownedSet:d=>{S.owned=d.v==='1'?['vless']:['vless','mobile','wg'];if(!S.owned.includes(S.proto))S.proto=S.owned[0];S.sub='active';S.trial=false;drawRail();go('main')},
+  reset:()=>{resetState();drawRail();draw()},
+};
+
+function sendChat(v){
+  const h='14:'+String(rnd(16,59)).padStart(2,'0');
+  if(S.chatClosed){S.chatClosed=false;S.stars=0}
+  S.chat.push({me:1,t:(S.logs?'📎 ':'')+v,h});
+  if(S.logs){S.chat.push({me:1,t:'Логи приложения приложены',h,sys:1});S.logs=false}
+  const el=$('#chatIn');if(el)el.value='';
+  draw();
+  clearTimeout(simT.chat);
+  simT.chat=setTimeout(()=>{
+    S.chat.push({me:0,t:'Приняли! Смотрим логи — обычно отвечаем в течение часа.',h:'14:'+String(rnd(16,59)).padStart(2,'0')});
+    draw();
+  },1400);
+}
+function runDiag(){
+  S.diag=0;draw();
+  clearInterval(simT.diag);
+  simT.diag=setInterval(()=>{
+    S.diag++;
+    if(S.diag>4){clearInterval(simT.diag)}
+    if(stk.length&&stk[stk.length-1].id==='diag'){const b=$('#diagbox');if(b)b.innerHTML=diagInner()}
+  },750);
+}
+
+/* делегирование событий */
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-a]'); if(!el)return;
+  const fn=A[el.dataset.a]; if(fn)fn(el.dataset,el);
+});
+document.addEventListener('input',e=>{
+  const el=e.target;
+  if(el.id==='svq'){S.q=el.value;const b=$('#svlist');if(b)b.innerHTML=svListHTML()}
+  if(el.id==='customIn'){S.pay.custom=el.value;const c=$('#payCtaTxt');if(c)c.textContent='Пополнить на '+(+el.value||0)+' ₽'}
+  if(el.id==='codeIn'){S.code=el.value.replace(/\D/g,'').slice(0,6);$('#codeB').innerHTML=codeCells();
+    const b=$('#codeBtn');if(b)b.classList.toggle('dim',S.code.length<6)}
+  if(el.id==='appq'){S.qGlobal=el.value;const b=$('#applist');if(b)b.innerHTML=appListInner()}
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){if(S.dlg){S.dlg=null;draw()}else back()}
+  if(e.key==='Enter'&&e.target.id==='chatIn')A.chatSend();
+  if(e.key==='Enter'&&e.target.id==='siteIn')A.siteAdd();
+});
+</script>
+
+<script>
+/* ═══════════════ РЕНДЕР ═══════════════ */
+Object.assign(A,{
+  view:d=>{if(d.id==='chat'&&S.view!=='chat')S.chatFrom=S.view;go(d.id)},
+  chatBack:()=>go(S.chatFrom||'main'),
+  forgotSend:()=>{back();toast('Код отправлен на почту')},
+  focusCode:()=>{const i=$('#codeIn');if(i)i.focus()},
+  logsRep:()=>{S.logsRep=!(S.logsRep!==false);draw()},
+  sheet:d=>{if(d.id==='promo')S.promoDone=false;openSheet(d.id,d)},
+});
+
+function sbHTML(){
+  if(OS()==='ios')
+    return `<div class="sb"><span>9:41</span><i class="island"></i><span class="r">${ic('cell')}${ic('wifi')}<i class="batt"></i></span></div>`;
+  return `<div class="sb"><span>12:30</span><span class="r">${ic('wifi')}${ic('cell')}<i class="batt"></i></span></div>`;
+}
+
+/* ─── Экраны (views) ─── */
+const VIEWS={
+  main(){
+    const si=subInfo(), on=S.vpn==='on', busy=S.vpn==='busy';
+    const stat= on?`<span class="statcap on"><i></i>Подключено</span>`
+      : busy?`<span class="statcap busy"><i></i>Подключение…</span>`
+      : `<span class="statcap"><i></i>Отключено</span>`;
+    const ctrl= BRAND()==='sigma'
+      ? `<div class="pill ${on?'on':''} ${busy?'busy':''}" data-a="vpn"><span class="knob">${busy?'<i class="spin"></i>':ic('power')}</span></div>`
+      : (on?`<div class="widebtn on" data-a="vpn">${ic('bolt')}Отключить</div>`
+        :busy?`<div class="widebtn" data-a="vpn" style="opacity:.85"><i class="spin"></i>Подключаем…</div>`
+        :`<div class="widebtn" data-a="vpn">${ic('bolt')}Подключиться</div>`);
+    let pickIco, pickT, pickS='';
+    if(S.proto==='wg'){const w=WG_SRV.find(x=>x.id===S.srvWG);pickIco=flag(w.cc);pickT=w.n;pickS='WireGuard · смена страны ~2 мин'}
+    else if(S.srv){const s=curSrv();pickIco=flag(s.cc);pickT=s.n}
+    else if(on){pickIco=flag('de');pickT='Авто';pickS='Германия · Берлин'}
+    else{pickIco=ic('globe','globe');pickT='Авто';pickS='Самый быстрый сервер'}
+    const month= S.proto==='mobile'
+      ? `<div class="month" data-a="sheet" data-id="traffic">Осталось 12,4 ГБ из 30 · <u>Докупить</u></div>`
+      : `<div class="month">2,4 ГБ за месяц</div>`;
+    let bottom='';
+    if(si.st==='none')
+      bottom=`<div class="ctablock"><p>Чтобы пользоваться сервисом,<br>активируйте подписку</p>
+        <div class="btn" data-a="trial">Получить 3 дня бесплатно</div><div class="g10"></div>
+        <div class="btn ghost" data-a="buyOpen">Купить подписку</div></div>`;
+    else if(si.st==='expired')
+      bottom=`<div class="subchip warn" data-a="sheet" data-id="sub"><i></i>Подписка истекла — оплатить ${ic('chev-r')}</div>`;
+    else if(S.owned.length>=2)
+      bottom=`<div class="seg protoseg">${S.owned.map(x=>`<span class="${S.proto===x?'on':''}" data-a="proto" data-v="${x}">${PROTO_T[x]}</span>`).join('')}</div>`;
+    else
+      bottom=`<div class="subchip" data-a="sheet" data-id="sub"><i></i>${si.name} · ${si.days} дн. ${ic('chev-r')}</div>`;
+    return `<div class="app">
+      <div class="topbar">
+        <span class="ibtn" data-a="sheet" data-id="menu">${ic('menu')}</span>
+        <span class="balcap" data-a="sheet" data-id="pay">
+          <span><span class="m">${ic('wallet')}${S.balance} ₽</span><span class="b">${ic('gift')}${S.bonus} Б</span></span>${ic('chev-r','chev')}
+        </span>
+      </div>
+      <div id="banners">${bannersHTML()}</div>
+      <div class="conn">
+        ${stat}
+        <div class="timer ${on?'':'off'}" id="tmr">${fmtT(on?S.secs:0)}</div>
+        <div class="traffic" id="trf">${on?trafStr():''}</div>
+        ${ctrl}
+        <div class="svpick" data-a="sheet" data-id="servers">${pickIco}
+          <span class="t">${pickT}${pickS?`<small>${pickS}</small>`:''}</span>${ic('chev-d','chev')}</div>
+        ${month}
+      </div>
+      ${bottom}
+    </div>`;
+  },
+
+  auth(){
+    const t=S.auth.tab;
+    const form= t==='in'
+      ? `<div class="field">${ic('mail')}<input placeholder="Email"></div><div class="g10"></div>
+         <div class="field">${ic('lock')}<input type="password" placeholder="Пароль">${ic('eye-off')}</div>
+         <div class="g10"></div><div style="text-align:right" class="alink" data-a="sheet" data-id="forgot">Забыли пароль?</div>
+         <div class="g14"></div><div class="btn" data-a="login">Войти</div>
+         <div class="g10"></div><div class="hint" style="text-align:center">Войдите, если уже покупали подписку на сайте или в боте.</div>`
+      : `<div class="field">${ic('mail')}<input placeholder="Email"></div><div class="g10"></div>
+         <div class="field">${ic('lock')}<input type="password" placeholder="Пароль (мин. 6 символов)"></div><div class="g10"></div>
+         <div class="field">${ic('share')}<input placeholder="ID пригласившего (необязательно)"></div>
+         <div class="g14"></div>
+         <div class="checkrow"><span class="cbox on">${ic('check')}</span><span>Принимаю <u>Условия использования</u> и <u>Политику конфиденциальности</u></span></div>
+         <div class="g14"></div><div class="btn" data-a="reg">Получить код</div>`;
+    return `<div class="app">
+      <div style="height:56px"></div>
+      <div class="logo">${bLogo()}</div>
+      <div class="logosub">Быстрый и защищённый доступ<br>к интернету без ограничений</div>
+      <div class="g24"></div>
+      <div class="seg"><span class="${t==='in'?'on':''}" data-a="authTab" data-v="in">Вход</span><span class="${t==='reg'?'on':''}" data-a="authTab" data-v="reg">Регистрация</span></div>
+      <div class="g14"></div>${form}
+      <div style="margin-top:auto"></div>
+      <div class="link" data-a="sheet" data-id="qrhelp">${ic('qr')}Войти по QR-коду</div>
+      <div class="g14"></div>
+      <div class="link" data-a="view" data-id="chat">${ic('chat')}Написать в поддержку</div>
+    </div>`;
+  },
+
+  code(){
+    return `<div class="app">
+      <div class="navhead"><span class="ibtn" data-a="view" data-id="auth">${ic('back')}</span><span><b>Проверьте почту</b><small>Код отправлен на demo@example.com</small></span></div>
+      <div class="g24"></div>
+      <div class="codebox" id="codeB" data-a="focusCode">${codeCells()}</div>
+      <input id="codeIn" value="${S.code}" inputmode="numeric" style="position:absolute;opacity:0;pointer-events:none">
+      <div class="g14"></div>
+      <div class="hint" style="text-align:center">Не видите письмо? Загляните в «Спам» — иногда код попадает туда.</div>
+      <div class="g18"></div>
+      <div style="display:flex;gap:20px;justify-content:center">
+        <span class="alink" data-a="codeDemo">Вставить демо-код</span>
+        <span class="alink" style="color:var(--muted)">Отправить повторно</span>
+      </div>
+      <div style="margin-top:auto"></div>
+      <div class="btn ${S.code.length<6?'dim':''}" id="codeBtn" data-a="codeOk">Подтвердить</div>
+    </div>`;
+  },
+
+  chat(){
+    const msgs=S.chat.map(m=>`<div class="bubble ${m.me?'me':''}">${m.t}<small>${m.h}</small></div>`).join('');
+    const closedUI=S.chatClosed?`
+      <div style="text-align:center;font-weight:650;margin:10px 0 8px">Оцените поддержку</div>
+      <div class="stars">${[1,2,3,4,5].map(i=>`<span data-a="star" data-v="${i}">${ic('star'+(S.stars>=i?'-f':''),S.stars>=i?'on':'')}</span>`).join('')}</div>
+      <div class="g10"></div><div class="hint" style="text-align:center;flex:none">Новое сообщение снова откроет диалог.</div>`:'';
+    const reasons=S.logs&&!S.chatClosed?`
+      <div class="hint" style="margin-top:8px;flex:none">Что случилось? Выберите или напишите своими словами:</div>
+      <div class="reasons">
+        <span data-a="reason" data-v="Не подключается">Не подключается</span>
+        <span data-a="reason" data-v="Медленно работает">Медленно работает</span>
+        <span data-a="reason" data-v="Не открывается сайт или приложение">Не открывается сайт</span>
+      </div>`:'';
+    return `<div class="app">
+      <div class="navhead"><span class="ibtn" data-a="chatBack">${ic('back')}</span>
+        <span><b>Поддержка</b><small>${S.chatClosed?'Диалог закрыт':'Обычно отвечаем в течение часа'}</small></span>
+        <span class="sp"></span>
+        ${S.chatClosed?'':`<span class="ibtn" data-a="chatEnd" title="Завершить диалог">${ic('check')}</span>`}
+      </div>
+      <div class="msgs">${msgs}</div>
+      ${closedUI}
+      <div class="g10" style="flex:none"></div>
+      <span class="logchip ${S.logs?'on':''}" data-a="logs">${ic('clip')}${S.logs?'Логи будут приложены':'Приложить логи'}</span>
+      ${reasons}
+      <div class="composer">
+        <span class="cfield"><input id="chatIn" placeholder="Сообщение…"></span>
+        <span class="rnd go" data-a="chatSend">${ic(OS()==='ios'?'arrow-up':'send')}</span>
+      </div>
+    </div>`;
+  },
+
+  scan(){
+    return `<div class="cam"><i class="frame"></i><i class="scanline"></i>
+      <div class="ctop"><span data-a="scanX">Закрыть</span><b>Сканировать QR-код</b></div>
+      <div class="tip">Наведите камеру на QR-код с другого устройства</div></div>`;
+  },
+
+  outside(){
+    const name=bName()+' VPN';
+    const andro=`<div style="position:relative;display:flex;flex-direction:column;gap:18px;align-items:center;margin-top:46px">
+      <div class="widget"><span class="wb">${ic('power')}</span><span><small>${name}</small><b>Выключен</b></span></div>
+      <div class="widget"><span class="wb on">${ic('power')}</span><span><small>${name}</small><b>Включён · 00:12</b></span></div>
+      <div style="height:6px"></div>
+      <div class="popmenu"><div>Включить VPN ${ic('power')}</div><div>Выключить VPN ${ic('power')}</div></div>
+      <div class="appicon">${BRAND()==='sigma'?'Σ':'α'}</div>
+      <div style="height:8px"></div></div>
+      <div class="shade" style="position:relative;inset:auto;margin:14px -18px -24px;padding:14px 18px 20px;border-radius:24px 24px 0 0">
+        <div class="tiles"><div class="tile">${ic('wifi')}Интернет</div><div class="tile on">${ic('shield')}${name}</div></div>
+        <div class="notif"><div class="h">${ic('shield')}${name} · сейчас</div><b>Подключено</b><p>Нидерланды 1 · ультра ⚡ · 00:12:47</p>
+        <div class="a"><span>Пауза</span><span>Выключить</span></div></div>
+      </div>`;
+    const ios=`<div style="position:relative;display:flex;flex-direction:column;gap:16px;align-items:center;margin-top:130px">
+      <div class="popmenu" style="width:250px"><div>Включить VPN ${ic('power')}</div><div>Выключить VPN ${ic('power')}</div></div>
+      <div class="appicon">${BRAND()==='sigma'?'Σ':'α'}</div>
+      <div style="height:20px"></div>
+      <div class="widget"><span class="wb on">${ic('power')}</span><span><small>${name}</small><b>Включён · виджет</b></span></div></div>`;
+    return `<div class="app" style="overflow:hidden"><div class="wall"></div>
+      <span class="ibtn" style="position:relative;z-index:5" data-a="view" data-id="main">${ic('back')}</span>
+      ${OS()==='android'?andro:ios}</div>`;
+  },
+};
+
+function codeCells(){
+  return [0,1,2,3,4,5].map(i=>`<i class="${i===S.code.length?'cur':''}">${S.code[i]||''}</i>`).join('');
+}
+function bannersHTML(){
+  return S.banners.map(k=>{const b=BANNERS[k];if(!b)return'';
+    const acts=(b.a||[]).map((t,i)=>`<span class="a" data-a="${i===0&&b.act?'banAct':'banClose'}" data-v="${k}">${t}</span>`).join('');
+    return `<div class="banner ${b.cl}">${ic(b.i)}<div class="t"><b>${b.b}</b><span>${b.s||''}</span>${acts?'<br>'+acts:''}</div><span data-a="banClose" data-v="${k}">${ic('close','x')}</span></div>`;
+  }).join('');
+}
+
+/* ─── Панели (sheets) ─── */
+function rowHTML(icn,txt,opt){
+  opt=opt||{};
+  return `<div class="row ${opt.cl||''}" ${opt.a?`data-a="${opt.a}"`:''} ${opt.id?`data-id="${opt.id}"`:''} ${opt.k?`data-k="${opt.k}"`:''} ${opt.v!==undefined?`data-v="${opt.v}"`:''} ${opt.i!==undefined?`data-i="${opt.i}"`:''}>
+    ${icn?ic(icn):''}<span class="grow">${txt}${opt.sub?`<small>${opt.sub}</small>`:''}</span>
+    ${opt.val?`<span class="val">${opt.val}</span>`:''}${opt.tgl!==undefined?`<i class="tgl ${opt.tgl?'on':''}"></i>`:''}${opt.chev?ic('chev-r','chev'):''}</div>`;
+}
+
+const SHEETS={
+  servers:{tall:1,t:()=>S.proto==='wg'?'Выберите страну':'Выберите сервер',body(){
+    if(S.proto==='wg'){
+      return `<div class="sbody"><div class="notice i">${ic('info')}<span>После смены страны WireGuard подключается не сразу — подождите около двух минут.</span></div>
+        <div class="g14"></div><div class="nodes">${WG_SRV.map(s=>`
+          <div class="node ${S.srvWG===s.id?'sel':''}" data-a="pick" data-sid="${s.id}">${flag(s.cc)}<span class="name">${s.n}</span>
+          ${S.srvWG===s.id?ic('check','ok-ic'):''}</div>`).join('')}</div></div>`;
+    }
+    return `<div id="svtop">${svTopHTML()}</div>
+      <div class="field" style="flex:none;margin-top:10px">${ic('search')}<input id="svq" placeholder="Поиск сервера" value="${S.q}"></div>
+      <div class="g10" style="flex:none"></div>
+      <div class="sbody"><div class="nodes" id="svlist">${svListHTML()}</div></div>`;
+  }},
+  menu:{t:'Меню',body(){
+    const si=subInfo();
+    const subRow= si.st==='active'?{sub:si.name+' · '+si.days+' дн.',txt:'Подписка'}
+      : si.st==='expired'?{sub:'Истекла — продлите',txt:'Подписка'}:{sub:'Не активна',txt:'Подписка'};
+    return `<div class="sbody">
+      <div class="group">${rowHTML('person','demo@example.com',{sub:'ID 100200',a:'sheet',id:'account',chev:1})}</div>
+      <div class="g14"></div>
+      <div class="group">
+        ${rowHTML('shield',subRow.txt,{sub:subRow.sub,a:'sheet',id:'sub',chev:1,cl:si.st!=='active'?'danger':''})}
+        ${rowHTML('wallet','Баланс',{val:S.balance+' ₽ · '+S.bonus+' Б',a:'sheet',id:'pay',chev:1})}
+      </div>
+      <div class="g14"></div>
+      <div class="group">
+        ${rowHTML('devices','Устройства',{sub:'QR-вход, ТВ',a:'sheet',id:'devices',chev:1})}
+        ${rowHTML('gear','Настройки VPN',{a:'sheet',id:'vpnset',chev:1})}
+        ${rowHTML('sun','Внешний вид',{val:root.dataset.theme==='dark'?'Тёмная':'Светлая',a:'sheet',id:'look',chev:1})}
+      </div>
+      <div class="g14"></div>
+      <div class="group">${rowHTML('help','Помощь',{a:'sheet',id:'help',chev:1})}</div>
+      <div class="g14"></div>
+      <div class="group">${rowHTML(null,'Версия приложения',{val:OS()==='ios'?'1.1.0 (70)':'0.4.0'})}</div>
+    </div>`;
+  }},
+  sub:{t:'Подписка',body(){
+    const si=subInfo();
+    const sid={vless:'#100201',mobile:'#100202',wg:'#100203'}[S.proto];
+    let card='', renew='', cta='';
+    if(si.st==='active'){
+      const fl=`<span class="miniflags">${si.flags.map(f=>`<i class="flag ${f}"></i>`).join('')}</span>`;
+      const traf=S.proto==='mobile'?`<div class="trafbar"><i></i></div>
+        <div class="kv"><span>Трафик</span><span>12,4 из 30 ГБ</span></div>
+        <div class="g10"></div><div class="btn sm ghost" data-a="sheet" data-id="traffic">Докупить трафик</div>`:'';
+      card=`<div class="subcard"><div class="st"><i></i>Активна · осталось ${si.days} дней</div>
+        <div class="g6"></div><div style="display:flex;align-items:center;gap:8px">
+          <span style="font-size:15px;font-weight:600;flex:1">${si.name} ${fl}</span>
+          <span class="hint">${sid}</span></div>${traf}</div>`;
+      const need=PRICE[S.proto].p.m1[1];
+      renew=`<div class="g14"></div><div class="card2"><div style="font-size:13.5px;font-weight:650">Продлевается автоматически с баланса</div>
+        ${S.balance<need?`<div class="warntext">Не хватает ${need-S.balance} ₽ — <span class="alink" data-a="sheet" data-id="topup">пополнить</span></div>`
+        :`<div class="hint">Баланс ${S.balance} ₽ — на продление хватает.</div>`}</div>`;
+      cta=`<div class="g14"></div><div class="btn ghost" data-a="buyOpen">Продлить заранее</div>`;
+    } else if(si.st==='expired'){
+      card=`<div class="subcard"><div class="st off"><i></i>Подписка ${PROTO_T[S.proto]} истекла</div>
+        <div class="g6"></div><div class="hint">Продлите, чтобы снова пользоваться VPN.</div></div>`;
+      cta=`<div class="g14"></div><div class="btn brand" data-a="buyOpen">Продлить подписку</div>`;
+    } else {
+      card=`<div class="subcard"><div class="st off"><i></i>Нет подписки ${PROTO_T[S.proto]}</div>
+        <div class="g6"></div><div class="hint">Купите тариф или возьмите пробный период на 3 дня.</div></div>`;
+      cta=`<div class="g14"></div><div class="btn brand" data-a="buyOpen">Купить подписку</div>`;
+    }
+    return `<div class="sbody">
+      <div class="seg">${['vless','mobile','wg'].map(p=>`<span class="${S.proto===p?'on':''}" data-a="proto" data-v="${p}">${PROTO_T[p]}</span>`).join('')}</div>
+      <div class="g14"></div>${card}${renew}${cta}
+    </div>`;
+  }},
+  pay:{t:'Баланс',body(){
+    return `<div class="sbody">
+      <div class="balcard"><div class="hint">Баланс</div><div class="v">${S.balance} ₽</div>
+        <div class="hint">Бонусы: ${S.bonus} Б · 1 бонус = 1 ₽</div></div>
+      <div class="g14"></div>
+      <div class="btn" data-a="sheet" data-id="topup">${ic('wallet')}Пополнить баланс</div>
+      <div class="g10"></div>
+      <div class="btn ghost" data-a="buyOpen">${ic('card')}Купить подписку</div>
+      <div class="g18"></div>
+      <div class="group">
+        ${rowHTML('doc','Платежи',{a:'sheet',id:'payments',chev:1})}
+        ${rowHTML('gift','Промокод',{a:'sheet',id:'promo',chev:1})}
+        ${OS()==='ios'?rowHTML('card','Привязанные карты',{a:'sheet',id:'cards',chev:1}):''}
+      </div>
+    </div>`;
+  }},
+  topup:{t:'Пополнение баланса',body(){
+    const p=S.pay, sum=p.amt==='c'?(+p.custom||0):p.amt;
+    return `<div class="sbody">
+      <div class="label">Сумма</div>
+      <div class="chips">${[200,500,1500].map(v=>`<span class="chip ${p.amt===v?'on':''}" data-a="amt" data-v="${v}">${v} ₽</span>`).join('')}
+      <span class="chip ${p.amt==='c'?'on':''}" data-a="amt" data-v="c">Своя</span></div>
+      ${p.amt==='c'?`<div class="g10"></div><div class="field">${ic('wallet')}<input id="customIn" inputmode="numeric" placeholder="Сумма, ₽" value="${p.custom}"></div>`:''}
+      <div class="g10"></div><div class="hint">Сейчас на балансе ${S.balance} ₽. С него автоматически продлевается подписка.</div>
+      <div class="g18"></div>
+      <div class="btn" data-a="topupCta">${ic('card')}<span id="payCtaTxt">Пополнить на ${sum} ₽</span></div>
+      <div class="legal">Нажимая «Пополнить», вы соглашаетесь с офертой и обработкой персональных данных.</div>
+    </div>`;
+  }},
+  buy:{tall:1,t:()=>['Тип подписки','Период','Оплата'][(S.buyStep||1)-1],body(){
+    const p=S.pay, step=S.buyStep||1;
+    const M={t:0,m1:1,m3:3,m6:6,m12:12};
+    const plabel=k=>({t:'Пробный · 3 дня',m1:'1 месяц',m3:'3 месяца',m6:'6 месяцев',m12:'12 месяцев'})[k];
+    const dots=`<div class="stepdots">${[1,2,3].map(i=>`<i class="${i<=step?'on':''}"></i>`).join('')}</div>`;
+    if(step===1){
+      const tag={vless:'Популярный',mobile:'Для сотовых',wg:'Скорость'};
+      return `<div class="sbody">${dots}
+        <div class="hint" style="margin-bottom:12px">Какой протокол вам нужен? Выберите — покажем периоды и цены.</div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+        ${['vless','mobile','wg'].map(x=>`<div class="buycard ${p.proto===x?'sel':''}" data-a="buyType" data-v="${x}">
+          <div class="bc-h"><b>${PROTO_T[x]}</b><span class="bc-tag">${tag[x]}</span>${ic('chev-r','chev')}</div>
+          <div class="hint" style="font-size:12.5px">${PRICE[x].desc}</div></div>`).join('')}
+        </div></div>`;
+    }
+    if(step===2){
+      const base=PRICE[p.proto].p.m1[1];
+      return `<div class="sbody">${dots}
+        <div class="card2 bcrow" style="margin-bottom:12px" data-a="buyGoto" data-v="1">
+          ${ic('shield')}<span style="flex:1;font-weight:600;font-size:14.5px">${PROTO_T[p.proto]}</span><span class="alink">Изменить</span></div>
+        <div class="hint" style="margin-bottom:10px">На сколько берёте? Дольше — дешевле за месяц.</div>
+        <div style="display:flex;flex-direction:column;gap:9px">
+        ${Object.keys(PRICE[p.proto].p).map(k=>{
+          const price=PRICE[p.proto].p[k][1], m=M[k];
+          const disc=m>1?Math.round((1-price/(base*m))*100):0;
+          const sub= k==='t'?'3 дня бесплатного доступа':(m>1?`${Math.round(price/m)} ₽/мес`:'');
+          return `<div class="buycard ${p.period===k?'sel':''}" data-a="buyPeriod" data-v="${k}">
+            <div class="bc-h"><b style="font-size:15px">${plabel(k)}</b>${disc>0?`<span class="bc-tag save">−${disc}%</span>`:''}
+            <span class="price">${k==='t'?'0 ₽':price+' ₽'}</span>${ic('chev-r','chev')}</div>
+            ${sub?`<div class="hint" style="font-size:12px">${sub}</div>`:''}</div>`;
+        }).join('')}
+        </div></div>`;
+    }
+    const price=PRICE[p.proto].p[p.period][1];
+    const bonus=Math.min(S.bonus,price), bal=Math.min(S.balance,price-bonus), card=price-bonus-bal;
+    return `<div class="sbody">${dots}
+      <div class="group" style="background:var(--surface2)">
+        ${rowHTML('shield',PROTO_T[p.proto],{sub:'Тип подписки',val:'<span class="alink" data-a="buyGoto" data-v="1">Изменить</span>'})}
+        ${rowHTML(null,plabel(p.period),{sub:'Период',val:'<span class="alink" data-a="buyGoto" data-v="2">Изменить</span>'})}
+      </div>
+      <div class="g14"></div>
+      <div class="pricecard"><small>${PROTO_T[p.proto]} · ${plabel(p.period)}</small><div class="v">${price} ₽</div></div>
+      <div class="g10"></div>
+      <div class="card2">
+        <div class="kv"><span>Бонусами</span><span>−${bonus} ₽</span></div>
+        <div class="kv"><span>С баланса</span><span>−${bal} ₽</span></div>
+        <div class="kv strong"><span>К оплате картой</span><span>${card} ₽</span></div></div>
+      <div class="g14"></div>
+      <div class="btn" data-a="buyCta">${ic('card')}${card>0?'Оплатить картой '+card+' ₽':'Купить за бонусы и баланс'}</div>
+      <div class="legal">Нажимая «Оплатить», вы соглашаетесь с офертой. Автопродление можно отключить в настройках.</div>
+    </div>`;
+  }},
+  paymethod:{t:'Способ оплаты',body(){
+    return `<div class="sbody"><div class="card2 hint" style="text-align:center">К оплате: <b style="color:var(--on)">${S.paySum} ₽</b></div>
+      <div class="g14"></div>
+      <div class="group">
+        ${rowHTML('card','Банковская карта',{a:'payPick',chev:1})}
+        ${rowHTML('qr','СБП',{a:'payPick',chev:1})}
+        ${rowHTML('card','SberPay',{a:'payPick',chev:1})}
+      </div></div>`;
+  }},
+  paywait:{t:'Оплата',body(){
+    return `<div class="sbody"><div class="okwrap"><div class="okring"><i class="spin" style="width:34px;height:34px;border-width:3px;color:var(--brand)"></i></div>
+      <div style="font-weight:650">Ждём подтверждения оплаты…</div>
+      <div class="g10"></div><div class="hint">Оплатите в открывшемся окне браузера.<br>Мы сами увидим платёж.</div></div>
+      <div class="g14"></div><div class="btn ghost" data-a="payDone">Я оплатил — проверить</div></div>`;
+  }},
+  payok:{t:'Готово',body(){
+    return `<div class="sbody"><div class="okwrap"><div class="okring">${ic('check')}</div>
+      <div style="font-weight:700;font-size:17px">${S.payOkMsg||'Оплачено'}</div>
+      <div class="g10"></div><div class="hint">Чек отправили на demo@example.com</div></div>
+      <div class="g14"></div><div class="btn" data-a="close">Готово</div></div>`;
+  }},
+  account:{t:'Аккаунт',body(){
+    return `<div class="sbody">
+      <div class="card2" style="display:flex;align-items:center;gap:12px">
+        <span class="ibtn" style="background:var(--surface);border-radius:50%">${ic('person')}</span>
+        <span style="flex:1"><b style="font-size:15px">demo@example.com</b><small style="display:block;color:var(--muted);font-size:12.5px">ID 100200</small></span>
+        <span class="ibtn" style="width:38px;height:38px" data-a="copy" data-v="100200">${ic('copy')}</span></div>
+      <div class="g14"></div>
+      <div class="group">
+        ${rowHTML('share','ID для приглашений',{val:'100200',a:'copy',v:'100200'})}
+        ${rowHTML('refresh','Обновить данные подписки',{a:'refreshSub'})}
+        ${rowHTML('login','Войти в другой аккаунт',{a:'view',id:'auth'})}
+      </div>
+      <div class="g14"></div>
+      <div class="group">${rowHTML('logout','Выход',{cl:'danger',a:'logout'})}</div>
+    </div>`;
+  }},
+  devices:{t:'Устройства',body(){
+    return `<div class="sbody">
+      <div class="hint">Подписка работает на нескольких устройствах. Добавьте телефон, планшет или ТВ.</div>
+      <div class="g14"></div>
+      <div class="group">
+        ${rowHTML('qr','Войти на другом устройстве',{sub:'Покажем QR-код для входа',a:'sheet',id:'qr',chev:1})}
+        ${rowHTML('scan','Сканировать код',{sub:'Если QR показан на другом устройстве',a:'scan',chev:1})}
+        ${rowHTML('tv','Связать с ТВ',{sub:'Код из приложения на телевизоре',a:'sheet',id:'tv',chev:1})}
+      </div></div>`;
+  }},
+  qr:{t:'Вход на другом устройстве',body(){
+    return `<div class="sbody"><div class="hint" style="text-align:center">Наведите камеру другого телефона на код и откройте ссылку — приложение войдёт в ваш аккаунт само.</div>
+      <div class="g14"></div><div class="qrbox"><canvas id="qrcv" width="250" height="250"></canvas></div>
+      <div class="g14"></div><div style="text-align:center;font-weight:650">Код действует ещё 2:56</div>
+      <div class="g6"></div><div class="hint" style="text-align:center">Не показывайте код посторонним: по нему можно войти в ваш аккаунт.</div></div>`;
+  }},
+  tv:{t:'Связать с ТВ',body(){
+    return `<div class="sbody"><div class="hint">Введите 8-значный код, который показывает приложение на телевизоре.</div>
+      <div class="g14"></div><div class="field" style="letter-spacing:5px;font-variant-numeric:tabular-nums">${ic('tv')}<input maxlength="8" placeholder="— — — — — — — —"></div>
+      <div class="g14"></div><div class="btn" data-a="tv">Связать</div></div>`;
+  }},
+  vpnset:{t:'Настройки VPN',body(){
+    const and=OS()==='android';
+    return `<div class="sbody"><div class="group">
+      ${rowHTML('bolt','Автоподключение',{sub:'Включать VPN при запуске приложения',a:'tgl',k:'autoCon',tgl:S.autoCon})}
+      ${and?rowHTML('power','Автозапуск при включении',{sub:'Поднимать VPN после перезагрузки',a:'tgl',k:'autoStart',tgl:S.autoStart}):''}
+      ${and?rowHTML('battery','Работа в фоне',{sub:'Чтобы система не выключала VPN',val:'настроить',a:'bgSet',chev:1}):''}
+      ${and?rowHTML('eye-off','Скрыть из недавних',{a:'tgl',k:'hideRec',tgl:S.hideRec}):''}
+      ${rowHTML('refresh','Автообновление серверов',{val:S.refresh,a:'refresh'})}
+      </div>
+      <div class="g14"></div>
+      <div class="group">${rowHTML(and?'grid':'scissors','Исключения для VPN',{sub:and?'Приложения мимо VPN':'Сайты мимо VPN',a:'sheet',id:'except',chev:1})}</div>
+    </div>`;
+  }},
+  except:{tall:1,t:()=>OS()==='android'?'Приложения и VPN':'Исключения — сайты',body(){
+    if(OS()==='android'){
+      return `<div class="seg" style="flex:none"><span class="${S.exMode==='exclude'?'on':''}" data-a="exMode" data-v="exclude">Все, кроме выбранных</span><span class="${S.exMode==='include'?'on':''}" data-a="exMode" data-v="include">Только выбранные</span></div>
+      <div class="g10" style="flex:none"></div>
+      <div class="card2 hint" style="flex:none;font-size:12.5px">${S.exMode==='exclude'
+        ?'Отмеченные приложения пойдут <b>мимо VPN</b> — напрямую. Банки, СБП, такси и госуслуги часто блокируют зарубежные IP: отметьте их, чтобы работали как обычно.'
+        :'Через VPN пойдут <b>только отмеченные</b> приложения. Остальные — напрямую.'}</div>
+      <div class="g10" style="flex:none"></div>
+      <div class="field" style="flex:none">${ic('search')}<input id="appq" placeholder="Поиск приложения" value="${S.qGlobal}"></div>
+      <div class="g10" style="flex:none"></div>
+      <div style="display:flex;gap:10px;align-items:center;flex:none">
+        <span style="flex:1"><b style="font-size:14px;font-weight:550">Системные и без значка</b>
+        <div class="hint">Сервисы Google, Android Auto и прочие</div></span>
+        <i class="tgl ${S.sysApps?'on':''}" data-a="tgl" data-k="sysApps"></i></div>
+      <div class="g6" style="flex:none"></div>
+      <div class="sbody"><div class="applist" id="applist">${appListInner()}</div></div>`;
+    }
+    return `<div class="sbody"><div class="hint">Сайты из списка открываются напрямую, минуя VPN — например банки или госуслуги. Применится при следующем подключении.</div>
+      <div class="g14"></div>
+      <div style="display:flex;gap:8px">
+        <div class="field" style="flex:1">${ic('globe')}<input id="siteIn" placeholder="например: sberbank.ru"></div>
+        <span class="ibtn" style="width:52px;height:52px;background:var(--cta);color:var(--cta-on)" data-a="siteAdd">${ic('plus')}</span></div>
+      <div class="g14"></div>
+      ${S.sites.length?`<div class="group">${S.sites.map((s,i)=>`
+        <div class="row">${ic('globe')}<span class="grow">${s}</span>
+        <span class="val" data-a="siteDel" data-i="${i}" style="color:var(--danger)">${ic('trash')}</span></div>`).join('')}</div>`
+        :'<div class="empty">Список пуст</div>'}
+    </div>`;
+  }},
+  look:{t:'Внешний вид',body(){
+    const th=root.dataset.theme;
+    return `<div class="sbody"><div class="seg">
+      <span class="${th==='dark'?'on':''}" data-a="themeSet" data-v="dark">Тёмная</span>
+      <span class="${th==='light'?'on':''}" data-a="themeSet" data-v="light">Светлая</span></div>
+      <div class="g10"></div><div class="hint">Тема применяется сразу ко всему приложению.</div></div>`;
+  }},
+  help:{t:'Помощь',body(){
+    return `<div class="sbody"><div class="group">
+      ${rowHTML('chat','Чат поддержки',{sub:'Обычно отвечаем в течение часа',a:'view',id:'chat',chev:1})}
+      ${rowHTML('bug','Сообщить о проблеме',{sub:'Текст + логи приложения',a:'sheet',id:'report',chev:1})}
+      ${rowHTML('stethoscope','Диагностика',{sub:'Проверим соединение и подписку',a:'sheet',id:'diag',chev:1})}
+      ${rowHTML('megaphone','Новости в Telegram',{sub:'41,6 тыс. подписчиков',a:'tg',chev:1})}
+      </div></div>`;
+  }},
+  report:{t:'Сообщить о проблеме',body(){
+    const logs=S.logsRep!==false;
+    return `<div class="sbody"><div class="hint">Опишите, что не работает. Мы получим текст, версию приложения и модель устройства.</div>
+      <div class="g14"></div><div class="field">
+      <textarea placeholder="Например: VPN отваливается через минуту…"></textarea></div>
+      <div class="g14"></div>
+      <div style="display:flex;gap:10px;align-items:center"><span style="flex:1;font-size:14.5px">Приложить логи приложения</span>
+      <i class="tgl ${logs?'on':''}" data-a="logsRep"></i></div>
+      <div class="g14"></div><div class="btn" data-a="reportSend">Отправить</div></div>`;
+  }},
+  diag:{t:'Диагностика',body(){
+    return `<div class="sbody"><div id="diagbox">${diagInner()}</div></div>`;
+  }},
+  promo:{t:'Промокод',body(){
+    if(S.promoDone)return `<div class="sbody"><div class="okwrap"><div class="okring">${ic('check')}</div>
+      <div style="font-weight:700;font-size:17px">+100 бонусов начислено</div>
+      <div class="g10"></div><div class="hint">Бонусы спишутся при следующей оплате.</div></div>
+      <div class="g14"></div><div class="btn" data-a="back">Готово</div></div>`;
+    return `<div class="sbody"><div class="hint">Введите промокод — начислим бонусы или активируем услугу.</div>
+      <div class="g14"></div><div class="field">${ic('gift')}<input id="promoIn" placeholder="ПРОМОКОД" style="text-transform:uppercase;letter-spacing:2px"></div>
+      <div class="g14"></div><div class="btn" data-a="promoGo">Активировать</div></div>`;
+  }},
+  payments:{tall:1,t:'Платежи',body(){
+    if(!S.payments)return `<div class="sbody"><div class="empty">Платежей пока нет</div></div>`;
+    const it=(n,d,v)=>rowHTML(null,n,{sub:d,val:`<b style="color:var(--on)">${v}</b>`});
+    return `<div class="sbody"><div class="group">
+      ${it('VLESS · 1 месяц','12.11.2026 · оплачено','200 ₽')}
+      ${it('Пополнение баланса','02.11.2026 · оплачено','500 ₽')}
+      ${it('Mobile · 1 месяц','14.10.2026 · оплачено','350 ₽')}
+      </div><div class="g14"></div>
+      <div style="text-align:center"><span class="alink" data-a="tgl" data-k="payments">Показать пустое состояние (демо)</span></div></div>`;
+  }},
+  cards:{t:'Привязанные карты',body(){
+    if(!S.cardLinked)return `<div class="sbody"><div class="empty">Привязанных карт нет</div>
+      <div class="hint" style="text-align:center">Карта привяжется автоматически при оплате с сохранением способа.</div></div>`;
+    return `<div class="sbody"><div class="group">
+      ${rowHTML('card','•••• 4242',{sub:'Автосписание включено',val:`<span style="color:var(--danger);font-weight:600" data-a="unlink">Отвязать</span>`})}
+      </div><div class="g10"></div>
+      <div class="hint">Карта привязывается автоматически при оплате с сохранением способа оплаты.</div></div>`;
+  }},
+  traffic:{t:'Докупить трафик',body(){
+    const pr={10:70,25:150,50:280}[S.trafSel];
+    return `<div class="sbody"><div class="hint">Осталось 12,4 ГБ. Гигабайты добавятся к остатку и действуют до конца оплаченного периода.</div>
+      <div class="g14"></div>
+      <div class="chips">${[10,25,50].map(v=>`<span class="chip ${S.trafSel===v?'on':''}" data-a="trafSel" data-v="${v}">+${v} ГБ</span>`).join('')}</div>
+      <div class="g10"></div><div class="pricecard"><small>+${S.trafSel} ГБ</small><div class="v">${pr} ₽</div></div>
+      <div class="g10"></div><div class="hint" style="text-align:center">Спишется с баланса, сначала бонусы.</div>
+      <div class="g14"></div><div class="btn" data-a="trafBuy">${ic('card')}Докупить за ${pr} ₽</div></div>`;
+  }},
+  forgot:{t:'Восстановление пароля',body(){
+    return `<div class="sbody"><div class="hint">Введите email от аккаунта — отправим код подтверждения. Дальше: код и новый пароль.</div>
+      <div class="g14"></div><div class="field">${ic('mail')}<input placeholder="Email"></div>
+      <div class="g14"></div><div class="btn" data-a="forgotSend">Отправить код</div></div>`;
+  }},
+  qrhelp:{t:'Вход по QR-коду',body(){
+    return `<div class="sbody"><div class="hint" style="font-size:14px">Если вы уже вошли на другом телефоне или компьютере, логин и пароль не нужны.</div>
+      <div class="g14"></div><div class="steps">
+      <div><b>1.</b><span>На том устройстве: <u>Меню → Устройства → Войти на другом устройстве</u>. Появится QR-код.</span></div>
+      <div><b>2.</b><span>Нажмите «Сканировать» и наведите камеру — приложение войдёт само.</span></div></div>
+      <div class="g18"></div><div class="btn brand" data-a="scan">${ic('scan')}Сканировать QR-код</div></div>`;
+  }},
+};
+
+function appListInner(){
+  const q=(S.qGlobal||'').toLowerCase();
+  return S.apps.map((a,i)=>({a,i})).filter(x=>!q||x.a.n.toLowerCase().includes(q)||x.a.p.includes(q))
+    .map(x=>`<div class="it"><i class="ico">${x.a.n[0]}</i><span><b>${x.a.n}</b><small>${x.a.p}</small></span>
+      <i class="tgl ${x.a.on?'on':''}" data-a="appTgl" data-i="${x.i}"></i></div>`).join('')||'<div class="empty">Ничего не найдено</div>';
+}
+function diagInner(){
+  const steps=['Интернет-соединение','Доступ к серверам','Подписка активна','Ответ DNS'];
+  if(S.diag<0)return `<div class="hint">Проверим соединение, доступ к серверам и подписку — около 5 секунд.</div>
+    <div class="g14"></div><div class="btn" data-a="diag">Запустить диагностику</div>`;
+  const rows=steps.map((s,i)=>{
+    const st= S.diag>i?ic('check','good'):S.diag===i?'<i class="spin"></i>':'<span style="width:16px;text-align:center;color:var(--muted)">·</span>';
+    return `<div class="row" style="min-height:44px">${st}<span class="grow" style="font-weight:500">${s}</span></div>`;
+  }).join('');
+  const done=S.diag>=steps.length;
+  return `<div class="group">${rows}</div><div class="g14"></div>
+    ${done?`<div class="notice i">${ic('check')}<span><b>Всё в порядке.</b> Если VPN всё равно не работает — напишите в чат, логи приложим автоматически.</span></div>
+    <div class="g14"></div><div class="btn ghost" data-a="diag">Проверить ещё раз</div>`:''}`;
+}
+
+/* ─── Серверный список ─── */
+function svTopHTML(){
+  if(S.test){
+    const pc=Math.round(S.test.done/S.test.total*100);
+    return `<div class="progress"><span class="bar" style="width:${pc}%"></span><i class="spin"></i>
+      ${S.test.kind==='ping'?'Пинг':'Скорость'} ${S.test.done}/${S.test.total}<span class="stop" data-a="stop">Стоп</span></div>`;
+  }
+  let h=`<div class="tests"><span class="tb" data-a="ping">${ic('wifi')}Пинг</span><span class="tb" data-a="speed">${ic('gauge')}Тест скорости</span></div>`;
+  h+=`<div class="g10"></div><div class="sortrow">`;
+  if(S.pingDone){
+    h+=`Сортировка: <span class="chip fit ${S.sort==='ping'?'on':''}" data-a="sort" data-v="ping">По пингу</span>`;
+    if(S.speedDone)h+=`<span class="chip fit ${S.sort==='speed'?'on':''}" data-a="sort" data-v="speed">По скорости</span>`;
+  }
+  h+=`<span style="margin-left:auto;display:inline-flex;gap:5px;align-items:center" data-a="legend">${ic('info')}<span style="font-weight:600">Как читать</span></span></div>`;
+  if(S.legendOpen){
+    h+=`<div class="g10"></div><div class="legendbox">
+      <div class="legend">${ic('cell','good')}Хорошо работает у вашего оператора (МТС)</div>
+      <div class="legend">${ic('cell','bad')}У вашего оператора часто не отвечает</div>
+      <div class="legend" style="opacity:.75;padding-left:23px">По замерам пользователей за двое суток</div>
+      <div class="legend">Без VPN пинг идёт через всю цепочку — 300–450 мс тут норма.</div></div>`;
+  }
+  return h;
+}
+function nodeHTML(s,child,nameOv){
+  const sel=S.srv===s.id;
+  const mark=s.mark?ic('cell','hi '+(s.mark==='good'?'good':'bad')):'';
+  const meter=s.speed!=null?`<span class="meter ${meterL(s.speed)}"><span class="bars"><i></i><i></i><i></i><i></i></span>${s.speed}</span>`:'';
+  const measuring=S.test&&((S.test.kind==='ping'&&!s.dead&&s.ping==null)||(S.test.kind==='speed'&&s.speed===null&&s.ping!=null));
+  const ping= s.dead?`<span class="ping x">Недоступен</span>`
+    : measuring?'<i class="spin"></i>'
+    : s.ping?`<span class="ping ${pingCl(s.ping)}">${s.ping} ms</span>`:'';
+  const icon= (child&&!GRPDEF[s.g])?'':flag(s.cc);
+  const nm= nameOv||(child?(s.sn||s.n):s.n);
+  return `<div class="node ${child?(child===2?'child child2':'child'):''} ${sel?'sel':''} ${s.dead?'dead':''}" data-a="pick" data-sid="${s.id}">
+    ${icon}<span class="name">${nm}</span>${mark}${meter}${ping}${sel?ic('check','ok-ic'):''}
+    <span class="act ${s.fav?'fav':''}" data-a="fav" data-sid="${s.id}">${ic(s.fav?'star-f':'star')}</span></div>`;
+}
+function svListHTML(){
+  const q=S.q.trim().toLowerCase();
+  const alive=S.servers.filter(s=>!s.dead), dead=S.servers.filter(s=>s.dead);
+  const autoRow=`<div class="node ${!S.srv?'sel':''}" data-a="pick" data-sid="0">${ic('globe','globe')}
+    <span class="name">Авто<small>Самый быстрый сервер</small></span>${!S.srv?ic('check','ok-ic'):''}<span class="act"></span></div>`;
+  if(q){
+    const f=S.servers.filter(s=>s.n.toLowerCase().includes(q));
+    return f.length?f.map(s=>nodeHTML(s)).join(''):'<div class="empty">Ничего не найдено</div>';
+  }
+  const deadBlock=`<div class="deadrow" data-a="dead"><span>Не отвечают · ${dead.length}</span>
+    <span>${S.deadOpen?'Свернуть':'Показать'} ${ic('chev-d')}</span></div>${S.deadOpen?dead.map(s=>nodeHTML(s)).join(''):''}`;
+  // группы: сперва умные входы (LB, LTE, Весь мир), затем страны; одиночная страна — плоской строкой
+  const lists={}, order=[];
+  alive.forEach(s=>{const g=s.g||s.cc; if(!lists[g]){lists[g]=[];order.push(g)} lists[g].push(s)});
+  const SPEC=['lb','lte','world'];
+  const mk=g=>({cc:g,list:lists[g]});
+  const measured=S.pingDone||S.test;
+  const best=e=>Math.min(...e.list.map(s=>s.ping??99999));
+  const bestSp=e=>Math.max(...e.list.map(s=>s.speed??-1));
+  const specEntries=SPEC.filter(g=>lists[g]).map(mk);        // фиксированный порядок, всегда сверху
+  const ctry=order.filter(g=>!SPEC.includes(g)).map(mk);
+  if(measured){
+    ctry.sort(S.sort==='speed'?((a,b)=>bestSp(b)-bestSp(a)):((a,b)=>best(a)-best(b)));
+    const inSort=S.sort==='speed'?((a,b)=>(b.speed??-1)-(a.speed??-1)):((a,b)=>(a.ping??99999)-(b.ping??99999));
+    [...specEntries,...ctry].forEach(e=>e.list.sort(inSort));
+  }
+  const entries=[...specEntries,...ctry];
+  const favs=alive.filter(s=>s.fav);
+  let h=autoRow;
+  if(favs.length)h+=`<div class="sect">Избранное</div>`+favs.map(s=>nodeHTML(s)).join('');
+  h+=`<div class="sect">Серверы</div>`;
+  // LB [LTE] — одни и те же серверы видны и в LB (свёрткой «LTE»), и в LTE (свёрткой «LB»)
+  const lbLte=alive.filter(s=>s.g==='lte'&&s.n.startsWith('LB'));
+  const snLB=s=>(s.sn||s.n).replace(/^LB\s*·\s*/,'');
+  const sortL=l=>measured?[...l].sort((a,b)=>(a.ping??99999)-(b.ping??99999)):l;
+  const subGrp=(key,name,icon,list)=>{
+    const open=!!S.openCC[key];
+    const bp=Math.min(...list.map(s=>s.ping??99999));
+    const pingStr=measured&&bp<99999?`<span class="ping ${pingCl(bp)}">от ${bp} ms</span>`:'';
+    const hasSel=list.some(s=>s.id===S.srv);
+    let x=`<div class="node grp child" data-a="grp" data-cc="${key}">${icon}
+      <span class="name">${name}<small>${list.length} серверов</small></span>${pingStr}
+      ${!open&&hasSel?ic('check','ok-ic'):''}${ic('chev-d','chev'+(open?' rot':''))}</div>`;
+    if(open)x+=sortL(list).map(s=>nodeHTML(s,2,snLB(s))).join('');
+    return x;
+  };
+  entries.forEach(e=>{
+    const def=GRPDEF[e.cc];
+    if(!def&&e.list.length===1){h+=nodeHTML(e.list[0]);return}
+    const open=!!S.openCC[e.cc];
+    const name=def?def.n:CCN[e.cc]||e.cc;
+    const n=e.list.length;
+    const sub= e.cc==='world'?n+' стран':n+(n<5?' сервера':' серверов');
+    const icon=def?def.i():flag(e.cc);
+    const bp=best(e), hasSel=e.list.some(s=>s.id===S.srv)||(e.cc==='lb'&&lbLte.some(s=>s.id===S.srv));
+    const pingStr=measured&&bp<99999?`<span class="ping ${pingCl(bp)}">от ${bp} ms</span>`:'';
+    h+=`<div class="node grp" data-a="grp" data-cc="${e.cc}">${icon}
+      <span class="name">${name}<small>${sub}</small></span>${pingStr}
+      ${!open&&hasSel?ic('check','ok-ic'):''}${ic('chev-d','chev'+(open?' rot':''))}</div>`;
+    if(open){
+      if(e.cc==='lb'){
+        h+=e.list.map(s=>nodeHTML(s,1)).join('');
+        h+=subGrp('lb-lte','LTE',ic('cell','globe'),lbLte);
+      } else if(e.cc==='lte'){
+        h+=subGrp('lte-lb','LB · умный вход',ic('share','globe'),lbLte);
+        h+=e.list.filter(s=>!s.n.startsWith('LB')).map(s=>nodeHTML(s,1)).join('');
+      } else h+=e.list.map(s=>nodeHTML(s,1)).join('');
+    }
+  });
+  h+=deadBlock;
+  return h;
+}
+
+/* ─── Диалоги ─── */
+function dlgHTML(){
+  const wrap=inner=>`<div class="dlgwrap"><div class="scrim" data-a="dlgclose"></div>${inner}</div>`;
+  const name=bName()+' VPN';
+  if(S.dlg==='notif'){
+    if(OS()==='ios')return wrap(`<div class="ios-alert"><div class="body"><h3>«${name}» запрашивает разрешение на отправку уведомлений</h3>
+      <p>Уведомления могут содержать напоминания, звуки и наклейки значков.</p></div>
+      <div class="acts"><span data-a="notifNo">Запретить</span><span data-a="notifYes">Разрешить</span></div></div>`);
+    return wrap(`<div class="dialog"><h3>Включить уведомления?</h3>
+      <p class="strong">Без них вы пропустите:</p>
+      <p>• предупреждение, что подписка скоро закончится<br>• подтверждение оплаты<br>• важные обновления сервиса</p>
+      <p>Никакого спама — только важное.</p>
+      <div class="acts"><span class="tbtn dim" data-a="notifNo">Не сейчас</span><span class="tbtn" data-a="notifYes">Разрешить</span></div></div>`);
+  }
+  if(S.dlg==='expired')return wrap(`<div class="dialog"><h3>Подписка закончилась</h3>
+    <p class="strong">Чтобы пользоваться VPN, продлите тариф.</p>
+    <div class="acts"><span class="tbtn dim" data-a="dlgclose">Закрыть</span><span class="tbtn" data-a="expiredPay">Оплатить</span></div></div>`);
+  if(S.dlg==='update')return wrap(`<div class="dialog"><h3>Доступна новая версия</h3>
+    <p class="strong">${OS()==='ios'?'1.1.1':'0.4.1'}</p>
+    <p>Пинг меряется сам при входе. «Авто» подключается к самому быстрому серверу. Виджет на рабочий стол.</p>
+    <div class="acts"><span class="tbtn dim" data-a="dlgclose">Позже</span><span class="tbtn" data-a="updState">Обновить</span></div></div>`);
+  if(S.dlg==='logout')return wrap(`<div class="dialog"><h3>Выйти из аккаунта?</h3>
+    <p>Подписка сохранится — чтобы вернуть её, снова войдите по email или QR-коду.</p>
+    <div class="acts"><span class="tbtn dim" data-a="dlgclose">Отмена</span><span class="tbtn danger" data-a="logoutYes">Выйти</span></div></div>`);
+  return '';
+}
+
+/* ─── Сборка кадра ─── */
+function sheetShell(t){
+  const def=SHEETS[t.id]; if(!def)return'';
+  const title=typeof def.t==='function'?def.t():def.t;
+  const showBack=stk.length>1||(t.id==='buy'&&(S.buyStep||1)>1);
+  return `<div class="sheet ${def.tall?'tall':''}"><i class="grab"></i>
+    <div class="shead">${showBack?`<span class="circ l" data-a="back">${ic('back')}</span>`:''}
+      <h3>${title}</h3><span class="circ r" data-a="close">${ic('close')}</span></div>
+    ${def.body(t)}</div>`;
+}
+function draw(){
+  $('#sbbar').innerHTML=S.view==='scan'?'':sbHTML();
+  $('#screen').innerHTML=(VIEWS[S.view]||VIEWS.main)();
+  let L='';
+  if(stk.length)L+=`<div class="scrim" data-a="back"></div>`+sheetShell(stk[stk.length-1]);
+  if(S.dlg)L+=dlgHTML();
+  $('#layer').innerHTML=L;
+  after();
+}
+function after(){
+  const cv=$('#qrcv'); if(cv)qrDraw(cv);
+  const m=document.querySelector('.msgs'); if(m)m.scrollTop=m.scrollHeight;
+  clearTimeout(simT.scan);
+  if(S.view==='scan')simT.scan=setTimeout(()=>{
+    toast('QR-код распознан'); S.afterAuth=true; S.view='auth'; S.dlg='notif'; draw();
+  },2000);
+}
+function qrDraw(cv){
+  const x=cv.getContext('2d'),n=25,s=cv.width/n;
+  let seed=1234567; const r=()=>((seed=seed*1103515245+12345&0x7fffffff)/0x7fffffff);
+  x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.fillStyle='#14161b';
+  for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(r()<.44)x.fillRect(i*s,j*s,s*.92,s*.92);
+  const fin=(a,b)=>{x.fillStyle='#fff';x.fillRect((a-.5)*s,(b-.5)*s,8*s,8*s);x.fillStyle='#14161b';
+    x.fillRect(a*s,b*s,7*s,7*s);x.fillStyle='#fff';x.fillRect((a+1)*s,(b+1)*s,5*s,5*s);
+    x.fillStyle='#14161b';x.fillRect((a+2)*s,(b+2)*s,3*s,3*s)};
+  fin(.5,.5);fin(n-7.5,.5);fin(.5,n-7.5);
+}
+
+/* ─── Карта экранов (боковая панель) ─── */
+function instantPing(){
+  S.servers.forEach(s=>{if(!s.dead)s.ping=pingFor(s)});
+  finishPing();
+}
+const MAP=[
+ ['Вход и регистрация',[
+   ['a-in','Вход','экран с табами'],['a-reg','Регистрация'],['a-code','Код из письма'],
+   ['a-forgot','Восстановление пароля'],['a-qr','Вход по QR — подсказка'],['a-scan','Сканер QR'],['a-notif','Запрос уведомлений']]],
+ ['Главный экран',[
+   ['m-off','VPN выключен'],['m-busy','Подключение'],['m-auto','Подключено — «Авто»'],['m-srv','Подключено — сервер'],
+   ['m-nosub','Нет подписки'],['m-exp','Подписка истекла'],['m-ban','Все плашки-баннеры'],['m-upd','Обновление приложения']]],
+ ['Список серверов',[
+   ['s-list','До замера'],['s-ping','Идёт пинг'],['s-speed','Тест скорости'],['s-wg','WireGuard — страны']]],
+ ['Меню и настройки',[
+   ['n-menu','Меню'],['n-sub','Подписка'],['n-acc','Аккаунт'],['n-dev','Устройства'],['n-qr','QR для входа'],
+   ['n-tv','Связать с ТВ'],['n-vpn','Настройки VPN'],['n-ex','Исключения'],['n-look','Внешний вид']]],
+ ['Оплата',[
+   ['p-hub','Баланс — хаб'],['p-top','Пополнить баланс'],['p-buy','Купить подписку'],['p-method','Способ оплаты'],
+   ['p-hist','Платежи'],['p-promo','Промокод'],['p-traf','Докупить трафик (Mobile)'],['p-cards','Привязанные карты (iOS)']]],
+ ['Поддержка',[
+   ['c-chat','Чат поддержки'],['c-logs','Чат — приложить логи'],['c-rate','Чат — оценка'],
+   ['c-rep','Сообщить о проблеме'],['c-diag','Диагностика']]],
+ ['Вне приложения',[['o-out','Виджет, шторка, значок']]],
+];
+function mapJump(k){
+  S.dlg=null; stk=[]; stopTests();
+  const open=(...ids)=>{S.view='main';draw();ids.forEach(id=>openSheet(id))};
+  switch(k){
+    case 'a-in': S.view='auth';S.auth.tab='in';draw();break;
+    case 'a-reg':S.view='auth';S.auth.tab='reg';draw();break;
+    case 'a-code':S.code='';S.view='code';draw();break;
+    case 'a-forgot':S.view='auth';draw();openSheet('forgot');break;
+    case 'a-qr':S.view='auth';draw();openSheet('qrhelp');break;
+    case 'a-scan':S.scanBack='auth';S.view='scan';draw();break;
+    case 'a-notif':S.view='main';S.dlg='notif';draw();break;
+    case 'm-off':S.sub='active';S.trial=false;S.vpn='off';S.view='main';draw();break;
+    case 'm-busy':S.sub='active';S.view='main';S.vpn='busy';draw();
+      clearTimeout(simT.conn);simT.conn=setTimeout(()=>{S.vpn='on';S.secs=0;S.dl=0;S.ul=0;draw()},1800);break;
+    case 'm-auto':S.sub='active';S.trial=false;S.srv=null;S.vpn='on';S.secs=767;S.dl=124.5;S.ul=18.2;S.view='main';draw();break;
+    case 'm-srv':S.sub='active';S.trial=false;S.srv=1;S.vpn='on';S.secs=3849;S.dl=410.2;S.ul=44.1;S.view='main';draw();break;
+    case 'm-nosub':S.sub='none';S.vpn='off';S.view='main';draw();break;
+    case 'm-exp':S.sub='expired';S.vpn='off';S.view='main';S.dlg='expired';draw();break;
+    case 'm-ban':A.banAll();break;
+    case 'm-upd':S.view='main';S.dlg='update';draw();break;
+    case 's-list':S.proto='vless';open('servers');break;
+    case 's-ping':S.proto='vless';open('servers');startPing();draw();break;
+    case 's-speed':S.proto='vless';instantPing();open('servers');startSpeed();draw();break;
+    case 's-wg':S.proto='wg';open('servers');break;
+    case 'n-menu':open('menu');break;
+    case 'n-sub':S.proto='vless';open('menu','sub');break;
+    case 'n-acc':open('menu','account');break;
+    case 'n-dev':open('menu','devices');break;
+    case 'n-qr':open('menu','devices','qr');break;
+    case 'n-tv':open('menu','devices','tv');break;
+    case 'n-vpn':open('menu','vpnset');break;
+    case 'n-ex':open('menu','vpnset','except');break;
+    case 'n-look':open('menu','look');break;
+    case 'p-hub':open('pay');break;
+    case 'p-top':open('pay','topup');break;
+    case 'p-buy':S.pay.proto=S.proto;S.buyStep=1;open('pay','buy');break;
+    case 'p-method':S.paySum=80;open('pay','paymethod');break;
+    case 'p-hist':S.payments=true;open('pay','payments');break;
+    case 'p-promo':S.promoDone=false;open('pay','promo');break;
+    case 'p-traf':S.proto='mobile';open('sub','traffic');break;
+    case 'p-cards':S.cardLinked=true;open('pay','cards');break;
+    case 'c-chat':S.chatClosed=false;S.logs=false;S.chatFrom='main';S.view='chat';draw();break;
+    case 'c-logs':S.chatClosed=false;S.logs=true;S.chatFrom='main';S.view='chat';draw();break;
+    case 'c-rate':S.chatFrom='main';S.view='chat';if(!S.chatClosed)A.chatEnd();else draw();break;
+    case 'c-rep':open('help','report');break;
+    case 'c-diag':S.diag=-1;open('help','diag');break;
+    case 'o-out':S.view='outside';draw();break;
+  }
+}
+function drawRail(){
+  const groups=MAP.map(([g,items])=>`<div class="rg"><b>${g}</b>${items
+    .filter(([k])=>!(k==='p-cards'&&OS()!=='ios'))
+    .map(([k,t,s])=>`<button class="ri" data-a="map" data-v="${k}">${t}${s?` <small>· ${s}</small>`:''}</button>`).join('')}</div>`).join('');
+  $('#rail').innerHTML=`<h2>Карта экранов</h2>
+  <div class="rg"><b>Состояние подписки</b><div class="rchips">
+    ${[['active','Активна'],['none','Нет'],['expired','Истекла']].map(([v,t])=>`<button class="rchip ${S.sub===v?'on':''}" data-a="stateSub" data-v="${v}">${t}</button>`).join('')}
+    <button class="rchip" data-a="reset">Сброс демо</button></div></div>
+  <div class="rg"><b>Типов подписки (переключатель внизу главного)</b><div class="rchips">
+    ${[['3','3 типа'],['1','1 тип']].map(([v,t])=>`<button class="rchip ${S.owned.length==v?'on':''}" data-a="ownedSet" data-v="${v}">${t}</button>`).join('')}</div></div>
+  ${groups}
+  <details><summary>Что изменилось в структуре</summary><ul>
+    <li><b>Меню вместо свалки «Настройки»:</b> подписка, деньги, устройства, настройки VPN и помощь — отдельные разделы с понятными входами.</li>
+    <li><b>Один денежный хаб.</b> Баланс, пополнение, тарифы, платежи, промокод и карты были в трёх местах — теперь всё в «Оплате», баланс сверху кликабелен.</li>
+    <li><b>Протокол (VLESS / Mobile / WireGuard)</b> — это свойство подписки, а не вкладка настроек: живёт в карточке «Подписка», туда ведёт строка статуса с главного.</li>
+    <li><b>Дубли убраны:</b> «Добавить устройство» и «Войти на другом устройстве» слиты в «Устройства» (QR + сканер + ТВ).</li>
+    <li><b>«Работа в фоне»</b> переехала из «Аккаунта» в «Настройки VPN» — там ей место.</li>
+    <li><b>Вход унифицирован:</b> на Android больше нет диалогов поверх приветствия — те же табы Вход/Регистрация, что на iOS.</li>
+    <li><b>Жучок-FAB убран</b> с главного и входа: «Сообщить о проблеме» и «Диагностика» — в Помощи.</li>
+    <li><b>Тема</b> — в «Внешнем виде», с главного экрана убран случайный значок солнца.</li>
+    <li><b>Сервер-лист:</b> легенда и подсказки спрятаны в «Как читать», мёртвые серверы свёрнуты, избранное/недавние — секциями, «Авто» закреплён.</li>
+    <li><b>Единая система</b> на обеих платформах: один набор компонентов, у каждой марки свой акцент и свой тёмный холст; Sigma — тумблер, Alpha — широкая кнопка.</li>
+    <li><b>Серверы сгруппированы по странам</b> и разворачиваются; серверы [LTE] — отдельная группа «Мобильная сеть».</li>
+    <li><b>Оплата разделена:</b> маленький хаб «Баланс» и отдельные экраны «Пополнение» и «Покупка подписки» — без табов и каши.</li>
+    <li><b>Протокол переключается прямо на главном</b> (сегмент внизу), а «Подписка» показывает только выбранный протокол.</li>
+  </ul></details>`;
+}
+
+/* ─── Переключатели витрины ─── */
+function setSwitch(k,v){
+  root.dataset[k]=v;
+  document.querySelectorAll('#sw-'+k+' button').forEach(b=>b.classList.toggle('on',b.value===v));
+  try{localStorage.setItem('rd-'+k,v)}catch(e){}
+  drawRail();draw();
+}
+['os','brand','theme'].forEach(k=>{
+  document.querySelectorAll('#sw-'+k+' button').forEach(b=>b.addEventListener('click',()=>setSwitch(k,b.value)));
+  let v=null;try{v=localStorage.getItem('rd-'+k)}catch(e){}
+  root.dataset[k]=v||root.dataset[k];
+});
+resetState();
+['os','brand','theme'].forEach(k=>setSwitch(k,root.dataset[k]));
+</script>
+</body>
+</html>
