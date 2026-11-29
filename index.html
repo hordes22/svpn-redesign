@@ -281,24 +281,28 @@ input,textarea{user-select:text}
 .node .name{flex:1;min-width:0;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .node .name small{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:1px}
 .node .globe{width:26px;height:26px;color:var(--muted)}
-.node .ping{font-size:13px;font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums}
+/* пинг — фикс-ширина, цифры мельче, ровный столбец у всех строк */
+.node .ping{width:56px;flex:none;text-align:right;font-size:11.5px;font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums}
+.node .ping .spin{width:13px;height:13px}
 .node .ping.g{color:var(--ok)} .node .ping.o{color:var(--warn)} .node .ping.r{color:var(--danger)}
-.node .ping.x{color:var(--muted);font-weight:500}
+.node .ping.x{color:var(--muted);font-weight:500;font-size:10.5px;letter-spacing:-.2px}
 .node .hi{width:14px;height:14px}
-.node .act{width:38px;height:40px;display:grid;place-items:center;color:var(--muted)}
-.node .act .ic{width:19px;height:19px;opacity:.5}
+.node .act{width:32px;height:40px;flex:none;display:grid;place-items:center;color:var(--muted)}
+.node .act .ic{width:18px;height:18px;opacity:.5}
 .node .act.fav{color:var(--warn)} .node .act.fav .ic{opacity:1}
-.node .ok-ic{width:22px;height:22px;color:var(--brand);margin-right:9px}
+.node .gtail{width:32px;flex:none;display:grid;place-items:center}
+.node .gtail .chev{margin:0}
+.node .selhint{width:17px;height:17px;color:var(--brand);flex:none}
 .node.dead{opacity:.5}
 .node.grp>.ic.chev{width:17px;height:17px;color:var(--muted);margin:0 2px 0 4px;transition:transform .2s}
 .node.grp .ic.rot{transform:rotate(180deg)}
 .node.child{margin-left:26px}
 .node.child2{margin-left:48px}
-.gping{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:var(--muted);flex:none;transition:background .12s,color .12s}
+.gping{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:var(--muted);flex:none;transition:background .12s,color .12s}
 .gping:active{background:var(--elev)}
-.gping .ic{width:18px;height:18px}
+.gping .ic{width:16px;height:16px}
 .gping.busy{color:var(--brand)}
-.gping .spin{width:15px;height:15px;color:var(--brand)}
+.gping .spin{width:13px;height:13px;color:var(--brand)}
 .node.flyout{animation:srv-out .5s cubic-bezier(.45,0,.55,1) forwards;overflow:hidden;pointer-events:none;position:relative;z-index:2}
 @keyframes srv-out{
   0%{transform:translateX(0);opacity:1}
@@ -393,6 +397,24 @@ input,textarea{user-select:text}
 .subit .ok-ic{width:19px;height:19px;color:var(--brand);margin-left:auto}
 .subit .ok-ic+.id{margin-left:8px}
 .warntext{color:var(--warn);font-size:12.5px;line-height:1.45}
+.subrow{display:flex;align-items:center;gap:11px;padding:11px 13px;min-height:58px}
+.subrow+.subrow{border-top:1px solid var(--divider)}
+.subrow .radio{width:22px;height:22px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1.8px var(--muted);display:grid;place-items:center;color:var(--brand-on)}
+.subrow .radio.on{background:var(--brand);box-shadow:none}
+.subrow .radio .ic{width:13px;height:13px}
+.subrow .sinfo{flex:1;min-width:0}
+.subrow .sinfo b{font-size:14.5px;font-weight:600;display:flex;gap:6px;align-items:center}
+.subrow .sinfo small{display:block;font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.subrow .smore{width:34px;height:40px;display:grid;place-items:center;flex:none;color:var(--muted)}
+.subrow .smore:active{background:var(--surface2);border-radius:9px}
+.subrow .smore .ic{width:20px;height:20px}
+.dialog.actionsheet{top:auto;bottom:14px;left:12px;right:12px;transform:none;padding:7px;animation:sup .26s cubic-bezier(.32,.72,.24,1)}
+.as-title{font-size:12px;color:var(--muted);text-align:center;padding:9px 8px 7px;font-weight:600}
+.as-item{display:flex;align-items:center;gap:13px;padding:14px 15px;font-size:16px;font-weight:550;border-radius:12px}
+.as-item:active{background:var(--surface2)}
+.as-item .ic{width:20px;height:20px;color:var(--muted)}
+.as-item.danger,.as-item.danger .ic{color:var(--danger)}
+.as-item.cancel{justify-content:center;color:var(--muted);font-weight:650;margin-top:3px;background:var(--surface2)}
 
 /* ── Чат ── */
 .navhead{display:flex;gap:13px;align-items:center;margin:0 -2px 12px;flex:none}
@@ -617,6 +639,8 @@ input,textarea{user-select:text}
 <symbol id="i-badge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M10 4h4v3h-4z"/><circle cx="12" cy="12.5" r="2"/><path d="M8.5 17.5a3.5 3.5 0 0 1 7 0"/></symbol>
 <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></symbol>
 <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 4.5l3 3L8 19l-4 1 1-4zM14.5 6.5l3 3"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></symbol>
 <symbol id="i-scissors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="7" r="2.5"/><circle cx="6.5" cy="17" r="2.5"/><path d="M8.6 8.4L20 18M8.6 15.6L20 6"/></symbol>
 <symbol id="i-stethoscope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v5a4 4 0 0 0 8 0V4M10 13v2a5 5 0 0 0 10 0v-1"/><circle cx="20" cy="12" r="2"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
@@ -818,11 +842,16 @@ const BANNERS={
  otherdev:{cl:'',i:'info',b:'Подключено на другом устройстве',s:'Один WireGuard-ключ работает только на одном устройстве за раз.'},
 };
 
+const DEFAULT_SUBS=()=>[
+  {id:'100201',proto:'vless',name:'VLESS 12 месяцев',days:287,flags:['de','us','fi']},
+  {id:'100202',proto:'mobile',name:'Mobile 1 месяц',days:25,flags:['nl']},
+  {id:'100203',proto:'wg',name:'WireGuard 1 месяц',days:18,flags:['de','se']},
+];
 let S={}, stk=[];
 function resetState(){
   S={
     view:'main', dlg:null, afterAuth:false,
-    sub:'active', proto:'vless', trial:false, owned:['vless','mobile','wg'],
+    sub:'active', proto:'vless', trial:false, subs:DEFAULT_SUBS(), activeId:'100201', delTarget:null,
     vpn:'off', secs:0, dl:0, ul:0, srv:null, srvWG:101,
     balance:250, bonus:120,
     servers:SRV_MASTER.map(s=>({...s,ping:null,speed:null,mark:null,fav:s.id===1})),
@@ -840,17 +869,20 @@ function resetState(){
           {n:'Часы',p:'com.android.deskclock',on:0},{n:'Файлы',p:'com.android.documentsui',on:0}],
     sites:['sberbank.ru','gosuslugi.ru','nalog.gov.ru'],
     autoCon:false, autoStart:false, hideRec:false, refresh:'1 час',
-    diag:-1, assigned:1, qGlobal:'',
+    diag:-1, qGlobal:'',
   };
   stk=[]; stopTests();
 }
+function ownedProtos(){return [...new Set(S.subs.map(s=>s.proto))]}
+function activeSub(){return S.subs.find(x=>x.id===S.activeId)||null}
+function subOfProto(p){return S.subs.find(x=>x.proto===p)||null}
 function subInfo(){
-  if(S.sub==='none')   return {st:'none'};
-  if(S.sub==='expired')return {st:'expired',name:PROTO_T[S.proto]+' 1 месяц'};
+  if(S.sub==='none'||!S.subs.length) return {st:'none'};
+  if(S.sub==='expired')return {st:'expired',name:(subOfProto(S.proto)||{}).name||PROTO_T[S.proto]};
   if(S.trial) return {st:'active',name:'Тест · 3 дня',days:3,flags:['de','us','fi']};
-  const n={vless:'VLESS 12 месяцев',mobile:'Mobile 1 месяц',wg:'WireGuard 1 месяц'}[S.proto];
-  const d={vless:287,mobile:25,wg:18}[S.proto];
-  return {st:'active',name:n,days:d,flags:['de','us','fi']};
+  const a=subOfProto(S.proto);
+  if(!a) return {st:'none'};
+  return {st:'active',name:a.name,days:a.days,flags:a.flags};
 }
 function fmtB(){return S.balance+' ₽'}
 function fmtT(s){const p=n=>String(n).padStart(2,'0');return p(Math.floor(s/3600))+':'+p(Math.floor(s/60)%60)+':'+p(s%60)}
@@ -990,8 +1022,15 @@ const A={
     const b=$('#svlist');if(b)b.innerHTML=svListHTML()},
   grpPing:d=>startGroupPing(d.cc),
 
-  proto:d=>{S.proto=d.v;S.srv=null;if(S.vpn!=='off'){S.vpn='off';clearTimeout(simT.conn)}draw()},
-  assign:d=>{S.assigned=+d.v;toast('Подписка назначена этому устройству');draw()},
+  proto:d=>{S.proto=d.v;S.srv=null;const a=subOfProto(d.v);if(a)S.activeId=a.id;if(S.vpn!=='off'){S.vpn='off';clearTimeout(simT.conn)}draw()},
+  assignSub:d=>{const sb=S.subs.find(x=>x.id===d.v);if(!sb)return;S.activeId=sb.id;S.proto=sb.proto;S.srv=null;draw();toast('Подписка используется на этом устройстве')},
+  rowMenu:d=>{S.delTarget=d.v;S.dlg='rowMenu';draw()},
+  renameSub:d=>{S.delTarget=d.v;S.dlg='renameSub';draw();setTimeout(()=>{const i=$('#renameIn');if(i){i.focus();i.select&&i.select()}},60)},
+  doRename:()=>{const sb=S.subs.find(x=>x.id===S.delTarget);const v=($('#renameIn')?.value||'').trim();if(sb&&v)sb.name=v;S.dlg=null;S.delTarget=null;draw()},
+  delSub:d=>{S.delTarget=d.v;S.dlg='delSub';draw()},
+  doDelSub:()=>{S.subs=S.subs.filter(x=>x.id!==S.delTarget);
+    if(!S.subs.some(x=>x.id===S.activeId)){if(S.subs.length){S.activeId=S.subs[0].id;S.proto=S.subs[0].proto}else S.sub='none'}
+    S.dlg=null;S.delTarget=null;draw();toast('Подписка удалена')},
   trial:()=>{S.sub='active';S.trial=true;S.vpn='off';closeAll();toast('Пробный период активирован: 3 дня')},
   buyOpen:()=>{S.pay.proto=S.proto;S.buyStep=1;openSheet('buy')},
   buyType:d=>{S.pay.proto=d.v;S.buyStep=2;draw()},
@@ -1086,9 +1125,11 @@ const A={
   bgSet:()=>toast('Откроются настройки системы'),
   refreshSub:()=>{toast('Данные подписки обновлены')},
   map:d=>mapJump(d.v),
-  stateSub:d=>{S.sub=d.v;S.trial=false;if(d.v!=='active'&&S.vpn!=='off'){S.vpn='off';clearTimeout(simT.conn)}drawRail();draw()},
+  stateSub:d=>{S.sub=d.v;S.trial=false;
+    if(d.v==='none')S.subs=[]; else if(!S.subs.length){S.subs=DEFAULT_SUBS();S.activeId=S.subs[0].id;S.proto=S.subs[0].proto}
+    if(d.v!=='active'&&S.vpn!=='off'){S.vpn='off';clearTimeout(simT.conn)}drawRail();draw()},
   banAll:()=>{S.banners=Object.keys(BANNERS).filter(k=>OS()==='android'||!['killed','othervpn','upd'].includes(k));go('main')},
-  ownedSet:d=>{S.owned=d.v==='1'?['vless']:['vless','mobile','wg'];if(!S.owned.includes(S.proto))S.proto=S.owned[0];S.sub='active';S.trial=false;drawRail();go('main')},
+  ownedSet:d=>{S.subs=d.v==='1'?DEFAULT_SUBS().slice(0,1):DEFAULT_SUBS();S.activeId=S.subs[0].id;S.proto=S.subs[0].proto;S.sub='active';S.trial=false;drawRail();go('main')},
   reset:()=>{resetState();drawRail();draw()},
 };
 
@@ -1179,8 +1220,8 @@ const VIEWS={
         <div class="btn ghost" data-a="buyOpen">Купить подписку</div></div>`;
     else if(si.st==='expired')
       bottom=`<div class="subchip warn" data-a="sheet" data-id="sub"><i></i>Подписка истекла — оплатить ${ic('chev-r')}</div>`;
-    else if(S.owned.length>=2)
-      bottom=`<div class="seg protoseg">${S.owned.map(x=>`<span class="${S.proto===x?'on':''}" data-a="proto" data-v="${x}">${PROTO_T[x]}</span>`).join('')}</div>`;
+    else if(ownedProtos().length>=2)
+      bottom=`<div class="seg protoseg">${ownedProtos().map(x=>`<span class="${S.proto===x?'on':''}" data-a="proto" data-v="${x}">${PROTO_T[x]}</span>`).join('')}</div>`;
     else
       bottom=`<div class="subchip" data-a="sheet" data-id="sub"><i></i>${si.name} · ${si.days} дн. ${ic('chev-r')}</div>`;
     return `<div class="app">
@@ -1367,35 +1408,38 @@ const SHEETS={
     </div>`;
   }},
   sub:{t:'Подписка',body(){
-    const si=subInfo();
-    const sid={vless:'#100201',mobile:'#100202',wg:'#100203'}[S.proto];
-    let card='', renew='', cta='';
-    if(si.st==='active'){
-      const fl=`<span class="miniflags">${si.flags.map(f=>`<i class="flag ${f}"></i>`).join('')}</span>`;
-      const traf=S.proto==='mobile'?`<div class="trafbar"><i></i></div>
-        <div class="kv"><span>Трафик</span><span>12,4 из 30 ГБ</span></div>
-        <div class="g10"></div><div class="btn sm ghost" data-a="sheet" data-id="traffic">Докупить трафик</div>`:'';
-      card=`<div class="subcard"><div class="st"><i></i>Активна · осталось ${si.days} дней</div>
-        <div class="g6"></div><div style="display:flex;align-items:center;gap:8px">
-          <span style="font-size:15px;font-weight:600;flex:1">${si.name} ${fl}</span>
-          <span class="hint">${sid}</span></div>${traf}</div>`;
-      const need=PRICE[S.proto].p.m1[1];
-      renew=`<div class="g14"></div><div class="card2"><div style="font-size:13.5px;font-weight:650">Продлевается автоматически с баланса</div>
-        ${S.balance<need?`<div class="warntext">Не хватает ${need-S.balance} ₽ — <span class="alink" data-a="sheet" data-id="topup">пополнить</span></div>`
-        :`<div class="hint">Баланс ${S.balance} ₽ — на продление хватает.</div>`}</div>`;
-      cta=`<div class="g14"></div><div class="btn ghost" data-a="buyOpen">Продлить заранее</div>`;
-    } else if(si.st==='expired'){
-      card=`<div class="subcard"><div class="st off"><i></i>Подписка ${PROTO_T[S.proto]} истекла</div>
-        <div class="g6"></div><div class="hint">Продлите, чтобы снова пользоваться VPN.</div></div>`;
-      cta=`<div class="g14"></div><div class="btn brand" data-a="buyOpen">Продлить подписку</div>`;
-    } else {
-      card=`<div class="subcard"><div class="st off"><i></i>Нет подписки ${PROTO_T[S.proto]}</div>
-        <div class="g6"></div><div class="hint">Купите тариф или возьмите пробный период на 3 дня.</div></div>`;
-      cta=`<div class="g14"></div><div class="btn brand" data-a="buyOpen">Купить подписку</div>`;
+    if(S.sub==='none'||!S.subs.length){
+      return `<div class="sbody"><div class="subcard"><div class="st off"><i></i>Подписок нет</div>
+        <div class="g6"></div><div class="hint">Купите тариф или возьмите пробный период на 3 дня.</div></div>
+        <div class="g14"></div><div class="btn brand" data-a="buyOpen">${ic('card')}Купить подписку</div>
+        <div class="g10"></div><div class="btn ghost" data-a="trial">Получить 3 дня бесплатно</div></div>`;
     }
+    const exp=S.sub==='expired';
+    const rows=S.subs.map(sb=>{
+      const act=S.activeId===sb.id;
+      const fl=(sb.flags||[]).map(f=>`<i class="flag ${f}"></i>`).join('');
+      const status=exp?'Истекла':`Активна · ${sb.days} дн.`;
+      return `<div class="subrow" data-a="assignSub" data-v="${sb.id}">
+        <span class="radio ${act?'on':''}">${act?ic('check'):''}</span>
+        <span class="sinfo"><b>${sb.name} <span class="miniflags">${fl}</span></b>
+          <small>${status} · #${sb.id}${act?' · на этом устройстве':''}</small></span>
+        <span class="smore" data-a="rowMenu" data-v="${sb.id}">${ic('more')}</span></div>`;
+    }).join('');
+    const a=activeSub();
+    const traf=(!exp&&a&&a.proto==='mobile')?`<div class="g14"></div><div class="card2">
+      <div class="trafbar"><i></i></div><div class="kv"><span>Трафик · Mobile</span><span>12,4 из 30 ГБ</span></div>
+      <div class="g10"></div><div class="btn sm ghost" data-a="sheet" data-id="traffic">Докупить трафик</div></div>`:'';
+    const need=a?PRICE[a.proto].p.m1[1]:0;
+    const renew=(!exp&&a)?`<div class="g14"></div><div class="card2"><div style="font-size:13.5px;font-weight:650">Продлевается автоматически с баланса</div>
+      ${S.balance<need?`<div class="warntext">Не хватает ${need-S.balance} ₽ — <span class="alink" data-a="sheet" data-id="topup">пополнить</span></div>`
+      :`<div class="hint">Баланс ${S.balance} ₽ — на продление хватает.</div>`}</div>`:'';
+    const expNote=exp?`<div class="g14"></div><div class="card2 warntext">Подписки истекли — продлите, чтобы снова пользоваться VPN.</div>`:'';
     return `<div class="sbody">
-      <div class="seg">${['vless','mobile','wg'].map(p=>`<span class="${S.proto===p?'on':''}" data-a="proto" data-v="${p}">${PROTO_T[p]}</span>`).join('')}</div>
-      <div class="g14"></div>${card}${renew}${cta}
+      <div class="label">Мои подписки</div>
+      <div class="group">${rows}</div>
+      ${traf}${renew}${expNote}
+      <div class="g14"></div>
+      <div class="btn ${exp?'brand':'ghost'}" data-a="buyOpen">${ic('card')}${exp?'Продлить подписку':'Купить ещё подписку'}</div>
     </div>`;
   }},
   pay:{t:'Баланс',body(){
@@ -1707,19 +1751,20 @@ function nodeHTML(s,child,nameOv){
   const meter=s.speed!=null?`<span class="meter ${meterL(s.speed)}"><span class="bars"><i></i><i></i><i></i><i></i></span>${s.speed}</span>`:'';
   const measuring=(S.pinging&&S.pinging.has(s.id))||(S.test&&((S.test.kind==='ping'&&!s.dead&&s.ping==null)||(S.test.kind==='speed'&&s.speed===null&&s.ping!=null)));
   const ping= s.dead?`<span class="ping x">Недоступен</span>`
-    : measuring?'<i class="spin"></i>'
-    : s.ping?`<span class="ping ${pingCl(s.ping)}">${s.ping} ms</span>`:'';
+    : measuring?'<span class="ping"><i class="spin"></i></span>'
+    : s.ping?`<span class="ping ${pingCl(s.ping)}">${s.ping} ms</span>`
+    : '<span class="ping"></span>';
   const icon= (child&&!GRPDEF[s.g])?'':flag(s.cc);
   const nm= nameOv||(child?(s.sn||s.n):s.n);
   return `<div class="node ${child?(child===2?'child child2':'child'):''} ${sel?'sel':''} ${s.dead?'dead':''} ${S.flyout===s.id?'flyout':''}" data-a="pick" data-sid="${s.id}">
-    ${icon}<span class="name">${nm}</span>${mark}${meter}${ping}${sel?ic('check','ok-ic'):''}
+    ${icon}<span class="name">${nm}</span>${mark}${meter}${ping}
     <span class="act ${s.fav?'fav':''}" data-a="fav" data-sid="${s.id}">${ic(s.fav?'star-f':'star')}</span></div>`;
 }
 function svListHTML(){
   const q=S.q.trim().toLowerCase();
   const alive=S.servers.filter(s=>!s.dead), dead=S.servers.filter(s=>s.dead);
   const autoRow=`<div class="node ${!S.srv?'sel':''}" data-a="pick" data-sid="0">${ic('globe','globe')}
-    <span class="name">Авто<small>Самый быстрый сервер</small></span>${!S.srv?ic('check','ok-ic'):''}<span class="act"></span></div>`;
+    <span class="name">Авто<small>Самый быстрый сервер</small></span><span class="ping"></span><span class="act"></span></div>`;
   if(q){
     const f=S.servers.filter(s=>s.n.toLowerCase().includes(q));
     return f.length?f.map(s=>nodeHTML(s)).join(''):'<div class="empty">Ничего не найдено</div>';
@@ -1757,8 +1802,9 @@ function svListHTML(){
     const pingStr=bp<99999?`<span class="ping ${pingCl(bp)}">от ${bp} ms</span>`:'';
     const hasSel=list.some(s=>s.id===S.srv);
     let x=`<div class="node grp child" data-a="grp" data-cc="${key}">${icon}
-      <span class="name">${name}<small>${list.length} серверов</small></span>${pingStr}${gbtn(key)}
-      ${!open&&hasSel?ic('check','ok-ic'):''}${ic('chev-d','chev'+(open?' rot':''))}</div>`;
+      <span class="name">${name}<small>${list.length} серверов</small></span>
+      ${!open&&hasSel?ic('check','selhint'):''}${gbtn(key)}${pingStr||'<span class="ping"></span>'}
+      <span class="gtail">${ic('chev-d','chev'+(open?' rot':''))}</span></div>`;
     if(open)x+=sortL(list).map(s=>nodeHTML(s,2,snLB(s))).join('');
     return x;
   };
@@ -1773,8 +1819,9 @@ function svListHTML(){
     const bp=best(e), hasSel=e.list.some(s=>s.id===S.srv)||(e.cc==='lb'&&lbLte.some(s=>s.id===S.srv));
     const pingStr=bp<99999?`<span class="ping ${pingCl(bp)}">от ${bp} ms</span>`:'';
     h+=`<div class="node grp" data-a="grp" data-cc="${e.cc}">${icon}
-      <span class="name">${name}<small>${sub}</small></span>${pingStr}${gbtn(e.cc)}
-      ${!open&&hasSel?ic('check','ok-ic'):''}${ic('chev-d','chev'+(open?' rot':''))}</div>`;
+      <span class="name">${name}<small>${sub}</small></span>
+      ${!open&&hasSel?ic('check','selhint'):''}${gbtn(e.cc)}${pingStr||'<span class="ping"></span>'}
+      <span class="gtail">${ic('chev-d','chev'+(open?' rot':''))}</span></div>`;
     if(open){
       if(e.cc==='lb'){
         h+=e.list.map(s=>nodeHTML(s,1)).join('');
@@ -1813,6 +1860,28 @@ function dlgHTML(){
   if(S.dlg==='logout')return wrap(`<div class="dialog"><h3>Выйти из аккаунта?</h3>
     <p>Подписка сохранится — чтобы вернуть её, снова войдите по email или QR-коду.</p>
     <div class="acts"><span class="tbtn dim" data-a="dlgclose">Отмена</span><span class="tbtn danger" data-a="logoutYes">Выйти</span></div></div>`);
+  if(S.dlg==='rowMenu'){
+    const sb=S.subs.find(x=>x.id===S.delTarget)||{};
+    return wrap(`<div class="dialog actionsheet">
+      <div class="as-title">${sb.name||''} · #${sb.id||''}</div>
+      <div class="as-item" data-a="renameSub" data-v="${sb.id}">${ic('pencil')}Переименовать</div>
+      <div class="as-item danger" data-a="delSub" data-v="${sb.id}">${ic('trash')}Удалить</div>
+      <div class="as-item cancel" data-a="dlgclose">Отмена</div></div>`);
+  }
+  if(S.dlg==='renameSub'){
+    const sb=S.subs.find(x=>x.id===S.delTarget)||{};
+    return wrap(`<div class="dialog"><h3>Название подписки</h3>
+      <p>Задайте понятное имя — например «Домашний» или «Для работы».</p>
+      <div class="field" style="background:var(--surface2)">${ic('pencil')}<input id="renameIn" value="${(sb.name||'').replace(/"/g,'&quot;')}" maxlength="40"></div>
+      <div class="acts"><span class="tbtn dim" data-a="dlgclose">Отмена</span><span class="tbtn" data-a="doRename">Сохранить</span></div></div>`);
+  }
+  if(S.dlg==='delSub'){
+    const sb=S.subs.find(x=>x.id===S.delTarget)||{};
+    return wrap(`<div class="dialog"><h3>Удалить подписку?</h3>
+      <p class="strong">${sb.name||''} · #${sb.id||''}</p>
+      <p>Подписка исчезнет из приложения на этом устройстве. Если она ещё активна, вернуть её можно входом по тому же аккаунту.</p>
+      <div class="acts"><span class="tbtn dim" data-a="dlgclose">Отмена</span><span class="tbtn danger" data-a="doDelSub">Удалить</span></div></div>`);
+  }
   return '';
 }
 
@@ -1937,7 +2006,7 @@ function drawRail(){
     ${[['active','Активна'],['none','Нет'],['expired','Истекла']].map(([v,t])=>`<button class="rchip ${S.sub===v?'on':''}" data-a="stateSub" data-v="${v}">${t}</button>`).join('')}
     <button class="rchip" data-a="reset">Сброс демо</button></div></div>
   <div class="rg"><b>Типов подписки (переключатель внизу главного)</b><div class="rchips">
-    ${[['3','3 типа'],['1','1 тип']].map(([v,t])=>`<button class="rchip ${S.owned.length==v?'on':''}" data-a="ownedSet" data-v="${v}">${t}</button>`).join('')}</div></div>
+    ${[['3','3 типа'],['1','1 тип']].map(([v,t])=>`<button class="rchip ${ownedProtos().length==v?'on':''}" data-a="ownedSet" data-v="${v}">${t}</button>`).join('')}</div></div>
   ${groups}
   <details><summary>Что изменилось в структуре</summary><ul>
     <li><b>Меню вместо свалки «Настройки»:</b> подписка, деньги, устройства, настройки VPN и помощь — отдельные разделы с понятными входами.</li>
