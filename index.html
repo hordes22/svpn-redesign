@@ -116,6 +116,9 @@ input,textarea{user-select:text}
 .balcap .b{font-family:var(--mono);font-size:11.5px;font-weight:500;color:var(--muted);display:flex;gap:5px;align-items:center;font-variant-numeric:tabular-nums}
 .balcap .ic{width:15px;height:15px;color:var(--muted)}
 .balcap .chev{width:14px;height:14px;color:var(--muted)}
+.mailbtn{position:relative}
+.mailbtn .badge{position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;border-radius:9px;background:var(--danger);
+  color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center;padding:0 4px;box-shadow:0 0 0 2px var(--bg);font-style:normal}
 
 /* ── Центр: соединение ── */
 .conn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;transform:translateY(-8px)}
@@ -490,9 +493,20 @@ input,textarea{user-select:text}
 .navhead small{color:var(--muted);font-size:12.5px}
 .navhead .sp{flex:1}
 .msgs{flex:1;display:flex;flex-direction:column;gap:9px;justify-content:flex-end;overflow-y:auto;min-height:0;scrollbar-width:none}
-.bubble{max-width:82%;padding:10px 14px;border-radius:18px 18px 18px 6px;background:var(--surface);font-size:14px;line-height:1.4}
-.bubble.me{align-self:flex-end;background:var(--brand);color:var(--brand-on);border-radius:18px 18px 6px 18px}
-.bubble small{display:block;font-size:10.5px;opacity:.6;margin-top:3px;text-align:right}
+.msgday{align-self:center;font-size:11px;color:var(--muted);background:var(--surface);padding:3px 12px;border-radius:99px;margin-bottom:2px;flex:none}
+.brow{display:flex;gap:7px;align-items:flex-end;max-width:86%;align-self:flex-start}
+.bav{width:26px;height:26px;border-radius:50%;background:var(--surface2);display:grid;place-items:center;color:var(--brand);flex:none;box-shadow:inset 0 0 0 1px var(--divider)}
+.bav .ic{width:14px;height:14px}
+.bav.lg{width:38px;height:38px} .bav.lg .ic{width:19px;height:19px}
+.onlinedot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ok);margin-right:5px;vertical-align:1px}
+.bubble{max-width:100%;padding:9px 13px;border-radius:16px 16px 16px 5px;background:var(--surface);font-size:14px;line-height:1.4;box-shadow:inset 0 0 0 1px var(--divider)}
+.bubble.me{align-self:flex-end;max-width:85%;background:var(--brand);color:var(--brand-on);border-radius:16px 16px 5px 16px;box-shadow:none}
+.bubble time{display:block;font-size:10px;opacity:.5;margin-top:3px;text-align:right}
+.bubble.me time{opacity:.7}
+.msglink{color:var(--brand);text-decoration:underline;font-weight:600;word-break:break-word}
+.bubble.me .msglink{color:var(--brand-on)}
+.msgsys{align-self:center;display:inline-flex;gap:6px;align-items:center;font-size:11.5px;color:var(--muted);background:var(--surface2);padding:5px 11px;border-radius:99px;flex:none}
+.msgsys .ic{width:13px;height:13px}
 .composer{display:flex;gap:9px;align-items:center;margin-top:10px;flex:none}
 .composer .cfield{flex:1;background:var(--surface);border-radius:22px;padding:0 16px;display:flex;align-items:center;min-height:44px}
 .composer .cfield input{flex:1;background:transparent;border:0;outline:0;color:var(--on);font:inherit;font-size:14.5px}
@@ -572,59 +586,8 @@ input,textarea{user-select:text}
 @keyframes tin{from{opacity:0;transform:translateX(-50%) translateY(8px)}}
 
 /* ── Флаги (упрощённые; в приложении — картинки) ── */
-.flag{display:inline-block;flex:none;width:28px;height:20px;border-radius:5px;background:#888;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.2)}
+.flag{display:inline-block;flex:none;width:28px;height:20px;border-radius:5px;object-fit:cover;background:#2a2f3a;box-shadow:0 0 0 .5px rgba(0,0,0,.28);vertical-align:middle}
 .flag.lg{width:40px;height:28px;border-radius:7px}
-.flag.nl{background:linear-gradient(#AE1C28 33.3%,#fff 33.3% 66.6%,#21468B 66.6%)}
-.flag.de{background:linear-gradient(#111 33.3%,#DD0000 33.3% 66.6%,#FFCE00 66.6%)}
-.flag.fr{background:linear-gradient(90deg,#0055A4 33.3%,#fff 33.3% 66.6%,#EF4135 66.6%)}
-.flag.at{background:linear-gradient(#ED2939 33.3%,#fff 33.3% 66.6%,#ED2939 66.6%)}
-.flag.pl{background:linear-gradient(#fff 50%,#DC143C 50%)}
-.flag.fi{background:linear-gradient(90deg,transparent 28%,#003580 28% 44%,transparent 44%),linear-gradient(transparent 36%,#003580 36% 64%,transparent 64%),#fff}
-.flag.se{background:linear-gradient(90deg,transparent 28%,#FECC00 28% 42%,transparent 42%),linear-gradient(transparent 38%,#FECC00 38% 62%,transparent 62%),#006AA7}
-.flag.us{background:linear-gradient(#3C3B6E,#3C3B6E) 0 0/42% 54% no-repeat,repeating-linear-gradient(#B22234 0 7.7%,#fff 7.7% 15.4%)}
-.flag.tr{background:radial-gradient(circle at 38% 50%,#fff 0 16%,transparent 17%),#E30A17}
-.flag.jp{background:radial-gradient(circle,#BC002D 0 27%,#fff 28%)}
-.flag.be{background:linear-gradient(90deg,#111 33.3%,#FDDA24 33.3% 66.6%,#EF3340 66.6%)}
-.flag.ie{background:linear-gradient(90deg,#169B62 33.3%,#fff 33.3% 66.6%,#FF883E 66.6%)}
-.flag.rs{background:linear-gradient(#C6363C 33.3%,#0C4076 33.3% 66.6%,#fff 66.6%)}
-.flag.sk{background:linear-gradient(#fff 33.3%,#0B4EA2 33.3% 66.6%,#EE1C25 66.6%)}
-.flag.sg{background:linear-gradient(#EF3340 50%,#fff 50%)}
-.flag.hr{background:linear-gradient(#FF0000 33.3%,#fff 33.3% 66.6%,#171796 66.6%)}
-.flag.ru{background:linear-gradient(#fff 33.3%,#0039A6 33.3% 66.6%,#D52B1E 66.6%)}
-.flag.al{background:radial-gradient(ellipse at 50% 50%,#1a0a0a 0 18%,transparent 19%),#DA291C}
-.flag.eu{background:radial-gradient(circle,transparent 0 30%,#FFCC00 31% 38%,transparent 39%),#003399}
-.flag.it{background:linear-gradient(90deg,#009246 33.3%,#fff 33.3% 66.6%,#CE2B37 66.6%)}
-.flag.ro{background:linear-gradient(90deg,#002B7F 33.3%,#FCD116 33.3% 66.6%,#CE1126 66.6%)}
-.flag.bg{background:linear-gradient(#fff 33.3%,#00966E 33.3% 66.6%,#D62612 66.6%)}
-.flag.cy{background:radial-gradient(ellipse at 50% 45%,#D57800 0 20%,transparent 21%),#fff}
-.flag.dk{background:linear-gradient(90deg,transparent 28%,#fff 28% 42%,transparent 42%),linear-gradient(transparent 38%,#fff 38% 62%,transparent 62%),#C8102E}
-.flag.gr{background:repeating-linear-gradient(#0D5EAF 0 11.1%,#fff 11.1% 22.2%)}
-.flag.hu{background:linear-gradient(#CE2939 33.3%,#fff 33.3% 66.6%,#477050 66.6%)}
-.flag.pt{background:linear-gradient(90deg,#046A38 40%,#DA291C 40%)}
-.flag.ua{background:linear-gradient(#005BBB 50%,#FFD500 50%)}
-.flag.ch{background:linear-gradient(90deg,transparent 40%,#fff 40% 60%,transparent 60%),linear-gradient(transparent 36%,#fff 36% 64%,transparent 64%),#DA291C}
-.flag.mx{background:linear-gradient(90deg,#006341 33.3%,#fff 33.3% 66.6%,#CE1126 66.6%)}
-.flag.ar{background:linear-gradient(#74ACDF 33.3%,#fff 33.3% 66.6%,#74ACDF 66.6%)}
-.flag.au,.flag.nz{background:radial-gradient(circle at 25% 30%,#fff 0 10%,transparent 11%),#00247D}
-.flag.cl{background:linear-gradient(90deg,#0039A6 0 33%,#fff 33%) top/100% 50% no-repeat,#D52B1E}
-.flag.co{background:linear-gradient(#FCD116 50%,#003893 50% 75%,#CE1126 75%)}
-.flag.cz{background:linear-gradient(105deg,#11457E 32%,transparent 32.5%),linear-gradient(#fff 50%,#D7141A 50%)}
-.flag.ee{background:linear-gradient(#0072CE 33.3%,#0d0d0d 33.3% 66.6%,#fff 66.6%)}
-.flag.id{background:linear-gradient(#CE1126 50%,#fff 50%)}
-.flag.il{background:linear-gradient(#fff 14%,#0038B8 14% 28%,#fff 28% 72%,#0038B8 72% 86%,#fff 86%)}
-.flag.my{background:repeating-linear-gradient(#CC0001 0 7.7%,#fff 7.7% 15.4%)}
-.flag.no{background:linear-gradient(90deg,transparent 26%,#002868 30% 40%,transparent 44%),linear-gradient(transparent 34%,#002868 40% 60%,transparent 66%),linear-gradient(90deg,transparent 22%,#fff 22% 48%,transparent 48%),linear-gradient(transparent 30%,#fff 30% 70%,transparent 70%),#BA0C2F}
-.flag.ph{background:linear-gradient(100deg,#fff 28%,transparent 28.5%),linear-gradient(#0038A8 50%,#CE1126 50%)}
-.flag.th{background:linear-gradient(#A51931 16.6%,#fff 16.6% 33.3%,#2D2A4A 33.3% 66.6%,#fff 66.6% 83.3%,#A51931 83.3%)}
-.flag.br{background:radial-gradient(circle,#002776 0 16%,#FEDF00 17% 32%,transparent 33%),#009C3B}
-.flag.gb{background:linear-gradient(90deg,transparent 43%,#C8102E 43% 57%,transparent 57%),linear-gradient(transparent 36%,#C8102E 36% 64%,transparent 64%),linear-gradient(90deg,transparent 37%,#fff 37% 63%,transparent 63%),linear-gradient(transparent 30%,#fff 30% 70%,transparent 70%),#012169}
-.flag.hk{background:radial-gradient(circle,#fff 0 16%,transparent 17%),#DE2910}
-.flag.es{background:linear-gradient(#AA151B 25%,#F1BF00 25% 75%,#AA151B 75%)}
-.flag.ca{background:linear-gradient(90deg,#D80621 26%,transparent 26% 74%,#D80621 74%),radial-gradient(circle,#D80621 0 15%,transparent 16%),#fff}
-.flag.za{background:linear-gradient(#DE3831 33%,#007A4D 33% 67%,#002395 67%)}
-.flag.pe{background:linear-gradient(90deg,#D91023 33.3%,#fff 33.3% 66.6%,#D91023 66.6%)}
-.flag.ng{background:linear-gradient(90deg,#008751 33.3%,#fff 33.3% 66.6%,#008751 66.6%)}
-.flag.si{background:linear-gradient(#fff 33.3%,#005DA4 33.3% 66.6%,#ED1C24 66.6%)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* ══════ Мобильный режим: приложение на весь экран ══════ */
@@ -694,6 +657,7 @@ input,textarea{user-select:text}
 <symbol id="i-grid" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M5 5h3v3H5zM10.5 5h3v3h-3zM16 5h3v3h-3zM5 10.5h3v3H5zM10.5 10.5h3v3h-3zM16 10.5h3v3h-3zM5 16h3v3H5zM10.5 16h3v3h-3zM16 16h3v3h-3z"/></symbol>
 <symbol id="i-tv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 20.5h8"/></symbol>
 <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9.5L4 20z"/></symbol>
+<symbol id="i-headset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="2.5" y="12.5" width="4" height="7" rx="1.6"/><rect x="17.5" y="12.5" width="4" height="7" rx="1.6"/><path d="M19.5 19.5a4.5 4.5 0 0 1-4.5 3H13"/></symbol>
 <symbol id="i-megaphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l8 4V6l-8 4zM18 9.5a3.5 3.5 0 0 1 0 5"/></symbol>
 <symbol id="i-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5l-8 8a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7L9.8 17a1.7 1.7 0 0 1-2.4-2.4L15 7"/></symbol>
 <symbol id="i-send" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M4 12l16-8-6 16-2.5-6.5z"/></symbol>
@@ -750,7 +714,7 @@ const OS=()=>root.dataset.os, BRAND=()=>root.dataset.brand;
 const bName=()=>BRAND()==='sigma'?'Sigma':'Alpha';
 const bLogo=()=>BRAND()==='sigma'?'SIGMA':'ALPHA';
 const ic=(n,c)=>`<svg class="ic ${c||''}"><use href="#i-${n}"/></svg>`;
-const flag=(cc,lg)=>cc?`<i class="flag ${cc} ${lg||''}"></i>`:ic('globe','globe');
+const flag=(cc,lg)=>cc?`<img class="flag ${lg||''}" src="https://flagcdn.com/${cc}.svg" alt="" loading="lazy">`:ic('globe','globe');
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 
 const CCN={nl:'Нидерланды',de:'Германия',fr:'Франция',at:'Австрия',pl:'Польша',fi:'Финляндия',ru:'Россия',al:'Албания',eu:'Европа'};
@@ -927,9 +891,10 @@ function resetState(){
     pay:{tab:'topup',amt:500,custom:'',proto:'vless',period:'m1'}, buyStep:1, paySum:0, payMode:'', payOkMsg:'', trafSel:25, payments:true,
     auth:{tab:'in'}, code:'',
     chat:[{me:1,t:'Не подключается на мобильном интернете',h:'14:02'},
-          {me:0,t:'Здравствуйте! Посмотрели логи: попробуйте серверы с пометкой [LTE] — они рассчитаны на мобильную сеть.',h:'14:09'},
-          {me:1,t:'Спасибо, заработало',h:'14:15'}],
-    logs:false, chatClosed:false, stars:0,
+          {me:0,t:'Здравствуйте! Посмотрели логи: попробуйте серверы с пометкой [LTE] — они рассчитаны на мобильную сеть. Инструкция: https://sigma-network.org/help/lte',h:'14:09'},
+          {me:1,t:'Спасибо, заработало',h:'14:15'},
+          {me:0,t:'Отлично! Если понадобится — пишите, мы на связи.',h:'14:21'}],
+    logs:false, chatClosed:false, stars:0, unread:1,
     banners:[], cardLinked:true, promoDone:false,
     exMode:'exclude', sysApps:false,
     apps:[{n:'Сбербанк',p:'ru.sberbankmobile',on:1},{n:'Госуслуги',p:'ru.rostel',on:1},
@@ -1090,7 +1055,16 @@ const A={
   grpPing:d=>startGroupPing(d.cc),
 
   proto:d=>{S.proto=d.v;S.srv=null;const a=subOfProto(d.v);if(a)S.activeId=a.id;if(S.vpn!=='off'){S.vpn='off';clearTimeout(simT.conn)}draw()},
-  assignSub:d=>{const sb=S.subs.find(x=>x.id===d.v);if(!sb)return;S.activeId=sb.id;S.proto=sb.proto;S.srv=null;draw();toast('Подписка используется на этом устройстве')},
+  assignSub:d=>{const sb=S.subs.find(x=>x.id===d.v);if(!sb)return;
+    S.activeId=sb.id;S.proto=sb.proto;S.srv=null;
+    const exp=S.sub==='expired';
+    document.querySelectorAll('.subrow[data-v]').forEach(row=>{           // ставим чек на месте, без перерисовки
+      const id=row.getAttribute('data-v'); const on=id===sb.id;
+      const r=row.querySelector('.radio'); if(r){r.classList.toggle('on',on);r.innerHTML=on?ic('check'):''}
+      const sm=row.querySelector('.sinfo small'); const s2=S.subs.find(x=>x.id===id);
+      if(sm&&s2)sm.innerHTML=`${exp?'Истекла':'Активна · '+s2.days+' дн.'} · <span class="mono">#${id}</span>${on?' · на этом устройстве':''}`;
+    });
+    toast('Подписка используется на этом устройстве')},
   rowMenu:d=>{S.delTarget=d.v;S.dlg='rowMenu';draw()},
   renameSub:d=>{S.dlg=null;S.editSub=d.v;draw();setTimeout(()=>{const i=$('#editName');if(i){i.focus();i.select&&i.select()}},60)},
   saveRename:d=>{const sb=S.subs.find(x=>x.id===(d?.v||S.editSub));const v=($('#editName')?.value||'').trim();if(sb&&v)sb.name=v;S.editSub=null;draw()},
@@ -1185,7 +1159,7 @@ const A={
   banAct:d=>{
     const act=BANNERS[d.v]?.act;
     S.banners=S.banners.filter(x=>x!==d.v);
-    if(act==='chat')go('chat'); else if(act==='servers'){draw();openSheet('servers')} else draw();
+    if(act==='chat'){S.unread=0;go('chat')} else if(act==='servers'){draw();openSheet('servers')} else draw();
   },
   tv:()=>{toast('Телевизор привязан к аккаунту');back()},
   diag:()=>{runDiag()},
@@ -1204,13 +1178,14 @@ const A={
 function sendChat(v){
   const h='14:'+String(rnd(16,59)).padStart(2,'0');
   if(S.chatClosed){S.chatClosed=false;S.stars=0}
-  S.chat.push({me:1,t:(S.logs?'📎 ':'')+v,h});
+  S.chat.push({me:1,t:v,h});
   if(S.logs){S.chat.push({me:1,t:'Логи приложения приложены',h,sys:1});S.logs=false}
   const el=$('#chatIn');if(el)el.value='';
   draw();
   clearTimeout(simT.chat);
   simT.chat=setTimeout(()=>{
     S.chat.push({me:0,t:'Приняли! Смотрим логи — обычно отвечаем в течение часа.',h:'14:'+String(rnd(16,59)).padStart(2,'0')});
+    if(S.view!=='chat')S.unread=(S.unread||0)+1;
     draw();
   },1400);
 }
@@ -1249,7 +1224,9 @@ document.addEventListener('keydown',e=>{
 <script>
 /* ═══════════════ РЕНДЕР ═══════════════ */
 Object.assign(A,{
-  view:d=>{if(d.id==='chat'&&S.view!=='chat')S.chatFrom=S.view;go(d.id)},
+  view:d=>{if(d.id==='chat'){if(S.view!=='chat')S.chatFrom=S.view;S.unread=0}go(d.id)},
+  demoReply:()=>{S.chat.push({me:0,t:'Подскажите, остались ли вопросы? Мы на связи.',h:'14:'+String(rnd(30,59)).padStart(2,'0')});
+    if(S.view!=='chat')S.unread=(S.unread||0)+1; drawRail(); draw(); toast('Пришёл ответ поддержки')},
   chatBack:()=>go(S.chatFrom||'main'),
   forgotSend:()=>{back();toast('Код отправлен на почту')},
   focusCode:()=>{const i=$('#codeIn');if(i)i.focus()},
@@ -1301,8 +1278,11 @@ const VIEWS={
     return `<div class="app">
       <div class="topbar">
         <span class="ibtn" data-a="sheet" data-id="menu">${ic('menu')}</span>
-        <span class="balcap" data-a="sheet" data-id="pay">
-          <span><span class="m">${ic('wallet')}${S.balance} ₽</span><span class="b">${ic('gift')}${S.bonus} Б</span></span>${ic('chev-r','chev')}
+        <span style="display:flex;gap:8px;align-items:center">
+          ${S.unread>0?`<span class="ibtn mailbtn" data-a="view" data-id="chat">${ic('mail')}<i class="badge">${S.unread>9?'9+':S.unread}</i></span>`:''}
+          <span class="balcap" data-a="sheet" data-id="pay">
+            <span><span class="m">${ic('wallet')}${S.balance} ₽</span><span class="b">${ic('gift')}${S.bonus} Б</span></span>${ic('chev-r','chev')}
+          </span>
         </span>
       </div>
       <div id="banners">${bannersHTML()}</div>
@@ -1370,7 +1350,12 @@ const VIEWS={
   },
 
   chat(){
-    const msgs=S.chat.map(m=>`<div class="bubble ${m.me?'me':''}">${m.t}<small>${m.h}</small></div>`).join('');
+    const msgs=`<div class="msgday">Сегодня</div>`+S.chat.map(m=>{
+      if(m.sys)return `<div class="msgsys">${ic('clip')}${linkify(m.t)}</div>`;
+      const body=`${linkify(m.t)}<time>${m.h}</time>`;
+      return m.me?`<div class="bubble me">${body}</div>`
+        :`<div class="brow"><span class="bav">${ic('headset')}</span><div class="bubble">${body}</div></div>`;
+    }).join('');
     const closedUI=S.chatClosed?`
       <div style="text-align:center;font-weight:650;margin:10px 0 8px">Оцените поддержку</div>
       <div class="stars">${[1,2,3,4,5].map(i=>`<span data-a="star" data-v="${i}">${ic('star'+(S.stars>=i?'-f':''),S.stars>=i?'on':'')}</span>`).join('')}</div>
@@ -1384,8 +1369,8 @@ const VIEWS={
       </div>`:'';
     return `<div class="app">
       <div class="navhead"><span class="ibtn" data-a="chatBack">${ic('back')}</span>
-        <span><b>Поддержка</b><small>${S.chatClosed?'Диалог закрыт':'Обычно отвечаем в течение часа'}</small></span>
-        <span class="sp"></span>
+        <span class="bav lg">${ic('headset')}</span>
+        <span style="flex:1"><b>Поддержка</b><small>${S.chatClosed?'Диалог закрыт':'<i class="onlinedot"></i>онлайн · отвечаем ~1 час'}</small></span>
         ${S.chatClosed?'':`<span class="ibtn" data-a="chatEnd" title="Завершить диалог">${ic('check')}</span>`}
       </div>
       <div class="msgs">${msgs}</div>
@@ -1433,6 +1418,13 @@ const VIEWS={
 
 function codeCells(){
   return [0,1,2,3,4,5].map(i=>`<i class="${i===S.code.length?'cur':''}">${S.code[i]||''}</i>`).join('');
+}
+function linkify(t){
+  return String(t).replace(/(https?:\/\/[^\s<]+|t\.me\/[^\s<]+)/g,u=>{
+    const href=u.startsWith('http')?u:'https://'+u;
+    const show=u.replace(/^https?:\/\//,'');
+    return `<a href="${href}" target="_blank" rel="noopener" class="msglink">${show}</a>`;
+  });
 }
 function bannersHTML(){
   return S.banners.map(k=>{const b=BANNERS[k];if(!b)return'';
@@ -1499,7 +1491,7 @@ const SHEETS={
     const exp=S.sub==='expired';
     const rows=S.subs.map(sb=>{
       const act=S.activeId===sb.id;
-      const fl=(sb.flags||[]).map(f=>`<i class="flag ${f}"></i>`).join('');
+      const fl=(sb.flags||[]).map(f=>`<img class="flag" src="https://flagcdn.com/${f}.svg" alt="" loading="lazy">`).join('');
       const status=exp?'Истекла':`Активна · ${sb.days} дн.`;
       if(S.editSub===sb.id){   // инлайн-редактирование названия прямо в строке
         return `<div class="subrow editing">
@@ -1767,11 +1759,11 @@ const SHEETS={
   }},
   payments:{kind:'page',tall:1,t:'Платежи',body(){
     if(!S.payments)return `<div class="sbody"><div class="empty">Платежей пока нет</div></div>`;
-    const it=(n,d,v)=>rowHTML(null,n,{sub:d,val:`<b style="color:var(--on)">${v}</b>`});
+    const it=(n,d,v)=>rowHTML(null,n,{sub:`<span class="mono">${d}</span> · оплачено`,val:`<b style="color:var(--on)">${v}</b>`});
     return `<div class="sbody"><div class="group">
-      ${it('VLESS · 1 месяц','12.11.2026 · оплачено','200 ₽')}
-      ${it('Пополнение баланса','02.11.2026 · оплачено','500 ₽')}
-      ${it('Mobile · 1 месяц','14.10.2026 · оплачено','350 ₽')}
+      ${it('VLESS · 1 месяц','12.11.2026, 14:32','200 ₽')}
+      ${it('Пополнение баланса','02.11.2026, 09:17','500 ₽')}
+      ${it('Mobile · 1 месяц','14.10.2026, 21:05','350 ₽')}
       </div><div class="g14"></div>
       <div style="text-align:center"><span class="alink" data-a="tgl" data-k="payments">Показать пустое состояние (демо)</span></div></div>`;
   }},
@@ -1841,7 +1833,8 @@ function svTopHTML(){
   }
   return h;
 }
-function nodeHTML(s,child,nameOv){
+function gbtnHTML(key){return `<span class="gping ${S.grpCC===key?'busy':''}" data-a="grpPing" data-cc="${key}">${S.grpCC===key?'<i class="spin"></i>':ic('wifi')}</span>`;}
+function nodeHTML(s,child,nameOv,withPing){
   const sel=S.srv===s.id;
   const mark=s.mark?ic('cell','hi '+(s.mark==='good'?'good':'bad')):'';
   const lv=s.speed!=null?meterL(s.speed):'';
@@ -1855,8 +1848,9 @@ function nodeHTML(s,child,nameOv){
   let base= child?(s.sn||s.n):s.n;
   if(child&&!/[a-zа-я0-9]/i.test(base||''))base=s.n;   // короткое имя пустое/только значок → полное
   const nm= nameOv||base;
+  const pingBtn= (withPing&&!s.dead)?gbtnHTML(s.g):'';
   return `<div class="node ${child?(child===2?'child child2':'child'):''} ${sel?'sel':''} ${s.dead?'dead':''} ${S.flyout===s.id?'flyout':''}" data-a="pick" data-sid="${s.id}">
-    ${icon}<span class="name">${nm}</span>${mark}${meter}${ping}
+    ${icon}<span class="name">${nm}</span>${mark}${meter}${pingBtn}${ping}
     <span class="act ${s.fav?'fav':''}" data-a="fav" data-sid="${s.id}">${ic(s.fav?'star-f':'star')}</span></div>`;
 }
 function svListHTML(){
@@ -1878,14 +1872,17 @@ function svListHTML(){
   const measured=S.pingDone||S.test;
   const best=e=>Math.min(...e.list.map(s=>s.ping??99999));
   const bestSp=e=>Math.max(...e.list.map(s=>s.speed??-1));
-  const specEntries=SPEC.filter(g=>lists[g]).map(mk);        // фиксированный порядок, всегда сверху
-  const ctry=order.filter(g=>!SPEC.includes(g)).map(mk);
+  const specEntries=SPEC.filter(g=>lists[g]).map(mk);        // умные входы — всегда сверху
+  const ctryAll=order.filter(g=>!SPEC.includes(g)).map(mk);
+  const ctryMulti=ctryAll.filter(e=>e.list.length>1);        // страны с несколькими серверами
+  const ctrySingle=ctryAll.filter(e=>e.list.length===1);     // одиночные — ниже
   if(measured){
-    ctry.sort(S.sort==='speed'?((a,b)=>bestSp(b)-bestSp(a)):((a,b)=>best(a)-best(b)));
+    const cmp=S.sort==='speed'?((a,b)=>bestSp(b)-bestSp(a)):((a,b)=>best(a)-best(b));
+    ctryMulti.sort(cmp); ctrySingle.sort(cmp);
     const inSort=S.sort==='speed'?((a,b)=>(b.speed??-1)-(a.speed??-1)):((a,b)=>(a.ping??99999)-(b.ping??99999));
-    [...specEntries,...ctry].forEach(e=>e.list.sort(inSort));
+    [...specEntries,...ctryMulti].forEach(e=>e.list.sort(inSort));
   }
-  const entries=[...specEntries,...ctry];
+  const entries=[...specEntries,...ctryMulti,...ctrySingle];
   const favs=alive.filter(s=>s.fav);
   let h=autoRow;
   if(favs.length)h+=`<div class="sect">Избранное</div>`+favs.map(s=>nodeHTML(s)).join('');
@@ -1894,7 +1891,6 @@ function svListHTML(){
   const lbLte=alive.filter(s=>s.g==='lte'&&s.n.startsWith('LB'));
   const snLB=s=>(s.sn||s.n).replace(/^LB\s*·\s*/,'');
   const sortL=l=>measured?[...l].sort((a,b)=>(a.ping??99999)-(b.ping??99999)):l;
-  const gbtn=key=>`<span class="gping ${S.grpCC===key?'busy':''}" data-a="grpPing" data-cc="${key}">${S.grpCC===key?'<i class="spin"></i>':ic('wifi')}</span>`;
   const subGrp=(key,name,icon,list)=>{
     const open=!!S.openCC[key];
     const bp=Math.min(...list.map(s=>s.ping??99999));
@@ -1902,14 +1898,14 @@ function svListHTML(){
     const hasSel=list.some(s=>s.id===S.srv);
     let x=`<div class="node grp child" data-a="grp" data-cc="${key}">${icon}
       <span class="name">${name}<small>${list.length} серверов</small></span>
-      ${!open&&hasSel?ic('check','selhint'):''}${gbtn(key)}${pingStr||'<span class="ping"></span>'}
+      ${!open&&hasSel?ic('check','selhint'):''}${gbtnHTML(key)}${pingStr||'<span class="ping"></span>'}
       <span class="gtail">${ic('chev-d','chev'+(open?' rot':''))}</span></div>`;
     if(open)x+=sortL(list).map(s=>nodeHTML(s,2,snLB(s))).join('');
     return x;
   };
   entries.forEach(e=>{
     const def=GRPDEF[e.cc];
-    if(!def&&e.list.length===1){h+=nodeHTML(e.list[0]);return}
+    if(!def&&e.list.length===1){h+=nodeHTML(e.list[0],0,null,true);return}   // одиночный сервер — со своей кнопкой пинга
     const open=!!S.openCC[e.cc];
     const name=def?def.n:CCN[e.cc]||e.cc;
     const n=e.list.length;
@@ -1919,7 +1915,7 @@ function svListHTML(){
     const pingStr=bp<99999?`<span class="ping ${pingCl(bp)}">от ${bp} ms</span>`:'';
     h+=`<div class="node grp" data-a="grp" data-cc="${e.cc}">${icon}
       <span class="name">${name}<small>${sub}</small></span>
-      ${!open&&hasSel?ic('check','selhint'):''}${gbtn(e.cc)}${pingStr||'<span class="ping"></span>'}
+      ${!open&&hasSel?ic('check','selhint'):''}${gbtnHTML(e.cc)}${pingStr||'<span class="ping"></span>'}
       <span class="gtail">${ic('chev-d','chev'+(open?' rot':''))}</span></div>`;
     if(open){
       if(e.cc==='lb'){
@@ -2140,6 +2136,8 @@ function drawRail(){
     <button class="rchip" data-a="reset">Сброс демо</button></div></div>
   <div class="rg"><b>Типов подписки (переключатель внизу главного)</b><div class="rchips">
     ${[['3','3 типа'],['1','1 тип']].map(([v,t])=>`<button class="rchip ${ownedProtos().length==v?'on':''}" data-a="ownedSet" data-v="${v}">${t}</button>`).join('')}</div></div>
+  <div class="rg"><b>Поддержка (демо)</b><div class="rchips">
+    <button class="rchip" data-a="demoReply">+ непрочитанный ответ</button></div></div>
   ${groups}
   <details><summary>Что изменилось в структуре</summary><ul>
     <li><b>Меню вместо свалки «Настройки»:</b> подписка, деньги, устройства, настройки VPN и помощь — отдельные разделы с понятными входами.</li>
