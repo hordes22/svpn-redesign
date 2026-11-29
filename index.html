@@ -300,8 +300,13 @@ input,textarea{user-select:text}
 .dwr-row .grow{flex:1;min-width:0}
 .dwr-row small{display:block;font-size:11.5px;font-weight:400;color:var(--muted);margin-top:1px}
 .dwr-row .chev{width:15px;height:15px;color:var(--muted);opacity:.7}
-.dwr-foot{padding:12px 16px 0;font-size:11.5px;color:var(--muted);border-top:1px solid var(--divider);
-  display:flex;align-items:center;justify-content:space-between}
+.dwr-head .dwr-bal{font-family:var(--mono);font-size:12px;color:var(--brand);font-weight:600}
+.dwr-sep{height:1px;background:var(--divider);margin:8px 12px}
+.dwr-foot{padding:12px 14px 0;border-top:1px solid var(--divider);display:flex;align-items:center;justify-content:space-between}
+.dwr-logout{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:13.5px;font-weight:600;color:var(--danger);
+  background:transparent;border:1px solid var(--divider);border-radius:10px;padding:8px 14px;cursor:pointer}
+.dwr-logout:active{background:var(--surface2)}
+.dwr-logout .ic{width:17px;height:17px}
 .themesw{display:inline-flex;background:var(--surface2);border-radius:9px;padding:3px;gap:2px;box-shadow:inset 0 0 0 1px var(--divider)}
 .themesw span{width:32px;height:28px;display:grid;place-items:center;border-radius:7px;color:var(--muted);transition:background .15s,color .15s}
 .themesw span.on{background:var(--cta);color:var(--cta-on)}
@@ -1468,22 +1473,24 @@ const SHEETS={
     return `
       <div class="dwr-head" data-a="nav" data-id="account">
         <span class="av">${ic('person')}</span>
-        <span style="flex:1;min-width:0"><b>demo@example.com</b><small>ID 100200</small></span>
+        <span style="flex:1;min-width:0"><b>demo@example.com</b>
+          <small class="dwr-bal">${S.balance} ₽ · ${S.bonus} бонусов</small></span>
         ${ic('chev-r','chev')}
       </div>
       <div class="dwr-list">
         ${dwr('shield','Подписка',subSub,'sub')}
-        ${dwr('wallet','Баланс',S.balance+' ₽ · '+S.bonus+' Б','pay')}
         ${dwr('devices','Устройства','QR-вход, ТВ','devices')}
         ${dwr('gear','Настройки VPN','','vpnset')}
         ${dwr('help','Помощь','','help')}
+        <div class="dwr-sep"></div>
+        <div class="dwr-row" data-a="tg">${ic('megaphone')}<span class="grow">Новости в Telegram<small>41,6 тыс. подписчиков</small></span>${ic('chev-r','chev')}</div>
       </div>
       <div class="dwr-foot">
         <span class="themesw">
           <span class="${root.dataset.theme==='light'?'on':''}" data-a="themeSet" data-v="light">${ic('sun')}</span>
           <span class="${root.dataset.theme==='dark'?'on':''}" data-a="themeSet" data-v="dark">${ic('moon')}</span>
         </span>
-        <span>Версия ${OS()==='ios'?'1.1.0 (70)':'0.4.0'}</span>
+        <button class="dwr-logout" data-a="logout">${ic('logout')}Выход</button>
       </div>`;
   }},
   sub:{kind:'page',t:'Подписка',body(){
@@ -1631,20 +1638,35 @@ const SHEETS={
       <div class="g10"></div><div class="hint">Чек отправили на demo@example.com</div></div>
       <div class="g14"></div><div class="btn" data-a="close">Готово</div></div>`;
   }},
-  account:{kind:'page',t:'Аккаунт',body(){
+  account:{kind:'page',t:'Профиль',body(){
     return `<div class="sbody">
       <div class="card2" style="display:flex;align-items:center;gap:12px">
         <span class="ibtn" style="background:var(--surface);border-radius:50%">${ic('person')}</span>
         <span style="flex:1"><b style="font-size:15px">demo@example.com</b><small style="display:block;color:var(--muted);font-size:12.5px">ID 100200</small></span>
         <span class="ibtn" style="width:38px;height:38px" data-a="copy" data-v="100200">${ic('copy')}</span></div>
       <div class="g14"></div>
+      <div class="label">Баланс</div>
+      <div class="balcard" style="display:flex;align-items:center;gap:14px;text-align:left">
+        <span style="flex:1"><div class="hint">На счету</div><div class="v" style="font-size:22px">${S.balance} ₽</div></span>
+        <span style="flex:1"><div class="hint">Бонусы</div><div class="v" style="font-size:22px">${S.bonus} Б</div></span></div>
+      <div class="g10"></div>
+      <div style="display:flex;gap:8px">
+        <div class="btn sm" style="flex:1" data-a="sheet" data-id="topup">${ic('wallet')}Пополнить</div>
+        <div class="btn sm ghost" style="flex:1" data-a="buyOpen">${ic('card')}Купить</div></div>
+      <div class="g14"></div>
+      <div class="group">
+        ${rowHTML('doc','Платежи',{a:'sheet',id:'payments',chev:1})}
+        ${rowHTML('gift','Промокод',{a:'sheet',id:'promo',chev:1})}
+        ${OS()==='ios'?rowHTML('card','Привязанные карты',{a:'sheet',id:'cards',chev:1}):''}
+      </div>
+      <div class="g14"></div>
       <div class="group">
         ${rowHTML('share','ID для приглашений',{val:'100200',a:'copy',v:'100200'})}
         ${rowHTML('refresh','Обновить данные подписки',{a:'refreshSub'})}
         ${rowHTML('login','Войти в другой аккаунт',{a:'view',id:'auth'})}
       </div>
-      <div class="g14"></div>
-      <div class="group">${rowHTML('logout','Выход',{cl:'danger',a:'logout'})}</div>
+      <div class="g18"></div>
+      <div class="hint" style="text-align:center">Версия ${OS()==='ios'?'1.1.0 (70)':'0.4.0'}</div>
     </div>`;
   }},
   devices:{kind:'page',t:'Устройства',body(){
@@ -1723,7 +1745,6 @@ const SHEETS={
       ${rowHTML('chat','Чат поддержки',{sub:'Обычно отвечаем в течение часа',a:'view',id:'chat',chev:1})}
       ${rowHTML('bug','Сообщить о проблеме',{sub:'Текст + логи приложения',a:'sheet',id:'report',chev:1})}
       ${rowHTML('stethoscope','Диагностика',{sub:'Проверим соединение и подписку',a:'sheet',id:'diag',chev:1})}
-      ${rowHTML('megaphone','Новости в Telegram',{sub:'41,6 тыс. подписчиков',a:'tg',chev:1})}
       </div></div>`;
   }},
   report:{kind:'page',t:'Сообщить о проблеме',body(){
