@@ -342,14 +342,10 @@ input,textarea{user-select:text}
 .good{color:var(--ok)} .bad{color:var(--warn)}
 .nodes{display:flex;flex-direction:column;gap:7px}
 .sect{font-size:11px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--muted);margin:8px 4px 1px}
-.node{display:flex;align-items:center;gap:11px;min-height:54px;padding:6px 4px 6px 13px;border-radius:14px;
-  background:var(--surface2);font-size:15px;font-weight:500;transition:background .12s,box-shadow .15s;position:relative}
+.node{display:flex;align-items:center;gap:11px;min-height:54px;padding:6px 6px 6px 13px;border-radius:14px;
+  background:var(--surface2);font-size:15px;font-weight:500;transition:background .12s,box-shadow .15s}
 .node:active{background:var(--elev)}
 .node.sel{box-shadow:inset 0 0 0 1.5px var(--brand)}
-/* флаг-прямоугольник на всю высоту строки: слева скруглён по форме, справа прямой срез */
-.node.hasband{padding-left:70px}
-.flagband{position:absolute;left:0;top:0;bottom:0;width:58px;object-fit:cover;border-radius:14px 0 0 14px;
-  box-shadow:inset -1px 0 0 rgba(0,0,0,.28)}
 .node .name{flex:1;min-width:0;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .node .name small{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:1px}
 .node .globe{width:26px;height:26px;color:var(--muted)}
@@ -362,19 +358,23 @@ input,textarea{user-select:text}
 .node .act{width:32px;height:40px;flex:none;display:grid;place-items:center;color:var(--muted)}
 .node .act .ic{width:18px;height:18px;opacity:.5}
 .node .act.fav{color:var(--warn)} .node .act.fav .ic{opacity:1}
-.node .gtail{width:32px;flex:none;display:grid;place-items:center}
-.node .gtail .chev{margin:0}
+.node .gtail{width:26px;flex:none;display:grid;place-items:center;color:var(--muted)}
+.node .gtail .chev{margin:0;width:18px;height:18px;transition:transform .2s}
 .node .selhint{width:17px;height:17px;color:var(--brand);flex:none}
+.seldot{width:7px;height:7px;border-radius:50%;background:var(--brand);flex:none;margin-right:2px}
+.subping{font-family:var(--mono);font-weight:650}
+.subping.g{color:var(--ok)} .subping.o{color:var(--warn)} .subping.r{color:var(--danger)}
 .node.dead{opacity:.5}
-.node.grp>.ic.chev{width:17px;height:17px;color:var(--muted);margin:0 2px 0 4px;transition:transform .2s}
-.node.grp .ic.rot{transform:rotate(180deg)}
+.node.grp .chev.rot{transform:rotate(180deg)}
 .node.child{margin-left:26px}
 .node.child2{margin-left:48px}
-.gping{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:var(--muted);flex:none;transition:background .12s,color .12s}
+/* кнопка проверки пинга — явная кнопка (не путать с шевроном) */
+.gping{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:var(--muted);flex:none;
+  background:var(--surface);box-shadow:inset 0 0 0 1px var(--divider);transition:background .12s,color .12s}
 .gping:active{background:var(--elev)}
-.gping .ic{width:16px;height:16px}
-.gping.busy{color:var(--brand)}
-.gping .spin{width:13px;height:13px;color:var(--brand)}
+.gping .ic{width:17px;height:17px}
+.gping.busy{color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+.gping .spin{width:14px;height:14px;color:var(--brand)}
 .node.flyout{animation:srv-out .5s cubic-bezier(.45,0,.55,1) forwards;overflow:hidden;pointer-events:none;position:relative;z-index:2}
 @keyframes srv-out{
   0%{transform:translateX(0);opacity:1}
@@ -458,7 +458,7 @@ input,textarea{user-select:text}
 .subcard .st.off{color:var(--danger)} .subcard .st.warn{color:var(--warn)}
 .subcard .st i{width:8px;height:8px;border-radius:50%;background:currentColor}
 .miniflags{display:inline-flex;gap:3px;vertical-align:-1px}
-.miniflags .flag{width:16px;height:16px}
+.miniflags .flag{width:18px;height:12px;border-radius:3px;outline:none;box-shadow:0 0 0 .5px rgba(0,0,0,.3)}
 .subit{display:flex;align-items:center;gap:10px;padding:9px 2px}
 .subit+.subit{border-top:1px solid var(--divider)}
 .subit>i{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}
@@ -590,10 +590,10 @@ input,textarea{user-select:text}
 @keyframes tin{from{opacity:0;transform:translateX(-50%) translateY(8px)}}
 
 /* ── Флаги (упрощённые; в приложении — картинки) ── */
-/* круглый флаг-«аватар страны» — чисто и без искажений */
-.flag{display:inline-block;flex:none;width:28px;height:28px;border-radius:50%;object-fit:cover;background:#2a2f3a;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 0 0 .5px rgba(0,0,0,.35);vertical-align:middle}
-.flag.lg{width:34px;height:34px}
+/* флаг — аккуратный прямоугольник с обводкой и тенью (вариант 2) */
+.flag{display:inline-block;flex:none;width:34px;height:24px;border-radius:7px;object-fit:cover;background:#2a2f3a;
+  box-shadow:0 1px 3px rgba(0,0,0,.35);outline:1px solid var(--divider);outline-offset:-1px;vertical-align:middle}
+.flag.lg{width:40px;height:28px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* ══════ Мобильный режим: приложение на весь экран ══════ */
@@ -1452,7 +1452,7 @@ const SHEETS={
     if(S.proto==='wg'){
       return `<div class="sbody"><div class="notice i">${ic('info')}<span>После смены страны WireGuard подключается не сразу — подождите около двух минут.</span></div>
         <div class="g14"></div><div class="nodes">${WG_SRV.map(s=>`
-          <div class="node hasband ${S.srvWG===s.id?'sel':''}" data-a="pick" data-sid="${s.id}">${bandHTML(s.cc)}<span class="name">${s.n}</span>
+          <div class="node ${S.srvWG===s.id?'sel':''}" data-a="pick" data-sid="${s.id}">${flag(s.cc)}<span class="name">${s.n}</span>
           ${S.srvWG===s.id?ic('check','ok-ic'):''}</div>`).join('')}</div></div>`;
     }
     return `<div id="svtop">${svTopHTML()}</div>
@@ -1855,8 +1855,8 @@ function nodeHTML(s,child,nameOv,withPing){
   if(child&&!/[a-zа-я0-9]/i.test(base||''))base=s.n;   // короткое имя пустое/только значок → полное
   const nm= nameOv||base;
   const pingBtn= (withPing&&!s.dead)?gbtnHTML(s.g):'';
-  return `<div class="node hasband ${child?(child===2?'child child2':'child'):''} ${sel?'sel':''} ${s.dead?'dead':''} ${S.flyout===s.id?'flyout':''}" data-a="pick" data-sid="${s.id}">
-    ${bandHTML(s.cc)}<span class="name">${nm}</span>${mark}${meter}${pingBtn}${ping}
+  return `<div class="node ${child?(child===2?'child child2':'child'):''} ${sel?'sel':''} ${s.dead?'dead':''} ${S.flyout===s.id?'flyout':''}" data-a="pick" data-sid="${s.id}">
+    ${flag(s.cc)}<span class="name">${nm}</span>${mark}${meter}${ping}${pingBtn}
     <span class="act ${s.fav?'fav':''}" data-a="fav" data-sid="${s.id}">${ic(s.fav?'star-f':'star')}</span></div>`;
 }
 function svListHTML(){
@@ -1900,11 +1900,11 @@ function svListHTML(){
   const subGrp=(key,name,icon,list)=>{
     const open=!!S.openCC[key];
     const bp=Math.min(...list.map(s=>s.ping??99999));
-    const pingStr=bp<99999?`<span class="ping ${pingCl(bp)}">от ${bp} ms</span>`:'';
+    const subPing=bp<99999?` · <b class="subping ${pingCl(bp)}">от ${bp} ms</b>`:'';
     const hasSel=list.some(s=>s.id===S.srv);
     let x=`<div class="node grp child" data-a="grp" data-cc="${key}">${icon}
-      <span class="name">${name}<small>${list.length} серверов</small></span>
-      ${!open&&hasSel?ic('check','selhint'):''}${gbtnHTML(key)}${pingStr||'<span class="ping"></span>'}
+      <span class="name">${name}<small>${list.length} серверов${subPing}</small></span>
+      ${!open&&hasSel?'<span class="seldot"></span>':''}${gbtnHTML(key)}
       <span class="gtail">${ic('chev-d','chev'+(open?' rot':''))}</span></div>`;
     if(open)x+=sortL(list).map(s=>nodeHTML(s,2,snLB(s))).join('');
     return x;
@@ -1916,12 +1916,12 @@ function svListHTML(){
     const name=def?def.n:CCN[e.cc]||e.cc;
     const n=e.list.length;
     const sub= e.cc==='world'?n+' стран':n+(n<5?' сервера':' серверов');
-    const lead=def?def.i():bandHTML(e.cc);
+    const lead=def?def.i():flag(e.cc);
     const bp=best(e), hasSel=e.list.some(s=>s.id===S.srv)||(e.cc==='lb'&&lbLte.some(s=>s.id===S.srv));
-    const pingStr=bp<99999?`<span class="ping ${pingCl(bp)}">от ${bp} ms</span>`:'';
-    h+=`<div class="node grp ${def?'':'hasband'}" data-a="grp" data-cc="${e.cc}">${lead}
-      <span class="name">${name}<small>${sub}</small></span>
-      ${!open&&hasSel?ic('check','selhint'):''}${gbtnHTML(e.cc)}${pingStr||'<span class="ping"></span>'}
+    const subPing=bp<99999?` · <b class="subping ${pingCl(bp)}">от ${bp} ms</b>`:'';
+    h+=`<div class="node grp" data-a="grp" data-cc="${e.cc}">${lead}
+      <span class="name">${name}<small>${sub}${subPing}</small></span>
+      ${!open&&hasSel?'<span class="seldot"></span>':''}${gbtnHTML(e.cc)}
       <span class="gtail">${ic('chev-d','chev'+(open?' rot':''))}</span></div>`;
     if(open){
       if(e.cc==='lb'){
