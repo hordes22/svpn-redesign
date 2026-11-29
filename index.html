@@ -454,7 +454,7 @@ input,textarea{user-select:text}
 .subcard .st.off{color:var(--danger)} .subcard .st.warn{color:var(--warn)}
 .subcard .st i{width:8px;height:8px;border-radius:50%;background:currentColor}
 .miniflags{display:inline-flex;gap:3px;vertical-align:-1px}
-.miniflags .flag{width:17px;height:12px;border-radius:2.5px}
+.miniflags .flag{width:19px;height:13px}
 .subit{display:flex;align-items:center;gap:10px;padding:9px 2px}
 .subit+.subit{border-top:1px solid var(--divider)}
 .subit>i{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}
@@ -586,8 +586,10 @@ input,textarea{user-select:text}
 @keyframes tin{from{opacity:0;transform:translateX(-50%) translateY(8px)}}
 
 /* ── Флаги (упрощённые; в приложении — картинки) ── */
-.flag{display:inline-block;flex:none;width:28px;height:20px;border-radius:5px;object-fit:cover;background:#2a2f3a;box-shadow:0 0 0 .5px rgba(0,0,0,.28);vertical-align:middle}
-.flag.lg{width:40px;height:28px;border-radius:7px}
+/* флаги со скосом — реальный флаг, обрезанный по диагонали («мазок») */
+.flag{display:inline-block;flex:none;width:31px;height:21px;object-fit:cover;background:#2a2f3a;vertical-align:middle;
+  clip-path:polygon(17% 0,100% 0,83% 100%,0 100%);filter:drop-shadow(1px 1px 1.2px rgba(0,0,0,.45))}
+.flag.lg{width:46px;height:30px;filter:drop-shadow(1px 1px 2px rgba(0,0,0,.45))}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* ══════ Мобильный режим: приложение на весь экран ══════ */
